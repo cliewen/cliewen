@@ -670,8 +670,10 @@ producers:
         sha256: b0c65117cf90bce64a3eb7eebf9a30fe3bdd5d6e457998d03d515d4502b6d7b7
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
+      - path: docs/plans/P-026-configuration-and-workflow-parity.md
+        sha256: 757ebcfb5ca8ffe42f867120dbf2e83e552a951697ea9837c18b8d1173920ece
       - path: docs/plans/README.md
-        sha256: d0b8b667f5a316daf131d823a0bc637a27f500022b57c3f23261e0ffdd31c79d
+        sha256: aab18fb85a672467ba95f4080a7c6ae79899a0055358df5848cec5edd2380a21
       - path: docs/use-cases/README.md
         sha256: cd3895091a18d9b3c4bde031378fa16c8463fff19c2fecc94c7c6503a175f4c0
       - path: docs/use-cases/UC-001-adopt-cliewen-in-an-existing-repository.md

@@ -3,12 +3,12 @@ id: CH-213
 type: change
 title: Bring Cliewen configuration closer to Cliewen for OpenSpec
 status: open
-links: [VIS-001]
+links: [P-026, M-116, VIS-001]
 ---
 
 # Bring Cliewen configuration closer to Cliewen for OpenSpec
 
-A maintainer moving between the two editions should recognize the settings and understand when Cliewen needs a human decision. This change is plan-less. It serves Cliewen's draft vision of durable intent that a machine can check (VIS-001). Use Cliewen's Go CLI, corpus, and shipped skills.
+A maintainer moving between the two editions should recognize the settings and understand when Cliewen needs a human decision. It serves Cliewen's draft vision of durable intent that a machine can check (VIS-001). Use Cliewen's Go CLI, corpus, and shipped skills.
 
 ## Configuration inventory
 

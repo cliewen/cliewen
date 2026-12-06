@@ -1,0 +1,29 @@
+---
+id: P-026
+type: plan
+status: draft
+links: [G-001, G-013, G-016, VIS-001]
+title: Bring Cliewen configuration and workflow options closer to Cliewen for OpenSpec
+---
+
+# Bring Cliewen configuration and workflow options closer to Cliewen for OpenSpec
+
+A maintainer moving between the editions should recognize the same choices and see which ones affect what a human must decide. Match names, values, and defaults where behavior is equivalent. Document differences where the existing Cliewen contract, its Go CLI, or its repository formats make the equivalent choice work differently. OpenSpec schemas and runtime integration are outside this plan.
+
+| ID | Milestone and exit criterion | Status | Evidence |
+|---|---|---|---|
+| M-116 | **Configuration and approval map.** Document the equivalent, existing difference, or gap for every public setting. For each human control, name the trigger, decision maker, proof, and point where work resumes. Record which options can be changed without affecting acceptance. | doing | Initial inventory in the tracked proposal. |
+| M-117 | **Configuration and setup profiles.** Preview Solo and Team choices for new and existing projects, show proposed writes and effects, and apply only selected recommendations. Test fresh setup, invalid settings, repeated application, supported upgrades, and preservation of existing policy and ID state. | todo | |
+| M-118 | **Configurable review.** Preserve tracked candidate review. Provide a structured budget for optional passes and evaluate a read-only review provider with separate intent and code review, independent adjudication, and a fallback. Verify the reviewed commit, blocking outcomes, incomplete runs, and scope after fixes. | todo | |
+| M-119 | **Planning and project context.** Add matching options for readiness, scope, context selection, prototypes, and lessons. Exercise a routine change and a change whose use situation or GAP analysis affects the criteria or delivery sequence. Preserve the existing rules for human decisions and observations. | todo | |
+| M-120 | **Documentation and writing.** Add configurable docs roots, exclusions, links, metadata and Mermaid checks, and options for optional documentation, decisions, Humanizer and release notes. Verify advisory versus enforced results, default behavior, and preservation of required corpus records. | todo | |
+| M-121 | **Evidence and testing.** Add revision-bound reports from multiple runners, assessed scope and missing-result diagnostics. Map test placement, types, coverage, assertion review, lifecycle, and identity settings to Cliewen's contracts. Check stale and incomplete inputs, multiple required proof types, and preservation of the existing reference manifest and ID history. | todo | |
+| M-122 | **CI and end-to-end parity.** Inspect expected host checks without writing host settings. Verify representative local and PR acceptance workflows, update the public guide, and reconcile every setting and workflow feature against the inventory. | todo | |
+
+## Challenge
+
+The main risk is that identical names hide different effects on acceptance. A viable alternative is to keep edition-specific configuration and publish an explicit mapping. Compare the effective behavior of a fresh project and an existing project before extending each option. Use a different name when the same setting cannot preserve meaning. Reject an upgrade that silently changes a project's acceptance policy, evidence obligations, or ID reservations.
+
+## Review provider pilot
+
+Use the local PR review skill as a design reference. Evaluate its separate intent and code reviews, blinded judge, and rebuttal on an exact committed candidate. Adapt its output to Cliewen findings and check the candidate and reviewed base before using a result. An incomplete report leaves the review requirement outstanding. The provider needs no authority to post findings, accept a change, or change host settings. Use a full review for the first pass when appropriate and focus later passes on repairs and their affected references. Compare the extra time against actionable findings before making this a default.

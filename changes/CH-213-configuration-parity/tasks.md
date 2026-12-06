@@ -1,16 +1,14 @@
 ---
 id: CH-213-tasks
 type: tasks
-title: Implement Cliewen configuration parity
+title: Plan Cliewen configuration parity
 status: open
 links: [CH-213]
 ---
 
-# Implement Cliewen configuration parity
+# Plan Cliewen configuration parity
 
 - [x] Inventory settings and existing human controls in the proposal.
-- [ ] Define acceptance criteria for configuration defaults, migration and profile previews before implementing them.
-- [ ] Add setup profiles and validated configuration with compatibility checks for existing adopters.
-- [ ] Integrate configuration with review, readiness, context, documentation, planning, writing and release notes.
-- [ ] Define and implement reporting for test execution, coverage, lifecycle, evidence composition and CI policy inspection.
-- [ ] Document what users and maintainers approve, evidence, configure and accept, and verify those boundaries under local and PR acceptance.
+- [x] Record the owner's decision to preserve current acceptance requirements and configure optional steps.
+- [x] Write the prioritized plan, including exit criteria for setup, review, planning, documentation, evidence, and CI.
+- [ ] Complete the setting and human-control map with exact decision and resumption behavior before designing the setup profile.
