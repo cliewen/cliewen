@@ -41,6 +41,21 @@ A maintainer moving between the two editions should recognize the settings and u
 
 Sources include the [routing rules](../../AGENTS.md), [review and acceptance boundary](../../internal/skills/source/shared/review-boundary.md.tmpl), [verification skill](../../internal/skills/source/skills/clue-verify.md.tmpl) and [acceptance guide](../../guide/acceptance.md).
 
+## What lets work resume
+
+| Decision or observation | Record and next action |
+|---|---|
+| Work selection and optional proposal pause | The owner's direction selects the milestone or route. Record a requested proposal pause in the tasks. Resume implementation on the owner's instruction. |
+| Blocking product question, failed plan assumption, or unaccepted dependency | Record the question and answer in the workspace. Resume the affected work after direction. Record any future-shaping choice in a decision record, and retain an authorized unmerged dependency with the proposal through verification. |
+| Durable use case or inferred intent | Record the chosen use case or confirmed intent in the corpus. For a decision record, explicit approval names the approver and venue. Ordinary integration can make a decision binding while its status remains inferred. |
+| Human-class proof | Capture who observed what, under which conditions, with result and limits, in the proposal before digest. Resume verification once the proof is available. |
+| Blocking review after the configured budget | Report the remaining blockers. A human directive can authorize further passes. A clean pass bound to the current candidate establishes readiness. |
+| Missing host enforcement | Record the observed gap and any owner decision to decline or defer. Obtain specific authority before changing host settings. If the owner declines or defers, continue the readiness handoff with the enforcement gap visible. |
+| Final acceptance | Local approval identifies the candidate and base. A delegated acceptance record contains the actual approval statement. PR acceptance uses the human-controlled merge. Any change to the candidate requires fresh verification and acceptance. |
+| External changes | Obtain the applicable authorization for publication, direct integration, or a coordinated upgrade. Execute the requested operation on the approved target. |
+
+The most important distinction in the first profile preview is between a recommended setting and a proposed policy change. The preview should show whether the recommendation changes the acceptance mechanism, whether allocation would need a remote, and which actions the user can apply independently.
+
 ## Challenge
 
 The main assumption is that shared settings can control optional work without silently weakening Cliewen's adopted contract. A narrower alternative is to share only onboarding, writing and documentation options while keeping verification settings specific to each edition. First exercise a new project and a project with an existing acceptance policy, custom review limit and evidence producers. Revise any setting that changes an existing project's admission rules on upgrade or lets a passing report hide missing evidence. Matching every key would still fail maintainers if a profile changed when they must intervene without showing that consequence in its preview.
