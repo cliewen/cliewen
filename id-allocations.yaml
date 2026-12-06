@@ -3225,6 +3225,41 @@ claims:
       state: reserved
       prefix: M
       component: "115"
+    - id: M-116
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "116"
+    - id: M-117
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "117"
+    - id: M-118
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "118"
+    - id: M-119
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "119"
+    - id: M-120
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "120"
+    - id: M-121
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "121"
+    - id: M-122
+      kind: numeric
+      state: reserved
+      prefix: M
+      component: "122"
     - id: P-001
       kind: numeric
       state: reserved
@@ -3796,11 +3831,11 @@ high-water:
       state: reserved
       prefix: M
       component: "115"
-    - id: P-025
+    - id: P-026
       kind: numeric
       state: reserved
       prefix: P
-      component: "25"
+      component: "26"
     - id: PDR-073
       kind: numeric
       state: reserved
