@@ -1,8 +1,9 @@
 ---
-id: CH-213-proposal
-type: proposal
+id: CH-213
+type: change
 title: Bring Cliewen configuration closer to Cliewen for OpenSpec
 status: open
+links: [VIS-001]
 ---
 
 # Bring Cliewen configuration closer to Cliewen for OpenSpec

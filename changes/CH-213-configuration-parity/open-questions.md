@@ -3,6 +3,7 @@ id: CH-213-open-questions
 type: open-questions
 title: Configuration choices affecting human acceptance
 status: open
+links: [CH-213]
 ---
 
 # Configuration choices affecting human acceptance

@@ -3,6 +3,7 @@ id: CH-213-tasks
 type: tasks
 title: Implement Cliewen configuration parity
 status: open
+links: [CH-213]
 ---
 
 # Implement Cliewen configuration parity
