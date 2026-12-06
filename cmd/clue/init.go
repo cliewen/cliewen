@@ -6,6 +6,7 @@ import (
 	"io"
 
 	"github.com/cliewen/cliewen/internal/scaffold"
+	"github.com/cliewen/cliewen/internal/setupconfig"
 )
 
 // runInit materializes the Cliewen convention into a repository
@@ -22,6 +23,10 @@ func runInit(args []string, out, errOut io.Writer) int {
 	root := "."
 	if fs.NArg() > 0 {
 		root = fs.Arg(0)
+	}
+	if _, err := setupconfig.Load(root); err != nil {
+		fmt.Fprintf(errOut, "clue init: %v\n", err)
+		return 1
 	}
 	rep, err := scaffold.RunWithAcceptance(root, *acceptance)
 	if err != nil {

@@ -51,7 +51,7 @@ producers:
       - path: cmd/clue/plugin_test.go
         sha256: 67696b15e2511bb9e1435f59db8255bb5e32e74cace6d3fee679bacf819bf76f
       - path: cmd/clue/profile_test.go
-        sha256: 183873315cd3134ea5c3db8798bccdd1125163b8b24bfd8522e7602293a42144
+        sha256: 79225092d5a752be398f954f3833d7eb9a60bd77bed55f575f4577ea02ee35c7
       - path: cmd/clue/readable_references_test.go
         sha256: 66db1e40198fa13e065c9e1e185155feb02ab394004e4accbeed82f5907fe3e8
       - path: cmd/clue/references_test.go
@@ -137,7 +137,7 @@ producers:
       - path: docs/capabilities/CAP-001-onboarding/README.md
         sha256: 0deb26a60056f03f75da8e45aa16c21fa2e515418854b4260bc69e61dc048119
       - path: docs/capabilities/CAP-001-onboarding/criteria.md
-        sha256: b28c576c53c519b69a79e8db375489f9029f29a17bcf1c334d7511caafc50b27
+        sha256: 982a02293c2c2eed1fb6a66089ac5f053fbe62e27ad8893107c754b19a8f467d
       - path: docs/capabilities/CAP-001-onboarding/design.md
         sha256: bfcf676beada3b4fe3eaa848d0502f83badc7c1d76c10c0ebba5aae7bbdb838d
       - path: docs/capabilities/CAP-002-validate/README.md
@@ -673,7 +673,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: d438f2466574464fe8de97b09eb7049e66dfd3bd3008b3d4f64e65dcd0fd926d
+        sha256: c571a84b15d63ce972be0d11451ca923130f92dd8fcdb0c52eb9360a96ddf489
       - path: docs/plans/README.md
         sha256: aab18fb85a672467ba95f4080a7c6ae79899a0055358df5848cec5edd2380a21
       - path: docs/use-cases/README.md
@@ -1282,6 +1282,16 @@ producers:
       - id: AC-254
         path: cmd/clue/profile_test.go
         subject: test TestAC254_UnitPositive_ProfileReadsSettingsWithoutWriting
+        type: Unit
+        direction: positive
+      - id: AC-255
+        path: cmd/clue/profile_test.go
+        subject: test TestAC255_UnitNegative_ProfileApplyPreservesInvalidConfiguration
+        type: Unit
+        direction: negative
+      - id: AC-255
+        path: cmd/clue/profile_test.go
+        subject: test TestAC255_UnitPositive_ProfileApplyPreservesPolicyAndLedger
         type: Unit
         direction: positive
       - id: AC-233

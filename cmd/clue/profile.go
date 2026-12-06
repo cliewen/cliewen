@@ -7,11 +7,16 @@ import (
 
 	"github.com/cliewen/cliewen/internal/acceptpolicy"
 	"github.com/cliewen/cliewen/internal/ledger"
+	"github.com/cliewen/cliewen/internal/setupconfig"
 )
 
 func runProfile(args []string, out, errs io.Writer) int {
-	if len(args) < 1 || len(args) > 2 || (args[0] != "solo" && args[0] != "team") {
-		fmt.Fprintln(errs, "usage: clue profile solo|team [path]")
+	apply := len(args) > 0 && args[0] == "--apply"
+	if apply {
+		args = args[1:]
+	}
+	if len(args) < 1 || len(args) > 2 || !setupconfig.ValidProfile(args[0]) {
+		fmt.Fprintln(errs, "usage: clue profile [--apply] solo|team [path]")
 		return 2
 	}
 	profile := args[0]
@@ -38,7 +43,30 @@ func runProfile(args []string, out, errs io.Writer) int {
 		fmt.Fprintf(errs, "clue profile: %v\n", err)
 		return 1
 	}
+	config, err := setupconfig.Load(root)
+	if err != nil {
+		fmt.Fprintf(errs, "clue profile: %v\n", err)
+		return 1
+	}
+	if apply {
+		changed, err := setupconfig.SaveProfile(root, profile)
+		if err != nil {
+			fmt.Fprintf(errs, "clue profile: %v\n", err)
+			return 1
+		}
+		if changed {
+			fmt.Fprintf(out, "Saved profile %s in %s\n", profile, setupconfig.Path)
+		} else {
+			fmt.Fprintf(out, "Profile %s is already saved\n", profile)
+		}
+		return 0
+	}
 	fmt.Fprintf(out, "Setup preview for %s\n", profile)
+	if config.Profile == "" {
+		fmt.Fprintln(out, "Saved profile: none")
+	} else {
+		fmt.Fprintf(out, "Saved profile: %s\n", config.Profile)
+	}
 	origin := "default"
 	if declared {
 		origin = "repository policy"

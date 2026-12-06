@@ -23,6 +23,7 @@ import (
 	"github.com/cliewen/cliewen/internal/parity"
 	"github.com/cliewen/cliewen/internal/refs"
 	"github.com/cliewen/cliewen/internal/release"
+	"github.com/cliewen/cliewen/internal/setupconfig"
 )
 
 // version is the release stamp, injected at build time via
@@ -68,7 +69,7 @@ const usage = `clue — a verifiable thread from goal to acceptance evidence
 
 Usage:
   clue init [--acceptance=local|pr] [path]
-  clue profile solo|team [path]
+  clue profile [--apply] solo|team [path]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
   clue next [--all] [path]
@@ -760,6 +761,10 @@ func runValidate(args []string, out io.Writer) int {
 	// not against the corpus graph, so the check lives beside the parity
 	// contract it renders (ADR-054) rather than inside the graph rules.
 	issues = append(issues, parity.CheckReports(root)...)
+	if _, err := setupconfig.Load(root); err != nil {
+		fmt.Fprintln(out, err)
+		return 1
+	}
 	provenance := corpus.ProvenanceBacklog(c)
 	names := corpus.NewReferenceNames(c)
 	if len(issues) > 0 {

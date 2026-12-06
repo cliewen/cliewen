@@ -303,4 +303,13 @@ Feature: Onboarding — install to first green validate
     Then the preview reports effective acceptance and allocation settings and distinguishes recommendations from current settings
     And it leaves the repository unchanged
     But an unknown profile or invalid existing acceptance policy returns an error instead of producing advice
+
+  @AC-255
+  Scenario: A maintainer saves a setup profile without changing acceptance or ID allocation
+    Test-type: Unit
+    Given a Cliewen project with repository-owned acceptance and identity settings
+    When the maintainer runs "clue profile --apply team"
+    Then the selected profile is saved and reported in later previews
+    And repeated application leaves the project unchanged
+    But invalid profile settings stop validation and application without overwriting the file
 ```
