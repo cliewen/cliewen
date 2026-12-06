@@ -9,6 +9,10 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ## [Unreleased]
 
+### Added
+
+- Preview Solo and Team setup recommendations with `clue profile`. The preview shows the repository's current acceptance and identity allocation settings.
+
 ## [0.33.1] - 2026-11-20
 
 ### Fixed

@@ -1205,6 +1205,8 @@ events:
     - {id: M-120, kind: numeric, state: live, prefix: M, component: "120"}
     - {id: M-121, kind: numeric, state: live, prefix: M, component: "121"}
     - {id: M-122, kind: numeric, state: live, prefix: M, component: "122"}
+    - {id: AC-254, kind: numeric, state: reserved, prefix: AC, component: "254"}
+    - {id: AC-254, kind: numeric, state: live, prefix: AC, component: "254"}
 high-water:
     - {id: CH-183, kind: numeric, state: reserved, prefix: CH, component: "183"}
     - {id: AN-038, kind: numeric, state: reserved, prefix: AN, component: "38"}

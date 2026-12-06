@@ -28,6 +28,8 @@ The generated `AGENTS.md` tells the agent to follow the repository's policy. Wit
 
 Keep the existing ID ledger and allocation settings. Multiple contributors still reserve IDs through the shared Git allocator. Local acceptance and ID coordination are separate: accepting locally does not permit an allocator to fall back when its remote is unavailable.
 
+Before choosing a workflow, use `clue profile solo` or `clue profile team` to see the current acceptance and identity allocation settings alongside recommendations. Pass a directory path to preview another project. The command leaves the project untouched.
+
 ## Choose PR acceptance
 
 To select PR acceptance when initializing a repository, run:

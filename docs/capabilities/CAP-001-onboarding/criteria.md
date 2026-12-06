@@ -295,4 +295,12 @@ Feature: Onboarding — install to first green validate
     Then ".github/cliewen-wall.md" lists, in host-neutral terms, deletion and force-push blocking, required pull requests, merge commits as the only merge method, resolved conversations, the required validate check, and an empty bypass list, and links the full guide
     And the generated caller points to that checklist
     But the checklist is not a managed carrier, so an existing adopter's migration never demands it
+  @AC-254
+  Scenario: A maintainer previews setup recommendations without changing the repository
+    Test-type: Unit
+    Given a new directory or a project with an existing acceptance policy and identity ledger
+    When the maintainer runs "clue profile solo" or "clue profile team"
+    Then the preview reports effective acceptance and allocation settings and distinguishes recommendations from current settings
+    And it leaves the repository unchanged
+    But an unknown profile or invalid existing acceptance policy returns an error instead of producing advice
 ```

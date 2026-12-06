@@ -3,7 +3,7 @@ id: CH-213
 type: change
 title: Bring Cliewen configuration closer to Cliewen for OpenSpec
 status: open
-links: [P-026, M-116, VIS-001]
+links: [P-026, M-116, M-117, VIS-001]
 ---
 
 # Bring Cliewen configuration closer to Cliewen for OpenSpec

@@ -13,12 +13,23 @@ A maintainer moving between the editions should recognize the same choices and s
 | ID | Milestone and exit criterion | Status | Evidence |
 |---|---|---|---|
 | M-116 | **Configuration and approval map.** Document the equivalent, existing difference, or gap for every public setting. For each human control, name the trigger, decision maker, proof, and point where work resumes. Record which options can be changed without affecting acceptance. | doing | Initial inventory in the tracked proposal. |
-| M-117 | **Configuration and setup profiles.** Preview Solo and Team choices for new and existing projects, show proposed writes and effects, and apply only selected recommendations. Test fresh setup, invalid settings, repeated application, supported upgrades, and preservation of existing policy and ID state. | todo | |
+| M-117 | **Configuration and setup profiles.** Preview Solo and Team choices for new and existing projects, show proposed writes and effects, and apply only selected recommendations. Test fresh setup, invalid settings, repeated application, supported upgrades, and preservation of existing policy and ID state. | doing | Read-only preview and focused tests for fresh and existing repositories. |
 | M-118 | **Configurable review.** Preserve tracked candidate review. Provide a structured budget for optional passes and evaluate a read-only review provider with separate intent and code review, independent adjudication, and a fallback. Verify the reviewed commit, blocking outcomes, incomplete runs, and scope after fixes. | todo | |
 | M-119 | **Planning and project context.** Add matching options for readiness, scope, context selection, prototypes, and lessons. Exercise a routine change and a change whose use situation or GAP analysis affects the criteria or delivery sequence. Preserve the existing rules for human decisions and observations. | todo | |
 | M-120 | **Documentation and writing.** Add configurable docs roots, exclusions, links, metadata and Mermaid checks, and options for optional documentation, decisions, Humanizer and release notes. Verify advisory versus enforced results, default behavior, and preservation of required corpus records. | todo | |
 | M-121 | **Evidence and testing.** Add revision-bound reports from multiple runners, assessed scope and missing-result diagnostics. Map test placement, types, coverage, assertion review, lifecycle, and identity settings to Cliewen's contracts. Check stale and incomplete inputs, multiple required proof types, and preservation of the existing reference manifest and ID history. | todo | |
 | M-122 | **CI and end-to-end parity.** Inspect expected host checks without writing host settings. Verify representative local and PR acceptance workflows, update the public guide, and reconcile every setting and workflow feature against the inventory. | todo | |
+
+## Release sequence
+
+| Release | Milestones | What becomes available |
+|---|---|---|
+| Configuration and onboarding | M-116, M-117 | Validated settings and Solo and Team previews. Verify an upgrade with existing policy and IDs before publication. |
+| Review | M-118 | Configurable review and any provider integration that passes the pilot while preserving candidate review. |
+| Workflow and documentation | M-119, M-120 | Planning and context settings, writing controls and documentation checks. |
+| Evidence and CI | M-121, M-122 | Execution report composition, test assessment and CI inspection. Release execution reporting separately if it is independently usable and verified. |
+
+For each release, verify a fresh project and an existing adopter with customized settings. Check the effective human-acceptance requirements before and after the upgrade.
 
 ## Challenge
 
