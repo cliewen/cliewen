@@ -1260,6 +1260,11 @@ claims:
       state: reserved
       prefix: AC
       component: "253"
+    - id: AC-254
+      kind: numeric
+      state: reserved
+      prefix: AC
+      component: "254"
     - id: ADR-001
       kind: numeric
       state: reserved
@@ -3826,11 +3831,11 @@ high-water:
       state: reserved
       prefix: LOG
       component: "1"
-    - id: M-115
+    - id: M-122
       kind: numeric
       state: reserved
       prefix: M
-      component: "115"
+      component: "122"
     - id: P-026
       kind: numeric
       state: reserved
