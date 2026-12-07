@@ -12,6 +12,10 @@ links: [CH-214]
 
 The [active plan](../../docs/plans/P-026-configuration-and-workflow-parity.md) puts the review pilot before planning implementation. The maintainer authorized a planning proposal and an intent review while that pilot remains open. Before implementation, the maintainer can finish the earlier pilot first, as the reviewer recommends, or authorize a revised sequence that names when the remaining hosted and review-integration checks will run.
 
+The maintainer selected a native Cliewen intent review for the review milestone. It should independently challenge a proposal's intent, scope, maintainability and consequential assumptions before implementation when these are uncertain. The existing final candidate review continues to cover the implemented change. The external `pr-review` skill served as the pilot and will not be adopted as the implementation. A separate tracked change under the existing review milestone should define and deliver the native feature.
+
+The order remains open. Under local acceptance this planning change is already initiated and paused before implementation. The maintainer can finish planning first and use what its pilot taught, or defer this proposal with its reservation and review history preserved so the native intent review change can start first.
+
 ## Where should optional lesson retrieval look?
 
 The [guidance capture decision](../../docs/decisions/PDR-062-guidance-capture-has-an-eligibility-bar-and-no-new-type-yet.md) keeps reusable discoveries in capability design and contributor or operations guidance, where maintainers already look. The revised proposal recommends retrieving material from those homes. A separate indexed collection would require a distinct purpose and a decision about when to update each location.
