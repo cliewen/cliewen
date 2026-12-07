@@ -46,4 +46,5 @@ An incident where the corpus was green but later evidence contradicted it carrie
 - [AN-038 — Prepared trial of concrete Human evidence with local acceptance](AN-038-human-evidence-local-acceptance-pilot.md) · `active` — Do screenshots tied to a specific revision help the owner explain a rejection and acceptance, rather than merely add paperwork?
 - [AN-039 — Cliewen configuration parity and human approval controls](AN-039-configuration-parity-and-human-controls.md) · `active` — This map guides each remaining milestone in the configuration parity plan.
 - [AN-040 — Review provider pilot for hosted and local changes](AN-040-review-provider-pilot.md) · `active` — The configuration parity plan calls for testing whether an external reviewer can assess the exact change Cliewen will hand to a human.
+- [AN-041 — Compare Codex native review with the current Cliewen review](AN-041-native-review-comparison.md) · `active` — The review provider pilot found that the external pipeline could review local changes on Windows, but the live hosted runs failed to finish.
 <!-- clue:index:end -->

@@ -1218,6 +1218,8 @@ events:
     - {id: CH-213-open-questions, kind: opaque, state: retired}
     - {id: AN-040, kind: numeric, state: reserved, prefix: AN, component: "40"}
     - {id: AN-040, kind: numeric, state: live, prefix: AN, component: "40"}
+    - {id: AN-041, kind: numeric, state: reserved, prefix: AN, component: "41"}
+    - {id: AN-041, kind: numeric, state: live, prefix: AN, component: "41"}
 high-water:
     - {id: CH-183, kind: numeric, state: reserved, prefix: CH, component: "183"}
     - {id: AN-038, kind: numeric, state: reserved, prefix: AN, component: "38"}
