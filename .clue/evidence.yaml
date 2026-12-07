@@ -50,6 +50,8 @@ producers:
         sha256: 2afad91491d66bcb7a0855793cb1194b3a2bc7015fd1356a9e7622a4b3f0d0e2
       - path: cmd/clue/plugin_test.go
         sha256: 67696b15e2511bb9e1435f59db8255bb5e32e74cace6d3fee679bacf819bf76f
+      - path: cmd/clue/profile_test.go
+        sha256: dca30051ee13ecba0d058c936734a8a4e713279529decb49aa9bba814c6f544f
       - path: cmd/clue/readable_references_test.go
         sha256: 66db1e40198fa13e065c9e1e185155feb02ab394004e4accbeed82f5907fe3e8
       - path: cmd/clue/references_test.go
@@ -122,8 +124,10 @@ producers:
         sha256: ceec839a2749d2dd1bda196948056e646f605e20210c601f27561dc203c288f8
       - path: docs/analysis/AN-038-human-evidence-local-acceptance-pilot.md
         sha256: fb9bc0000128e12ce5fcc2726d1ae9e50afd9ddea39e67731a3d1daccd5c572e
+      - path: docs/analysis/AN-039-configuration-parity-and-human-controls.md
+        sha256: 700e3a8e95c3a299ea58099e01259f52e7d28aaa9aefa666ee432275565e52fb
       - path: docs/analysis/README.md
-        sha256: 49fe700699c3e3100c726657b720e88c7beab2d5d70760e4707c2b8bb13a3cd7
+        sha256: 93b89841f6257d85d635d7c1b9b6d9ef8dbec483782afeb846d037a46d9b0854
       - path: docs/architecture/README.md
         sha256: f106b401c47d368c957bbce7507720f39ad6306ce0d05bd8b253ddd353ce2e3a
       - path: docs/architecture/architecture.md
@@ -135,7 +139,7 @@ producers:
       - path: docs/capabilities/CAP-001-onboarding/README.md
         sha256: 0deb26a60056f03f75da8e45aa16c21fa2e515418854b4260bc69e61dc048119
       - path: docs/capabilities/CAP-001-onboarding/criteria.md
-        sha256: f01182e8f2176dacf86df97dad80036dfdda2522ae867e3ce05add849245111e
+        sha256: 5a473e0829634860d9ed0c1b2c896ef401fe9d295b191882778ebfc4eedd519c
       - path: docs/capabilities/CAP-001-onboarding/design.md
         sha256: bfcf676beada3b4fe3eaa848d0502f83badc7c1d76c10c0ebba5aae7bbdb838d
       - path: docs/capabilities/CAP-002-validate/README.md
@@ -670,8 +674,10 @@ producers:
         sha256: b0c65117cf90bce64a3eb7eebf9a30fe3bdd5d6e457998d03d515d4502b6d7b7
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
+      - path: docs/plans/P-026-configuration-and-workflow-parity.md
+        sha256: 179fa69c4bfe2a18575351ba7eb683488fa8cf750791ea3eab5a74c768564962
       - path: docs/plans/README.md
-        sha256: d0b8b667f5a316daf131d823a0bc637a27f500022b57c3f23261e0ffdd31c79d
+        sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
         sha256: cd3895091a18d9b3c4bde031378fa16c8463fff19c2fecc94c7c6503a175f4c0
       - path: docs/use-cases/UC-001-adopt-cliewen-in-an-existing-repository.md
@@ -1270,6 +1276,26 @@ producers:
       - id: AC-039
         path: cmd/clue/plugin_test.go
         subject: test TestAC039_PluginShipsOnlyTheBootstrapSkill
+      - id: AC-254
+        path: cmd/clue/profile_test.go
+        subject: test TestAC254_UnitNegative_ProfileRejectsInvalidInputs
+        type: Unit
+        direction: negative
+      - id: AC-254
+        path: cmd/clue/profile_test.go
+        subject: test TestAC254_UnitPositive_ProfileReadsSettingsWithoutWriting
+        type: Unit
+        direction: positive
+      - id: AC-255
+        path: cmd/clue/profile_test.go
+        subject: test TestAC255_UnitNegative_ProfileApplyPreservesInvalidConfiguration
+        type: Unit
+        direction: negative
+      - id: AC-255
+        path: cmd/clue/profile_test.go
+        subject: test TestAC255_UnitPositive_ProfileApplyPreservesPolicyAndLedger
+        type: Unit
+        direction: positive
       - id: AC-233
         path: cmd/clue/readable_references_test.go
         subject: test TestAC233_UnitNegative_NamePresentationPreservesDraftSelectionAndUsageErrors

@@ -9,6 +9,10 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ## [Unreleased]
 
+### Added
+
+- Preview Solo and Team setup recommendations with `clue profile`. Pass `--apply` to save the selected profile. Acceptance and identity allocation continue to use their existing settings.
+
 ## [0.33.1] - 2026-11-20
 
 ### Fixed

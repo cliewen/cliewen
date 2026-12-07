@@ -28,6 +28,12 @@ The generated `AGENTS.md` tells the agent to follow the repository's policy. Wit
 
 Keep the existing ID ledger and allocation settings. Multiple contributors still reserve IDs through the shared Git allocator. Local acceptance and ID coordination are separate: accepting locally does not permit an allocator to fall back when its remote is unavailable.
 
+Before choosing a workflow, use `clue profile solo` or `clue profile team` to see the current acceptance and identity allocation settings alongside recommendations. Pass a directory path to preview another project. The command leaves the project untouched.
+
+Use `clue profile --apply solo` or `clue profile --apply team` to save the profile in `.clue/config.yaml`. The file accepts `profile: solo` or `profile: team`. With no profile file, the project has no saved preference. Both preview and apply report invalid profile settings so you can correct the file.
+
+Choose the recommendations separately. For a new project, use `clue init --acceptance=pr` if you want pull request acceptance. For an existing project, follow the current acceptance workflow to change that policy. If several contributors will allocate identities in parallel, follow the [ID coordination setup](./operations). Saving a profile preserves the current acceptance policy and identity allocation settings.
+
 ## Choose PR acceptance
 
 To select PR acceptance when initializing a repository, run:

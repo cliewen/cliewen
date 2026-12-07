@@ -68,6 +68,7 @@ const usage = `clue — a verifiable thread from goal to acceptance evidence
 
 Usage:
   clue init [--acceptance=local|pr] [path]
+  clue profile [--apply] solo|team [path]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
   clue next [--all] [path]
@@ -299,6 +300,8 @@ func run(command string, args []string) int {
 		return runAccept(args, os.Stdin, os.Stdout, os.Stderr, interactiveInput())
 	case "init":
 		return runInit(args, os.Stdout, os.Stderr)
+	case "profile":
+		return runProfile(args, os.Stdout, os.Stderr)
 	case "scaffold":
 		return runScaffold(args, os.Stdout, os.Stderr)
 	case "context":
