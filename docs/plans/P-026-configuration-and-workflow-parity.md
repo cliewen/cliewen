@@ -1,7 +1,7 @@
 ---
 id: P-026
 type: plan
-status: draft
+status: active
 links: [G-001, G-013, G-016, VIS-001]
 title: Bring Cliewen configuration and workflow options closer to Cliewen for OpenSpec
 ---
@@ -12,9 +12,9 @@ A maintainer moving between the editions should recognize the same choices and s
 
 | ID | Milestone and exit criterion | Status | Evidence |
 |---|---|---|---|
-| M-116 | **Configuration and approval map.** Document the equivalent, existing difference, or gap for every public setting. For each human control, name the trigger, decision maker, proof, and point where work resumes. Record which options can be changed without affecting acceptance. | doing | Initial inventory in the tracked proposal. |
-| M-117 | **Configuration and setup profiles.** Preview Solo and Team choices for new and existing projects, show proposed writes and effects, and apply only selected recommendations. Test fresh setup, invalid settings, repeated application, supported upgrades, and preservation of existing policy and ID state. | doing | Preview and profile save pass focused tests. An adopter upgrade preserved acceptance and allocation settings. An isolated 0.34.0 bundle migration updated only the skill entry points and CI caller, then reported no pending changes. |
-| M-118 | **Review pull requests and local changes.** Evaluate a `clue review` workflow using the maintainer’s `~/.agents/skills/pr-review` as a design reference. Cover hosted PRs and local changes, including documentation-only and mixed changes. Preserve tracked candidate review and provide a structured budget for optional passes. Verify the reviewed scope, blocking outcomes, incomplete runs, and follow-up review after fixes. | todo | |
+| M-116 | **Configuration and approval map.** Document the equivalent, existing difference, or gap for every public setting. For each human control, name the trigger, decision maker, proof, and point where work resumes. Record which options can be changed without affecting acceptance. | done | [Configuration and human-control map](../analysis/AN-039-configuration-parity-and-human-controls.md) records the current behavior, gaps and resumption rules. |
+| M-117 | **Configuration and setup profiles.** Preview Solo and Team choices for new and existing projects, show proposed writes and effects, and apply only selected recommendations. Test fresh setup, invalid settings, repeated application, supported upgrades, and preservation of existing policy and ID state. | done | Preview and profile save pass focused tests. An adopter upgrade preserved acceptance and allocation settings. An isolated 0.34.0 bundle migration updated only the skill entry points and CI caller, then reported no pending changes. |
+| M-118 | **Review pull requests and local changes.** Evaluate a `clue review` workflow using the maintainerâ€™s `~/.agents/skills/pr-review` as a design reference. Cover hosted PRs and local changes, including documentation-only and mixed changes. Preserve tracked candidate review and provide a structured budget for optional passes. Verify the reviewed scope, blocking outcomes, incomplete runs, and follow-up review after fixes. | todo | |
 | M-119 | **Planning and project context.** Add matching options for readiness, scope, context selection, prototypes, and lessons. Exercise a routine change and a change whose use situation or GAP analysis affects the criteria or delivery sequence. Preserve the existing rules for human decisions and observations. | todo | |
 | M-120 | **Documentation and writing.** Add configurable docs roots, exclusions, links, metadata and Mermaid checks, and options for optional documentation, decisions, Humanizer and release notes. Verify advisory versus enforced results, default behavior, and preservation of required corpus records. | todo | |
 | M-121 | **Evidence and testing.** Add revision-bound reports from multiple runners, assessed scope and missing-result diagnostics. Map test placement, types, coverage, assertion review, lifecycle, and identity settings to Cliewen's contracts. Check stale and incomplete inputs, multiple required proof types, and preservation of the existing reference manifest and ID history. | todo | |

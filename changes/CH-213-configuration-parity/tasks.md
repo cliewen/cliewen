@@ -11,7 +11,7 @@ links: [CH-213]
 - [x] Inventory settings and existing human controls in the proposal.
 - [x] Record the owner's decision to preserve current acceptance requirements and configure optional steps.
 - [x] Write the prioritized plan, including exit criteria for setup, review, planning, documentation, evidence, and CI.
-- [ ] Complete the setting and human-control map with exact decision and resumption behavior before designing the setup profile.
+- [x] Preserve the settings and human-control map in the durable analysis and record the first two milestone outcomes.
 - [x] Add and test the read-only Solo and Team preview for existing and new projects (AC-254).
 - [x] Validate and save the selected profile. Document how to choose acceptance and identity recommendations separately (AC-255).
 - [x] Rehearse a versioned upgrade from 0.33.1 with existing acceptance requirements.

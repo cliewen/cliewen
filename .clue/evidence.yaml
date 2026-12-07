@@ -124,8 +124,10 @@ producers:
         sha256: ceec839a2749d2dd1bda196948056e646f605e20210c601f27561dc203c288f8
       - path: docs/analysis/AN-038-human-evidence-local-acceptance-pilot.md
         sha256: fb9bc0000128e12ce5fcc2726d1ae9e50afd9ddea39e67731a3d1daccd5c572e
+      - path: docs/analysis/AN-039-configuration-parity-and-human-controls.md
+        sha256: 700e3a8e95c3a299ea58099e01259f52e7d28aaa9aefa666ee432275565e52fb
       - path: docs/analysis/README.md
-        sha256: 49fe700699c3e3100c726657b720e88c7beab2d5d70760e4707c2b8bb13a3cd7
+        sha256: 93b89841f6257d85d635d7c1b9b6d9ef8dbec483782afeb846d037a46d9b0854
       - path: docs/architecture/README.md
         sha256: f106b401c47d368c957bbce7507720f39ad6306ce0d05bd8b253ddd353ce2e3a
       - path: docs/architecture/architecture.md
@@ -673,9 +675,9 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: c514db5b374b1a12053b328fd8f5fbfe31ee84dbd58b8972fa6f4abb8d6197ac
+        sha256: aa5ae5f9f8463374a5ae221623594d8c309b694c7ac320b5bf745c409d10605b
       - path: docs/plans/README.md
-        sha256: aab18fb85a672467ba95f4080a7c6ae79899a0055358df5848cec5edd2380a21
+        sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
         sha256: cd3895091a18d9b3c4bde031378fa16c8463fff19c2fecc94c7c6503a175f4c0
       - path: docs/use-cases/UC-001-adopt-cliewen-in-an-existing-repository.md
