@@ -9,9 +9,15 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-07
+
 ### Added
 
 - Preview Solo and Team setup recommendations with `clue profile`. Pass `--apply` to save the selected profile. Acceptance and identity allocation continue to use their existing settings.
+
+### Migration
+
+- After upgrading the binary, preview `clue migrate`, then run `clue migrate --apply` to refresh the installed skills and CI workflow.
 
 ## [0.33.1] - 2026-11-20
 
