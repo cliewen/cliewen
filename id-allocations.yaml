@@ -1790,6 +1790,11 @@ claims:
       state: reserved
       prefix: AN
       component: "38"
+    - id: AN-039
+      kind: numeric
+      state: reserved
+      prefix: AN
+      component: "39"
     - id: ARCH-001
       kind: numeric
       state: reserved
@@ -3781,11 +3786,11 @@ claims:
       prefix: VIS
       component: "1"
 high-water:
-    - id: AC-254
+    - id: AC-255
       kind: numeric
       state: reserved
       prefix: AC
-      component: "254"
+      component: "255"
     - id: ADR-071
       kind: numeric
       state: reserved
