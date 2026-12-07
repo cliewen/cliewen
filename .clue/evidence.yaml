@@ -673,7 +673,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 9a89a6b46e38ddca196200b62f9fe677987303cbf15ca0949a1578b158dc38f5
+        sha256: c514db5b374b1a12053b328fd8f5fbfe31ee84dbd58b8972fa6f4abb8d6197ac
       - path: docs/plans/README.md
         sha256: aab18fb85a672467ba95f4080a7c6ae79899a0055358df5848cec5edd2380a21
       - path: docs/use-cases/README.md
