@@ -135,15 +135,15 @@ func TestAC255_UnitNegative_ProfileApplyPreservesInvalidConfiguration(t *testing
 		t.Fatal(err)
 	}
 	name := filepath.Join(dir, "config.yaml")
-	for _, value := range []string{"invalid", "null", `""`} {
-		data := []byte("profile: " + value + "\n")
+	for _, settings := range []string{"profile: invalid", "profile: null", `profile: ""`, "!!null profile: solo", "!!int profile: solo", "!!seq {}", "!!str { profile: solo }"} {
+		data := []byte(settings + "\n")
 		if err := os.WriteFile(name, data, 0644); err != nil {
 			t.Fatal(err)
 		}
 		for _, args := range [][]string{{"team", root}, {"--apply", "team", root}} {
 			var out, errs bytes.Buffer
-			if code := runProfile(args, &out, &errs); code != 1 || !strings.Contains(errs.String(), "profile must be solo or team") {
-				t.Fatalf("profile returned %d for %q: %s", code, value, &errs)
+			if code := runProfile(args, &out, &errs); code != 1 || !strings.Contains(errs.String(), ".clue/config.yaml") {
+				t.Fatalf("profile returned %d for %q: %s", code, settings, &errs)
 			}
 		}
 		after, err := os.ReadFile(name)

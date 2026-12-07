@@ -54,12 +54,13 @@ func Load(root string) (Config, error) {
 		return config, fmt.Errorf("%s: expected one YAML document", Path)
 	}
 	settings := document.Content[0]
-	if settings.Kind != yaml.MappingNode {
+	if settings.Kind != yaml.MappingNode || settings.ShortTag() != "!!map" {
 		return config, fmt.Errorf("%s: expected a YAML mapping", Path)
 	}
 	config.Present = true
 	if len(settings.Content) > 0 {
-		if len(settings.Content) != 2 || settings.Content[0].Value != "profile" {
+		key := settings.Content[0]
+		if len(settings.Content) != 2 || key.Kind != yaml.ScalarNode || key.ShortTag() != "!!str" || key.Value != "profile" {
 			return config, fmt.Errorf("%s: expected at most one profile setting", Path)
 		}
 		profile := settings.Content[1]

@@ -51,7 +51,7 @@ producers:
       - path: cmd/clue/plugin_test.go
         sha256: 67696b15e2511bb9e1435f59db8255bb5e32e74cace6d3fee679bacf819bf76f
       - path: cmd/clue/profile_test.go
-        sha256: a31489350805e7a6b7baf36b34cfcf823ca8de6b36098089aa32665f279bbec0
+        sha256: dca30051ee13ecba0d058c936734a8a4e713279529decb49aa9bba814c6f544f
       - path: cmd/clue/readable_references_test.go
         sha256: 66db1e40198fa13e065c9e1e185155feb02ab394004e4accbeed82f5907fe3e8
       - path: cmd/clue/references_test.go
