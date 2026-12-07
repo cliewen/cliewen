@@ -72,19 +72,36 @@ func runProfile(args []string, out, errs io.Writer) int {
 		origin = "repository policy"
 	}
 	fmt.Fprintf(out, "Current acceptance: %s on %s (%s)\n", policy.Mode, policy.Branch, origin)
+	switch {
+	case config.Profile == profile:
+		fmt.Fprintf(out, "Applying %s leaves %s unchanged.\n", profile, setupconfig.Path)
+	case config.Present:
+		fmt.Fprintf(out, "Applying %s updates %s.\n", profile, setupconfig.Path)
+	default:
+		fmt.Fprintf(out, "Applying %s creates %s.\n", profile, setupconfig.Path)
+	}
 	coordination := ids.Coordination()
-	fmt.Fprintf(out, "Current identity allocation: %s\n", coordination.Mode)
+	fmt.Fprintf(out, "Current identity allocation: %s", coordination.Mode)
+	if coordination.Remote != "" {
+		fmt.Fprintf(out, " via %s", coordination.Remote)
+	}
+	fmt.Fprintln(out)
+	recommended := acceptpolicy.Local
 	if profile == "team" {
-		fmt.Fprintln(out, "Recommendation: consider PR acceptance if the team needs a protected review boundary.")
-		if coordination.Mode == "local" {
-			fmt.Fprintln(out, "Recommendation: coordinate identity allocation before writers allocate IDs in parallel.")
-		}
+		recommended = acceptpolicy.PR
+	}
+	if recommended == policy.Mode {
+		fmt.Fprintf(out, "The %s acceptance recommendation matches the current mode.\n", recommended)
 	} else {
-		fmt.Fprintln(out, "Recommendation: local acceptance fits a maintainer who integrates locally.")
-		if coordination.Mode == "local" {
+		fmt.Fprintf(out, "Recommendation: consider %s acceptance instead of %s. This is a separate policy decision.\n", recommended, policy.Mode)
+	}
+	if coordination.Mode == "local" {
+		if profile == "team" {
+			fmt.Fprintln(out, "Recommendation: coordinate identity allocation before writers allocate IDs in parallel. Git coordination requires a shared remote.")
+		} else {
 			fmt.Fprintln(out, "Recommendation: local allocation fits one writer at a time.")
 		}
 	}
-	fmt.Fprintln(out, "This preview makes no changes. Change an adopted acceptance policy through its current workflow.")
+	fmt.Fprintln(out, "Use --apply to save the profile. Choose acceptance separately through its current workflow and enable shared allocation with clue id coordinate.")
 	return 0
 }

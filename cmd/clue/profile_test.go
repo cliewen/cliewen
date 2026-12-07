@@ -15,7 +15,7 @@ func TestAC254_UnitPositive_ProfileReadsSettingsWithoutWriting(t *testing.T) {
 	if code := runProfile([]string{"solo", root}, &out, &errs); code != 0 {
 		t.Fatalf("profile returned %d: %s", code, &errs)
 	}
-	for _, want := range []string{"local on main (default)", "Current identity allocation: local", "one writer at a time"} {
+	for _, want := range []string{"local on main (default)", "Current identity allocation: local", "one writer at a time", "Applying solo creates .clue/config.yaml"} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("preview did not include %q: %s", want, &out)
 		}
@@ -38,7 +38,7 @@ func TestAC254_UnitPositive_ProfileReadsSettingsWithoutWriting(t *testing.T) {
 	if code := runProfile([]string{"team", root}, &out, &errs); code != 0 {
 		t.Fatalf("profile returned %d: %s", code, &errs)
 	}
-	for _, want := range []string{"pr on integration (repository policy)", "coordinate identity allocation"} {
+	for _, want := range []string{"pr on integration (repository policy)", "coordinate identity allocation", "Git coordination requires a shared remote"} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("preview did not include %q: %s", want, &out)
 		}
@@ -81,7 +81,14 @@ func TestAC255_UnitPositive_ProfileApplyPreservesPolicyAndLedger(t *testing.T) {
 	if err := ids.Save(); err != nil {
 		t.Fatal(err)
 	}
-	names := []string{".clue/acceptance.yaml", ".clue/id-ledger.yaml"}
+	coordination, err := ledger.CoordinationBytes(ledger.Coordination{Mode: "git", Remote: "upstream"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, ledger.CoordinationPath), coordination, 0644); err != nil {
+		t.Fatal(err)
+	}
+	names := []string{".clue/acceptance.yaml", ".clue/id-ledger.yaml", ledger.CoordinationPath}
 	before := make(map[string][]byte)
 	for _, name := range names {
 		data, err := os.ReadFile(filepath.Join(root, name))
@@ -90,17 +97,27 @@ func TestAC255_UnitPositive_ProfileApplyPreservesPolicyAndLedger(t *testing.T) {
 		}
 		before[name] = data
 	}
+	var firstProfile []byte
 	for i := 0; i < 2; i++ {
 		out.Reset()
 		if code := runProfile([]string{"--apply", "team", root}, &out, &errs); code != 0 {
 			t.Fatalf("apply returned %d: %s", code, &errs)
+		}
+		saved, err := os.ReadFile(filepath.Join(root, ".clue/config.yaml"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if i == 0 {
+			firstProfile = saved
+		} else if !bytes.Equal(saved, firstProfile) {
+			t.Fatalf("repeat rewrote the profile: %q", saved)
 		}
 	}
 	if !strings.Contains(out.String(), "already saved") {
 		t.Fatalf("repeat did not report a no-op: %s", &out)
 	}
 	out.Reset()
-	if code := runProfile([]string{"solo", root}, &out, &errs); code != 0 || !strings.Contains(out.String(), "Saved profile: team") {
+	if code := runProfile([]string{"solo", root}, &out, &errs); code != 0 || !strings.Contains(out.String(), "Saved profile: team") || !strings.Contains(out.String(), "Applying solo updates .clue/config.yaml") || !strings.Contains(out.String(), "git via upstream") {
 		t.Fatalf("preview returned %d: %s %s", code, &out, &errs)
 	}
 	for _, name := range names {
@@ -118,19 +135,20 @@ func TestAC255_UnitNegative_ProfileApplyPreservesInvalidConfiguration(t *testing
 		t.Fatal(err)
 	}
 	name := filepath.Join(dir, "config.yaml")
-	data := []byte("profile: invalid\n")
-	if err := os.WriteFile(name, data, 0644); err != nil {
-		t.Fatal(err)
-	}
-	var out, errs bytes.Buffer
-	if code := runProfile([]string{"--apply", "team", root}, &out, &errs); code != 1 {
-		t.Fatalf("apply returned %d", code)
-	}
-	if code := runValidate([]string{root}, &out); code != 1 || !strings.Contains(out.String(), "profile must be solo or team") {
-		t.Fatalf("validate returned %d: %s", code, &out)
-	}
-	after, err := os.ReadFile(name)
-	if err != nil || !bytes.Equal(after, data) {
-		t.Fatalf("invalid config changed: %q, %v", after, err)
+	for _, value := range []string{"invalid", "null", `""`} {
+		data := []byte("profile: " + value + "\n")
+		if err := os.WriteFile(name, data, 0644); err != nil {
+			t.Fatal(err)
+		}
+		for _, args := range [][]string{{"team", root}, {"--apply", "team", root}} {
+			var out, errs bytes.Buffer
+			if code := runProfile(args, &out, &errs); code != 1 || !strings.Contains(errs.String(), "profile must be solo or team") {
+				t.Fatalf("profile returned %d for %q: %s", code, value, &errs)
+			}
+		}
+		after, err := os.ReadFile(name)
+		if err != nil || !bytes.Equal(after, data) {
+			t.Fatalf("invalid config changed: %q, %v", after, err)
+		}
 	}
 }

@@ -311,5 +311,5 @@ Feature: Onboarding — install to first green validate
     When the maintainer runs "clue profile --apply team"
     Then the selected profile is saved and reported in later previews
     And repeated application leaves the project unchanged
-    But invalid profile settings stop validation and application without overwriting the file
+    But invalid profile settings stop profile preview and application without overwriting the file
 ```

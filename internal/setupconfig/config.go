@@ -15,6 +15,7 @@ const Path = ".clue/config.yaml"
 
 type Config struct {
 	Profile string `yaml:"profile,omitempty"`
+	Present bool   `yaml:"-"`
 }
 
 func ValidProfile(profile string) bool {
@@ -44,16 +45,28 @@ func Load(root string) (Config, error) {
 		return config, err
 	}
 	d := yaml.NewDecoder(bytes.NewReader(data))
-	d.KnownFields(true)
-	if err := d.Decode(&config); err != nil {
+	var document yaml.Node
+	if err := d.Decode(&document); err != nil {
 		return config, fmt.Errorf("%s: %w", Path, err)
 	}
 	var extra any
 	if err := d.Decode(&extra); err != io.EOF {
 		return config, fmt.Errorf("%s: expected one YAML document", Path)
 	}
-	if config.Profile != "" && !ValidProfile(config.Profile) {
-		return config, fmt.Errorf("%s: profile must be solo or team", Path)
+	settings := document.Content[0]
+	if settings.Kind != yaml.MappingNode {
+		return config, fmt.Errorf("%s: expected a YAML mapping", Path)
+	}
+	config.Present = true
+	if len(settings.Content) > 0 {
+		if len(settings.Content) != 2 || settings.Content[0].Value != "profile" {
+			return config, fmt.Errorf("%s: expected at most one profile setting", Path)
+		}
+		profile := settings.Content[1]
+		if profile.Kind != yaml.ScalarNode || profile.Tag != "!!str" || !ValidProfile(profile.Value) {
+			return config, fmt.Errorf("%s: profile must be solo or team", Path)
+		}
+		config.Profile = profile.Value
 	}
 	return config, nil
 }

@@ -51,7 +51,7 @@ producers:
       - path: cmd/clue/plugin_test.go
         sha256: 67696b15e2511bb9e1435f59db8255bb5e32e74cace6d3fee679bacf819bf76f
       - path: cmd/clue/profile_test.go
-        sha256: 79225092d5a752be398f954f3833d7eb9a60bd77bed55f575f4577ea02ee35c7
+        sha256: a31489350805e7a6b7baf36b34cfcf823ca8de6b36098089aa32665f279bbec0
       - path: cmd/clue/readable_references_test.go
         sha256: 66db1e40198fa13e065c9e1e185155feb02ab394004e4accbeed82f5907fe3e8
       - path: cmd/clue/references_test.go
@@ -139,7 +139,7 @@ producers:
       - path: docs/capabilities/CAP-001-onboarding/README.md
         sha256: 0deb26a60056f03f75da8e45aa16c21fa2e515418854b4260bc69e61dc048119
       - path: docs/capabilities/CAP-001-onboarding/criteria.md
-        sha256: 982a02293c2c2eed1fb6a66089ac5f053fbe62e27ad8893107c754b19a8f467d
+        sha256: 5a473e0829634860d9ed0c1b2c896ef401fe9d295b191882778ebfc4eedd519c
       - path: docs/capabilities/CAP-001-onboarding/design.md
         sha256: bfcf676beada3b4fe3eaa848d0502f83badc7c1d76c10c0ebba5aae7bbdb838d
       - path: docs/capabilities/CAP-002-validate/README.md
@@ -675,7 +675,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: aa5ae5f9f8463374a5ae221623594d8c309b694c7ac320b5bf745c409d10605b
+        sha256: 179fa69c4bfe2a18575351ba7eb683488fa8cf750791ea3eab5a74c768564962
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
