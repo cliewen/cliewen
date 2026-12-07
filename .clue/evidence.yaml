@@ -126,8 +126,10 @@ producers:
         sha256: fb9bc0000128e12ce5fcc2726d1ae9e50afd9ddea39e67731a3d1daccd5c572e
       - path: docs/analysis/AN-039-configuration-parity-and-human-controls.md
         sha256: 700e3a8e95c3a299ea58099e01259f52e7d28aaa9aefa666ee432275565e52fb
+      - path: docs/analysis/AN-040-review-provider-pilot.md
+        sha256: b42e91b31f784f6496575706913c51f7e2630af7881acb53f81f02a03fe3be7e
       - path: docs/analysis/README.md
-        sha256: 93b89841f6257d85d635d7c1b9b6d9ef8dbec483782afeb846d037a46d9b0854
+        sha256: 1722fa6be24b49f20ddff34adc02c75298778f2fe458d1de98c2d1f97e0320d9
       - path: docs/architecture/README.md
         sha256: f106b401c47d368c957bbce7507720f39ad6306ce0d05bd8b253ddd353ce2e3a
       - path: docs/architecture/architecture.md
@@ -675,7 +677,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 179fa69c4bfe2a18575351ba7eb683488fa8cf750791ea3eab5a74c768564962
+        sha256: 8bf1e7ecc98c9d622c5c6c68bdc75d83f775e6ded35cc3028e926bf4fb798ef5
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
