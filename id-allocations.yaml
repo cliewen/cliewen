@@ -2470,6 +2470,11 @@ claims:
       state: reserved
       prefix: CH
       component: "213"
+    - id: CH-214
+      kind: numeric
+      state: reserved
+      prefix: CH
+      component: "214"
     - id: G-001
       kind: numeric
       state: reserved
@@ -3806,11 +3811,11 @@ high-water:
       state: reserved
       prefix: ADR
       component: "71"
-    - id: AN-040
+    - id: AN-041
       kind: numeric
       state: reserved
       prefix: AN
-      component: "40"
+      component: "41"
     - id: ARCH-003
       kind: numeric
       state: reserved
