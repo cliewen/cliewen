@@ -979,7 +979,9 @@ func TestUnit_AgenticReviewLoopConvergesOnCurrentCommit(t *testing.T) {
 		"start a new read-only reviewer without the implementation conversation",
 		"recover a tracked change's proposal from branch history",
 		"label it `in-context fallback`",
-		"only findings about correctness, intent mismatch, regressions, security, missing evidence, or unjustified complexity",
+		"In the same pass, review implemented intent alongside correctness, regressions, security and evidence",
+		"compare the delivered outcome with the proposal from Git history, accepted requirements and recorded human decisions",
+		"The reviewer returns findings without edits",
 		"operative requirement or declared intent that is violated",
 		"the concrete consequence",
 		"Apply authoritative decisions and the repository's explicit lifecycle rules",
@@ -988,7 +990,7 @@ func TestUnit_AgenticReviewLoopConvergesOnCurrentCommit(t *testing.T) {
 		"lifecycle-correct state are not actionable defects by themselves",
 		"a previous clean result applies only to the commit it reviewed",
 		"Do not mark the PR ready with unresolved blocking findings or without such a pass",
-		"Report the final review mode, reviewed commit, number of review passes run, and advisory findings left open",
+		"Report the final review mode, reviewed commit, number of review passes run, how the delivered change aligns with the agreed intent, and advisory findings left open",
 		// The severity gate is what makes the loop terminate: an undifferentiated
 		// list spends the same effort on a stale figure as on a corpus-breaking
 		// defect, and repairing the figure used to restart the whole pass.

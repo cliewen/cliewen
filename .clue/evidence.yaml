@@ -839,7 +839,7 @@ producers:
       - path: internal/scaffold/wallchecklist_test.go
         sha256: 6c1c2f1bfe990ff5bc7bf25647495a413f97af3d2b0e3c875bac35b19cec8a8a
       - path: internal/skills/generate_test.go
-        sha256: a44602b8a1d1d5a37ad77d402d996c994bf6a48adb148aa24316bf71c64066b4
+        sha256: ff20f1f265c49fb810df193b81377dec87365d51e5f7772531520568811203dc
       - path: internal/skills/readable_references_test.go
         sha256: a28b025e7652e172e344f5593996c320a49268642e09a60ada6c830a6ba82179
       - path: tools/export-evidence/main.go
