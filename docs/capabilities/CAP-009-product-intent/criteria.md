@@ -104,4 +104,13 @@ Feature: Product intent — one vision per corpus and optional use cases
     When Cliewen checks the result against the selected current proposal, base and context
     Then it reports structured findings without conferring acceptance or final review
     But an incomplete, malformed or stale result does not pass
+
+  @AC-258
+  Scenario: Prepare and check an intent review for any committed change
+    Test-type: Integration
+    Given a committed change with or without a tracked proposal
+    When the maintainer selects the candidate mode of "clue intent-review"
+    Then Cliewen supplies its committed comparison range, changed paths and an implementation intent brief
+    And checks a returned intent report against that same input
+    But a report from another mode or a changed candidate fails the binding check
 ```
