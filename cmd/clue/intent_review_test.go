@@ -142,6 +142,8 @@ func TestAC257_IntegrationNegative_CheckRejectsIncompleteMalformedAndStaleResult
 	check(incomplete, "assessment is incomplete")
 	check([]byte("{"), "invalid review result")
 	check(append(bytes.Clone(complete), []byte(" {}")...), "exactly one")
+	check(bytes.Replace(complete, []byte(`"status":"complete"`), []byte(`"status":"incomplete","Status":"complete"`), 1), "duplicate review result field")
+	check(bytes.Replace(complete, []byte(`"limitations":[]`), []byte{'"', 'x', '"', ':', '"', 0xff, '"'}, 1), "not UTF-8")
 	git("commit", "--allow-empty", "-m", "Advance proposal")
 	check(complete, "does not match")
 }

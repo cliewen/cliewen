@@ -195,6 +195,9 @@ func Check(input io.Reader, expected Result) (Result, error) {
 	if len(data) > maxResultBytes {
 		return Result{}, fmt.Errorf("review result exceeds the size limit")
 	}
+	if !utf8.Valid(data) {
+		return Result{}, fmt.Errorf("review result is not UTF-8")
+	}
 	var result Result
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -203,6 +206,9 @@ func Check(input io.Reader, expected Result) (Result, error) {
 	}
 	if err := decoder.Decode(new(any)); err != io.EOF {
 		return Result{}, fmt.Errorf("expected exactly one review result")
+	}
+	if err := checkJSONKeys(json.NewDecoder(bytes.NewReader(data))); err != nil {
+		return Result{}, err
 	}
 	if result.Version != expected.Version || result.Base != expected.Base || result.Candidate != expected.Candidate || result.InputSHA256 != expected.InputSHA256 {
 		return Result{}, fmt.Errorf("review result does not match the selected proposal, base and context")
@@ -232,4 +238,42 @@ func Check(input io.Reader, expected Result) (Result, error) {
 		}
 	}
 	return result, nil
+}
+
+// encoding/json accepts repeated field names and matches struct fields
+// case-insensitively. A review claim must have one value for each field.
+func checkJSONKeys(decoder *json.Decoder) error {
+	token, err := decoder.Token()
+	if err != nil {
+		return err
+	}
+	switch token {
+	case json.Delim('{'):
+		seen := map[string]bool{}
+		for decoder.More() {
+			key, err := decoder.Token()
+			if err != nil {
+				return err
+			}
+			name := key.(string) // The decoder requires strings for object keys.
+			folded := strings.ToUpper(name)
+			if seen[folded] {
+				return fmt.Errorf("duplicate review result field %q", name)
+			}
+			seen[folded] = true
+			if err := checkJSONKeys(decoder); err != nil {
+				return err
+			}
+		}
+	case json.Delim('['):
+		for decoder.More() {
+			if err := checkJSONKeys(decoder); err != nil {
+				return err
+			}
+		}
+	default:
+		return nil
+	}
+	_, err = decoder.Token()
+	return err
 }

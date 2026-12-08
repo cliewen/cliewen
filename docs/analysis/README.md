@@ -47,4 +47,5 @@ An incident where the corpus was green but later evidence contradicted it carrie
 - [AN-039 — Cliewen configuration parity and human approval controls](AN-039-configuration-parity-and-human-controls.md) · `active` — This map guides each remaining milestone in the configuration parity plan.
 - [AN-040 — Review provider pilot for hosted and local changes](AN-040-review-provider-pilot.md) · `active` — The configuration parity plan calls for testing whether an external reviewer can assess the exact change Cliewen will hand to a human.
 - [AN-041 — Compare Codex native review with the current Cliewen review](AN-041-native-review-comparison.md) · `active` — The review provider pilot found that the external pipeline could review local changes on Windows, but the live hosted runs failed to finish.
+- [AN-042 — Built-in proposal intent review on a planning change and a routine case](AN-042-built-in-proposal-review-trial.md) · `active` — The configuration parity plan calls for testing whether an independent reviewer can raise consequential questions before implementation using the built-in packet.
 <!-- clue:index:end -->

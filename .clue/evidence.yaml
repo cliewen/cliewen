@@ -37,7 +37,7 @@ producers:
       - path: cmd/clue/init_test.go
         sha256: 61acce05672ac81adc52733c3411f6743872a044c17483bc01fde2b167b5091d
       - path: cmd/clue/intent_review_test.go
-        sha256: c2b28bef23b86e0e50a7ddbd4efe4911b9f2886d0d5e50ffbad49d35c61b4da7
+        sha256: f512e34d43357626f1bc7afb822818ee0513708d4fbb35b0384363e841701a8f
       - path: cmd/clue/intent_test.go
         sha256: 76480eb55f3422ad69de45315858a9fbe2761d2c60dfb620bde584e300e359bc
       - path: cmd/clue/latest_test.go
@@ -132,8 +132,10 @@ producers:
         sha256: b42e91b31f784f6496575706913c51f7e2630af7881acb53f81f02a03fe3be7e
       - path: docs/analysis/AN-041-native-review-comparison.md
         sha256: 1faabda333e1fbfa8d13277f77edd890e77b4bdc1dc51f5d324c24ac066b6978
+      - path: docs/analysis/AN-042-built-in-proposal-review-trial.md
+        sha256: 41bd1b826c3361cb402e1bcd8239f88e0ec95bee0aaf3a7126b06270ed788271
       - path: docs/analysis/README.md
-        sha256: 2b8b4048dab6b7fbacdb715f60e108e4933bee4322b03166d3a464af93255a0b
+        sha256: 1b330a773e5f54fd7926ead34f8a7b553dfd3041dc67c5e6042c3c9f6170e611
       - path: docs/architecture/README.md
         sha256: d79a58959153440b104c11b9bcbfce0709143a60fb3908756c4dae1f6def1c48
       - path: docs/architecture/architecture.md
@@ -683,7 +685,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 22991496c76ca13816c441d38a14128de493328063dac523c0fbc4557ae93888
+        sha256: 81839e4e82504ccfa8a71a7dd49557d8d40a68cd8892cf05ccb7ad69213c56d3
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
