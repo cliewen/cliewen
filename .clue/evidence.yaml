@@ -36,6 +36,8 @@ producers:
         sha256: 5c31fd74c85784203302e79d0066048fbfd9ccb92d1091caff9bb6822e38d329
       - path: cmd/clue/init_test.go
         sha256: 61acce05672ac81adc52733c3411f6743872a044c17483bc01fde2b167b5091d
+      - path: cmd/clue/intent_review_test.go
+        sha256: c2b28bef23b86e0e50a7ddbd4efe4911b9f2886d0d5e50ffbad49d35c61b4da7
       - path: cmd/clue/intent_test.go
         sha256: 76480eb55f3422ad69de45315858a9fbe2761d2c60dfb620bde584e300e359bc
       - path: cmd/clue/latest_test.go
@@ -126,10 +128,14 @@ producers:
         sha256: fb9bc0000128e12ce5fcc2726d1ae9e50afd9ddea39e67731a3d1daccd5c572e
       - path: docs/analysis/AN-039-configuration-parity-and-human-controls.md
         sha256: 700e3a8e95c3a299ea58099e01259f52e7d28aaa9aefa666ee432275565e52fb
+      - path: docs/analysis/AN-040-review-provider-pilot.md
+        sha256: b42e91b31f784f6496575706913c51f7e2630af7881acb53f81f02a03fe3be7e
+      - path: docs/analysis/AN-041-native-review-comparison.md
+        sha256: 1faabda333e1fbfa8d13277f77edd890e77b4bdc1dc51f5d324c24ac066b6978
       - path: docs/analysis/README.md
-        sha256: 93b89841f6257d85d635d7c1b9b6d9ef8dbec483782afeb846d037a46d9b0854
+        sha256: 2b8b4048dab6b7fbacdb715f60e108e4933bee4322b03166d3a464af93255a0b
       - path: docs/architecture/README.md
-        sha256: f106b401c47d368c957bbce7507720f39ad6306ce0d05bd8b253ddd353ce2e3a
+        sha256: d79a58959153440b104c11b9bcbfce0709143a60fb3908756c4dae1f6def1c48
       - path: docs/architecture/architecture.md
         sha256: f4b25f2eb1b91e8cbbb24bc9ed39f85b117e391469b81f14b076faea36b67ef2
       - path: docs/architecture/core.md
@@ -185,11 +191,11 @@ producers:
       - path: docs/capabilities/CAP-008-local-verification/design.md
         sha256: cf531d328d53a2d445a35ad6459e474916d09f1606b62777474620a308fd8e50
       - path: docs/capabilities/CAP-009-product-intent/README.md
-        sha256: 4f1a9ae3c379882fb907b960e85391468ceaca668a336b7395db5b4ac046dcc5
+        sha256: eaab3956f8a12fcda866cc01c448d8fa52d3a1c16e1e6c80903fa5194872030a
       - path: docs/capabilities/CAP-009-product-intent/criteria.md
-        sha256: bc596fc33ba34b95d4d7dc1e34d18f8a5e25a79b4298daed5098a4c57acfc4fc
+        sha256: 017dba3ce4d4e8740d96b5c84b1c6cca3483b46d34e8e82c2cf64dbea75615ad
       - path: docs/capabilities/CAP-009-product-intent/design.md
-        sha256: 621ea47322ced16ebd028f6d52ca6da736d60f9d3349e32e49d67fc3507d2c1d
+        sha256: 7340a637edb94d35d61283cb6ca20f3fe7a78c5c54b963661108a4fccb5a38d1
       - path: docs/capabilities/CAP-010-team-safe-identity-allocation/README.md
         sha256: 31f8ff048f525c44210aa74a1e7e1ab6922ce264f6eb4c28f1b5bfc19989f354
       - path: docs/capabilities/CAP-010-team-safe-identity-allocation/criteria.md
@@ -412,6 +418,8 @@ producers:
         sha256: 68ff85e52165a7274d52890a1524d43d3789a043aca1cea822c18560b9caf016
       - path: docs/decisions/IDR-010-agents-are-reached-through-adapters-over-one-interface.md
         sha256: 64799ee557d61b596927f469c4ccaab5927153705d1fea779e7f42374dc411c9
+      - path: docs/decisions/IDR-011-bind-intent-review-to-committed-input.md
+        sha256: e55a7e1a8e7b7c860e1c41c3a7b8acf7b2852c25cc6dd305b2e3ee35abbd079e
       - path: docs/decisions/PDR-001-pr-approval-promotes-adrs.md
         sha256: 87d95d62e0faf7b3020814feacf2a949118d106dd8c3f394e125c48696e00010
       - path: docs/decisions/PDR-002-light-change-tier.md
@@ -557,9 +565,9 @@ producers:
       - path: docs/decisions/PDR-073-acceptance-needs-the-decision-not-a-brief.md
         sha256: 01e4ca33794349e2df4d4062b8a9036929222086f3363d6f77fc17aae09a49fe
       - path: docs/decisions/README.md
-        sha256: 14d1ee1a64839d09ce42f51c65c13311452a4c6bba48d62fc21e3074d9b33a5b
+        sha256: a8b82d12e473cd09e32e1e7234aa8b0da6a53893612cec7a09939ed0eb49fe5c
       - path: docs/design/README.md
-        sha256: f3afe48f467b6b9e1a8eb88ece3088ae6839a893c3efa03061c5f811fda76e69
+        sha256: 5de2e6ffe49d8b8fcd500a23aebf08d03d03430e153fac2a0757378f44b1bb77
       - path: docs/goals/G-001-verifiable-thread.md
         sha256: 551c5c200116d8c4482d2dc2f7eec2031c782fe54cf64c2cb2ae011aede8373b
       - path: docs/goals/G-002-versioned-clue-and-skills.md
@@ -675,7 +683,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 179fa69c4bfe2a18575351ba7eb683488fa8cf750791ea3eab5a74c768564962
+        sha256: 22991496c76ca13816c441d38a14128de493328063dac523c0fbc4557ae93888
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
@@ -908,6 +916,26 @@ producers:
         path: cmd/clue/init_test.go
         subject: test TestAC182_UnitPositive_InitReportsSkipsAndNextStep
         type: Unit
+        direction: positive
+      - id: AC-256
+        path: cmd/clue/intent_review_test.go
+        subject: test TestAC256_IntegrationNegative_PrepareRejectsInvalidInputs
+        type: Integration
+        direction: negative
+      - id: AC-256
+        path: cmd/clue/intent_review_test.go
+        subject: test TestAC256_IntegrationPositive_PrepareReadsCommittedProposalAndBaseContext
+        type: Integration
+        direction: positive
+      - id: AC-257
+        path: cmd/clue/intent_review_test.go
+        subject: test TestAC257_IntegrationNegative_CheckRejectsIncompleteMalformedAndStaleResults
+        type: Integration
+        direction: negative
+      - id: AC-257
+        path: cmd/clue/intent_review_test.go
+        subject: test TestAC257_IntegrationPositive_CheckReportsFindingsOnTheBoundInput
+        type: Integration
         direction: positive
       - id: AC-164
         path: cmd/clue/intent_test.go

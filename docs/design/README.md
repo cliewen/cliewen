@@ -9,6 +9,8 @@ Local acceptance has a separate Git transition flow: candidate preflight, intera
 
 Human reference presentation is separate from raw corpus identity and validation. The [readable-reference design](../capabilities/CAP-013-readable-references/design.md) explains the shared writing instruction, local naming index and explicit diagnostic subjects; none changes proof semantics or claims to measure comprehension.
 
+Before implementing a consequential proposal, a maintainer can request an independent intent review. Cliewen prepares a packet from the committed proposal and governing base context, checks the returned report against that input and leaves proposal decisions with the maintainer. The implemented candidate still goes through final review and acceptance. [Product intent design](../capabilities/CAP-009-product-intent/design.md) defines the review packet and result checks.
+
 This is Cliewen's cross-cutting behaviour overview. It explains how the agent workflow, deterministic CLI, durable corpus, CI wall, and human acceptance boundary work together. [Architecture](../architecture/README.md) covers their static boundaries; capability designs hold local implementation detail.
 
 ```mermaid

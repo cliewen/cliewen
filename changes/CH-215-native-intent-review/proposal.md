@@ -25,3 +25,7 @@ The main risk is building a portable handoff that reviewers can process but that
 - Verify the review input and result against the same committed proposal and base, including stale, malformed and incomplete results.
 - Exercise a consequential proposal and a routine change. Record findings that change the proposal or require a human choice, along with what the review could not establish.
 - Show that a proposal review does not satisfy review of the implemented candidate or grant acceptance authority.
+
+## What the pilot showed
+
+A separate reviewer received the built-in packet for the original planning proposal `bb98dfed856e9775d24e5888993a5fdc61c840ec` against base `54eca07354aabdd42f94cea3b1e8713a98e22efc`. It reproduced questions about delivery order and where to maintain lessons. It also suggested isolating the low readiness and required human pause cases in the proposed evidence. The reviewer used the packet, without the prior review findings. It named missing external configuration and pilot acceptance context as limitations. The CLI accepted the report on that input and rejected it against the revised proposal. It also rejected an accepted revision with no tracked proposal, while ordinary validation continues to run independently.

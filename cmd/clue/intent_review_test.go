@@ -1,0 +1,147 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/cliewen/cliewen/internal/intentreview"
+)
+
+const reviewProposal = "changes/CH-001-review/proposal.md"
+
+func reviewRepository(t *testing.T) (string, func(...string), func(string, string)) {
+	t.Helper()
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("Git is required")
+	}
+	root := t.TempDir()
+	git := func(args ...string) {
+		t.Helper()
+		cmd := exec.Command("git", args...)
+		cmd.Dir = root
+		if data, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v: %s", args, err, data)
+		}
+	}
+	write := func(name, content string) {
+		t.Helper()
+		file := filepath.Join(root, name)
+		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	git("init", "-b", "main")
+	git("config", "user.name", "Proposal Reviewer")
+	git("config", "user.email", "review@example.invalid")
+	write("docs/design.md", "Accepted design")
+	git("add", ".")
+	git("commit", "-m", "Accepted base")
+	git("switch", "-c", "proposal")
+	write(reviewProposal, "---\nid: CH-001\ntype: change\nstatus: open\n---\nCommitted proposal\n")
+	git("add", ".")
+	git("commit", "-m", "Propose change")
+	return root, git, write
+}
+
+func prepareReview(t *testing.T, root string) intentreview.Packet {
+	t.Helper()
+	var out, diag bytes.Buffer
+	if code := runIntentReview([]string{"prepare", "--context", "docs/design.md", root}, nil, &out, &diag); code != 0 {
+		t.Fatalf("prepare returned %d: %s", code, &diag)
+	}
+	var packet intentreview.Packet
+	if err := json.Unmarshal(out.Bytes(), &packet); err != nil {
+		t.Fatal(err)
+	}
+	return packet
+}
+
+func TestAC256_IntegrationPositive_PrepareReadsCommittedProposalAndBaseContext(t *testing.T) {
+	root, _, write := reviewRepository(t)
+	write(reviewProposal, "uncommitted proposal")
+	write("docs/design.md", "uncommitted design")
+	packet := prepareReview(t, root)
+	if !strings.Contains(packet.Proposal.Content, "Committed proposal") || len(packet.Context) != 1 ||
+		packet.Context[0].Content != "Accepted design" || packet.Brief == "" ||
+		packet.Base == packet.Candidate || packet.ResultTemplate.InputSHA256 == "" {
+		t.Fatalf("unexpected packet: %+v", packet)
+	}
+}
+
+func TestAC256_IntegrationNegative_PrepareRejectsInvalidInputs(t *testing.T) {
+	root, git, write := reviewRepository(t)
+	reject := func(args ...string) {
+		t.Helper()
+		var out, diag bytes.Buffer
+		call := append(append([]string{"prepare"}, args...), root)
+		if code := runIntentReview(call, nil, &out, &diag); code != 1 || out.Len() != 0 || diag.Len() == 0 {
+			t.Fatalf("%v: code %d, out %q, diagnostic %q", args, code, &out, &diag)
+		}
+	}
+	reject("--proposal", "main")
+	reject("--base", "missing")
+	reject("--context", "missing.md")
+	reject("--context", "../outside.md")
+	write("changes/CH-002-other/proposal.md", "another proposal")
+	git("add", ".")
+	git("commit", "-m", "Add another proposal")
+	reject()
+	git("switch", "main")
+	write("docs/design.md", "Advanced base")
+	git("commit", "-am", "Advance accepted base")
+	git("switch", "proposal")
+	reject()
+}
+
+func TestAC257_IntegrationPositive_CheckReportsFindingsOnTheBoundInput(t *testing.T) {
+	root, _, _ := reviewRepository(t)
+	result := prepareReview(t, root).ResultTemplate
+	result.Status = "complete"
+	result.Findings = []intentreview.Finding{{Title: "Scope", Source: reviewProposal, Consequence: "Extra maintenance", Action: "Narrow the proposal"}}
+	data, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out, diag bytes.Buffer
+	if code := runIntentReview([]string{"check", "--context", "docs/design.md", root}, bytes.NewReader(data), &out, &diag); code != 0 ||
+		!strings.Contains(out.String(), "Narrow the proposal") || diag.Len() != 0 {
+		t.Fatalf("check: code %d, output %q, diagnostic %q", code, &out, &diag)
+	}
+}
+
+func TestAC257_IntegrationNegative_CheckRejectsIncompleteMalformedAndStaleResults(t *testing.T) {
+	root, git, _ := reviewRepository(t)
+	result := prepareReview(t, root).ResultTemplate
+	result.Status = "complete"
+	complete, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result.Status = "incomplete"
+	result.Limitations = []string{"Missing domain context"}
+	incomplete, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	check := func(body []byte, diagnostic string) {
+		t.Helper()
+		var out, diag bytes.Buffer
+		if code := runIntentReview([]string{"check", "--context", "docs/design.md", root}, bytes.NewReader(body), &out, &diag); code != 1 ||
+			!strings.Contains(diag.String(), diagnostic) {
+			t.Fatalf("check: code %d, output %q, diagnostic %q", code, &out, &diag)
+		}
+	}
+	check(incomplete, "assessment is incomplete")
+	check([]byte("{"), "invalid review result")
+	check(append(bytes.Clone(complete), []byte(" {}")...), "exactly one")
+	git("commit", "--allow-empty", "-m", "Advance proposal")
+	check(complete, "does not match")
+}
