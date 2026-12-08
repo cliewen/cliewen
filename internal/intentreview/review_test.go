@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -51,6 +52,9 @@ func TestSanity_CandidateReviewFromSubdirectoryIncludesChangesOutsideIt(t *testi
 	}
 	if packet.Files == nil || !slices.Equal(*packet.Files, []string{"docs/other.md", "root.txt"}) {
 		t.Fatalf("changed files: %+v", packet.Files)
+	}
+	if !strings.Contains(packet.Brief, "git diff --no-relative ") {
+		t.Fatal("review command must include changes outside the current directory")
 	}
 	if len(packet.Context) != 2 || packet.Context[0].Path != "AGENTS.md" || packet.Context[1].Path != "docs/design.md" {
 		t.Fatalf("context: %+v", packet.Context)
