@@ -19,6 +19,20 @@ Maintainers should be able to check the Markdown their project publishes and cho
 
 The [configuration inventory](../../docs/analysis/AN-039-configuration-parity-and-human-controls.md) describes the candidate settings. Cliewen for OpenSpec documents advisory link, metadata and Mermaid checks, explicit document roots and exclusions, and optional writing controls. Its documented Node and parser dependencies are comparison evidence for the design decision.
 
+## Proposed check and writing boundaries
+
+Run optional checks only when a maintainer invokes the checker or explicitly adds it to CI. An enabled advisory category reports findings and material coverage limits without failing. Enforcement fails on findings, incomplete assessment or empty assessed scope. With all categories off, report that no check ran and skip discovery. Reject invalid configuration as a command error. A missing root is incomplete. Keep the existing validation command and CI caller independent.
+
+Use the optional check's explicit roots and fall back to `docs` when omitted. This differs from the OpenSpec edition's configurable `docsRoot` fallback. Scope settings do not move the native corpus. Allow a repository-local file existence check without reading an out-of-scope target's contents. A heading check requiring an out-of-scope or excluded file is incomplete. Define the supported Markdown and heading syntax in the design. Keep network link checks outside this change. Apply each matching metadata rule and verify overlapping rules.
+
+Apply optional writing controls at their workflow points. Optional documentation and decision guidance run when deciding which lasting records would help the reader. Humanizer runs during writing when enabled and accessible. Required repository writing rules still apply. Review optional release notes at change closure, using the configured repository-relative destination only for optional notes. Verify the destination when it is used. Keep required release notes in the repository's established destination, including this project's user-facing changelog.
+
+## Intent review
+
+The built-in review completed on proposal commit `0aec36f74fa8aac7688195e48852d2a6339005f5` against base `9f520d3ae218d5b6dc1b5505c3b357feaf27971a`. It identified four gaps: Mermaid distribution, activation and empty scope, parity in scope and link coverage, and precedence of optional writing controls. The boundaries above address the last three. The parser decision remains open. The review used the OpenSpec configuration reference from `20f614efbc1663d6b21c10207a775afa05394ffb` as supplemental evidence outside the packet digest.
+
+A prepared Windows probe used Node 24 and this source repository's installed Mermaid 11.16.0. It parsed a complete flowchart and rejected a flowchart with a missing edge target. This confirms those two cases with local guide dependencies. It supplies no installation or portability evidence for an adopter who has only the Go binary.
+
 ## Challenge
 
 The main risk is a green report that convinces the maintainer a broken guide was checked, or a switch that hides a required record from acceptance. One alternative is to keep the deterministic Go validator as it is and have projects run their existing documentation tools explicitly. Test the smallest useful path on the same fixtures under advisory and enforced settings. Include a broken link, invalid metadata, a malformed Mermaid block, an excluded file and an unavailable parser. Also exclude or disable an optional check for a deliberately broken required record, and show that the corpus still fails validation. Revise the design if a missing parser or unassessed scope can appear as a successful assessment, or if the proposed parser arrangement cannot preserve routine installation and use. Even a syntactically valid diagram and a working link can leave the reader unable to complete a task.
