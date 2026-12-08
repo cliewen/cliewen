@@ -159,7 +159,7 @@ producers:
       - path: docs/capabilities/CAP-002-validate/criteria.md
         sha256: 8fdb1e9d55eef5a45b752ea74fcabd885b09ba38a28457d67d05b031c179f042
       - path: docs/capabilities/CAP-002-validate/design.md
-        sha256: 31c73c796894116330d03d3393ff530811ea0234d7436c020d7ea8103d55f117
+        sha256: feb065564f87a7c7cb2e888ad1f3733c83ee711f39b50fc9579472849d7fcc53
       - path: docs/capabilities/CAP-003-extract/README.md
         sha256: 12588a6ab8725ed63389bc19bf5deaa096ed42c9867f2fe30ca81789f75549ea
       - path: docs/capabilities/CAP-003-extract/criteria.md
@@ -769,7 +769,7 @@ producers:
       - path: internal/corpus/skillversions_unix_test.go
         sha256: c5deadce08b1eafba6790b98ee78b47691c3235aeabede58160d0683b8807347
       - path: internal/docscheck/check_test.go
-        sha256: d2d78f3ce19ea710304914e1dd9fcb1ec8fbc3e8892c6d3862fbea16fe6a6b96
+        sha256: 059c540f81d035ce8a48a97850eb53db5225e1f4ffc313da2a31b001683e159d
       - path: internal/evidence/evidence_test.go
         sha256: 0e2ebaee0f330d20d77d0a93714f12119815e568e7d49803c45fe325305bd0be
       - path: internal/evidenceexport/examples_test.go
@@ -2662,6 +2662,11 @@ producers:
       - id: AC-261
         path: internal/docscheck/check_test.go
         subject: test TestAC261_UnitNegative_IncompleteAndEmptyScopeDoNotPassEnforcement
+        type: Unit
+        direction: negative
+      - id: AC-261
+        path: internal/docscheck/check_test.go
+        subject: test TestAC261_UnitNegative_UnassessedLinksAndTrailingFrontmatterDoNotPass
         type: Unit
         direction: negative
       - id: AC-261

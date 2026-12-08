@@ -150,7 +150,7 @@ CLI reports show names with secondary IDs, such as “Onboarding (CAP-001): cove
 
 Run `clue docs check` to check selected Markdown files. By default it checks local links and metadata under `docs` and reports findings without failing. Set `documentationChecks.roots` and `exclude` in `.clue/config.yaml` to select other paths. Set `links`, `metadata` or `mermaid` to `advisory`, `enforce` or `off`. An enforced check fails for findings, incomplete assessment or empty scope. Look at the status for each category before relying on the report. `clue validate` still checks the required corpus independently.
 
-Link checking covers Markdown links and images with relative targets. To check a heading, include the target Markdown file in the selected scope. External URLs, site-root routes and raw HTML links are outside this check. Heading IDs use Goldmark's Markdown rules. You can apply `metadataRules` by file or subtree, and require fields or restrict allowed string values.
+Link checking covers Markdown links and images with relative targets. To check a heading, include the target Markdown file in the selected scope. External URLs and site-root routes are skipped. Local links in raw HTML, HTML source sets and unresolved explicit Markdown references make the result incomplete. Heading IDs use Goldmark's Markdown rules. You can apply `metadataRules` by file or subtree, and require fields or restrict allowed string values.
 
 Mermaid is off by default. If you enable it, install the pinned packages in a directory you trust with Node.js 22.12 or newer and pass the Mermaid package path explicitly.
 

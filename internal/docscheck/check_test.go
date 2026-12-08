@@ -89,6 +89,36 @@ func TestAC261_UnitNegative_IncompleteAndEmptyScopeDoNotPassEnforcement(t *testi
 	}
 }
 
+func TestAC261_UnitNegative_UnassessedLinksAndTrailingFrontmatterDoNotPass(t *testing.T) {
+	root := t.TempDir()
+	cfg := setupconfig.DocumentationChecks{Links: "enforce", Metadata: "enforce", Mermaid: "off"}
+	for _, sample := range []struct {
+		text     string
+		category string
+		status   string
+	}{
+		{"<a href='missing.md'>Broken link</a>\n", "links", "incomplete"},
+		{"The page has an <img SRC=missing.png> here.\n", "links", "incomplete"},
+		{"[Broken link][undefined]\n", "links", "incomplete"},
+		{"[**Missing**][]\n", "links", "incomplete"},
+		{"---\ntype: page\n...\nextra: [broken\n---\n# Page\n", "metadata", "findings"},
+	} {
+		writeDoc(t, root, "docs/page.md", sample.text)
+		report := runCheck(t, root, cfg, nil)
+		status := report.Links.Status
+		if sample.category == "metadata" {
+			status = report.Metadata.Status
+		}
+		if !report.Failed() || status != sample.status {
+			t.Fatalf("%q: %+v", sample.text, report)
+		}
+	}
+	writeDoc(t, root, "docs/page.md", "A standalone [label] and an <a href='https://example.invalid'>external link</a>.\n\n~~~text\n[code][literal]\n~~~\n")
+	if report := runCheck(t, root, cfg, nil); report.Failed() {
+		t.Fatalf("ordinary text and out-of-scope links failed: %+v", report)
+	}
+}
+
 func TestAC262_UnitPositive_MermaidReportsSyntaxAndSkipsParserWithoutFences(t *testing.T) {
 	root := t.TempDir()
 	cfg := setupconfig.DocumentationChecks{Links: "off", Metadata: "off", Mermaid: "advisory"}

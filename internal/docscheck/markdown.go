@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"io"
+	"io/fs"
 	"net/url"
 	"path"
 	"slices"
@@ -16,18 +18,20 @@ import (
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
+	"golang.org/x/net/html"
 	"gopkg.in/yaml.v3"
-	"io/fs"
 )
 
 type document struct {
-	name          string
-	metadata      map[string]any
-	metadataError error
-	headings      map[string]bool
-	hasHTML       bool
-	links         []string
-	diagrams      [][]byte
+	name                string
+	metadata            map[string]any
+	metadataError       error
+	headings            map[string]bool
+	hasHTML             bool
+	rawHTMLLink         bool
+	unresolvedReference bool
+	links               []string
+	diagrams            [][]byte
 }
 
 func parseDocument(name string, data []byte) document {
@@ -43,15 +47,30 @@ func parseDocument(name string, data []byte) document {
 		}
 		if found {
 			source = body
-			doc.metadataError = yaml.Unmarshal(yamlData, &doc.metadata)
+			decoder := yaml.NewDecoder(bytes.NewReader(yamlData))
+			doc.metadataError = decoder.Decode(&doc.metadata)
 			if doc.metadataError == nil && doc.metadata == nil {
 				doc.metadataError = fmt.Errorf("frontmatter must be a YAML mapping")
+			}
+			if doc.metadataError == nil && decoder.Decode(new(any)) != io.EOF {
+				doc.metadataError = fmt.Errorf("frontmatter must contain exactly one YAML mapping")
 			}
 		} else {
 			doc.metadataError = fmt.Errorf("frontmatter has no closing delimiter")
 		}
 	}
-	md := goldmark.New(goldmark.WithExtensions(extension.Table), goldmark.WithParserOptions(parser.WithAutoHeadingID()))
+	inline := parser.DefaultInlineParsers()
+	for i, entry := range inline {
+		if entry.Value == parser.NewLinkParser() {
+			inline[i].Value = &explicitReferences{InlineParser: parser.NewLinkParser(), unresolved: &doc.unresolvedReference}
+		}
+	}
+	md := goldmark.New(goldmark.WithExtensions(extension.Table), goldmark.WithParser(parser.NewParser(
+		parser.WithBlockParsers(parser.DefaultBlockParsers()...),
+		parser.WithInlineParsers(inline...),
+		parser.WithParagraphTransformers(parser.DefaultParagraphTransformers()...),
+		parser.WithAutoHeadingID(),
+	)))
 	tree := md.Parser().Parse(text.NewReader(source))
 	_ = ast.Walk(tree, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
@@ -68,8 +87,12 @@ func parseDocument(name string, data []byte) document {
 					doc.headings[string(value)] = true
 				}
 			}
-		case *ast.RawHTML, *ast.HTMLBlock:
+		case *ast.RawHTML:
 			doc.hasHTML = true
+			doc.rawHTMLLink = doc.rawHTMLLink || hasUnassessedHTMLLink(n.Text(source))
+		case *ast.HTMLBlock:
+			doc.hasHTML = true
+			doc.rawHTMLLink = doc.rawHTMLLink || hasUnassessedHTMLLink(n.Text(source))
 		case *ast.FencedCodeBlock:
 			if bytes.EqualFold(n.Language(source), []byte("mermaid")) {
 				var diagram bytes.Buffer
@@ -83,6 +106,60 @@ func parseDocument(name string, data []byte) document {
 		return ast.WalkContinue, nil
 	})
 	return doc
+}
+
+// Goldmark consumes the second label of an explicit unresolved reference while
+// preserving it as text. Notice that decision without changing Markdown's AST.
+type explicitReferences struct {
+	parser.InlineParser
+	unresolved *bool
+}
+
+func (p *explicitReferences) Parse(parent ast.Node, input text.Reader, pc parser.Context) ast.Node {
+	line, before := input.PeekLine()
+	explicit := bytes.HasPrefix(line, []byte("]["))
+	node := p.InlineParser.Parse(parent, input, pc)
+	if explicit && node == nil {
+		_, after := input.Position()
+		if after.Start > before.Start+1 {
+			*p.unresolved = true
+		}
+	}
+	return node
+}
+
+func (p *explicitReferences) CloseBlock(parent ast.Node, input text.Reader, pc parser.Context) {
+	p.InlineParser.(parser.CloseBlocker).CloseBlock(parent, input, pc)
+}
+
+func hasUnassessedHTMLLink(source []byte) bool {
+	tokenizer := html.NewTokenizer(bytes.NewReader(source))
+	for {
+		switch tokenizer.Next() {
+		case html.ErrorToken:
+			return tokenizer.Err() != io.EOF
+		case html.StartTagToken, html.SelfClosingTagToken:
+			for _, attribute := range tokenizer.Token().Attr {
+				switch attribute.Key {
+				case "href", "src", "poster", "cite", "action", "formaction", "background", "data":
+					if attribute.Val != "" {
+						target, err := url.Parse(strings.TrimSpace(attribute.Val))
+						if err != nil || localDestination(target) {
+							return true
+						}
+					}
+				case "srcset":
+					if strings.TrimSpace(attribute.Val) != "" {
+						return true
+					}
+				}
+			}
+		}
+	}
+}
+
+func localDestination(target *url.URL) bool {
+	return !target.IsAbs() && target.Host == "" && !strings.HasPrefix(target.Path, "/")
 }
 
 func linkDestination(raw []byte) string {
@@ -128,6 +205,12 @@ func checkLinks(result *Category, scope *scope, docs []document) {
 		selected[doc.name] = doc
 	}
 	for _, doc := range docs {
+		if doc.rawHTMLLink {
+			result.add(doc.name, "incomplete", "local raw HTML links and source sets are outside Markdown link checking")
+		}
+		if doc.unresolvedReference {
+			result.add(doc.name, "incomplete", "explicit Markdown link reference has no resolved definition")
+		}
 		for _, raw := range doc.links {
 			target, err := url.Parse(raw)
 			if err != nil {
@@ -135,7 +218,7 @@ func checkLinks(result *Category, scope *scope, docs []document) {
 				result.add(doc.name, "finding", fmt.Sprintf("invalid link %q", raw))
 				continue
 			}
-			if target.IsAbs() || target.Host != "" || strings.HasPrefix(target.Path, "/") {
+			if !localDestination(target) {
 				result.Skipped++
 				continue
 			}
