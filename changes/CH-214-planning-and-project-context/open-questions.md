@@ -14,7 +14,7 @@ The [active plan](../../docs/plans/P-026-configuration-and-workflow-parity.md) p
 
 The maintainer selected a native Cliewen intent review for the review milestone. It should independently challenge a proposal's intent, scope, maintainability and consequential assumptions before implementation when these are uncertain. The existing final candidate review continues to cover the implemented change. The external `pr-review` skill served as the pilot and will not be adopted as the implementation. A separate tracked change under the existing review milestone should define and deliver the native feature.
 
-The order remains open. Under local acceptance this planning change is already initiated and paused before implementation. The maintainer can finish planning first and use what its pilot taught, or defer this proposal with its reservation and review history preserved so the native intent review change can start first.
+The maintainer chose to defer this proposal so the native intent review change can start first. The proposal, identity reservation and review history remain on `ch-214-planning-and-project-context`. After the native feature is accepted, reconcile this proposal with the accepted base and use the built-in review before asking to start implementation.
 
 ## Where should optional lesson retrieval look?
 
