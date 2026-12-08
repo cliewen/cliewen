@@ -15,6 +15,8 @@ The tracked final review compares the committed outcome with the agreed intent i
 
 This is Cliewen's cross-cutting behaviour overview. It explains how the agent workflow, deterministic CLI, durable corpus, CI wall, and human acceptance boundary work together. [Architecture](../architecture/README.md) covers their static boundaries; capability designs hold local implementation detail.
 
+Before consequential implementation, `clue planning` can expose the project's optional planning controls, score readiness from supplied inputs and retrieve selected supplemental documents. The agent still consults governing corpus context and waits for a human answer when the proposed behavior requires one. [Focused context design](../capabilities/CAP-007-focused-context/design.md) defines the optional reads.
+
 ```mermaid
 sequenceDiagram
     participant U as User

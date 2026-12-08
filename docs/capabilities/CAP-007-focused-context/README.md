@@ -9,6 +9,8 @@ goal: G-001
 
 # CAP-007 — Focused corpus context
 
+`clue planning` reads effective planning settings and returns explicitly requested supplemental sources and existing guidance. Agents can assess readiness and limit extra reading while continuing to use the normal corpus slice and required human decisions.
+
 An engineer or agent can start from one known corpus identity and read only the durable artifacts that identity depends on. `clue context <id> [path]` resolves an artifact ID, acceptance-criterion ID, or milestone ID, then emits the owning artifact and the artifacts it links, out to a stated number of hops. It replaces manual path search and the parked `clue locate` idea with one deterministic read path.
 
 The slice is intentionally directional. Following reverse links from a goal would pull most of a mature corpus into one result and recreate the mandatory full-corpus read this capability exists to remove. A caller starts from the artifact closest to the task — often a criterion, capability, decision, or milestone — and receives its declared durable dependencies.

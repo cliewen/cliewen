@@ -9,6 +9,10 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ## [Unreleased]
 
+### Added
+
+- Inspect planning settings with `clue planning`. Consequential changes can use advisory readiness scores, bounded supplemental context and an opt-in read of existing project guidance. Set the options in `.clue/config.yaml`.
+
 ### Changed
 
 - Review any committed change by passing `--candidate` to `clue intent-review prepare` and `clue intent-review check`. The tracked final review now compares the delivered outcome and scope with the agreed intent in the same pass as correctness and evidence.

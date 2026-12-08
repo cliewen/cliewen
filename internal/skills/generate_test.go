@@ -967,6 +967,24 @@ func TestAC132_UnitPositive_ConcurrentOrClosedPRStateFailsSafely(t *testing.T) {
 	}
 }
 
+func TestUnit_OptionalPlanningKeepsTheHumanPause(t *testing.T) {
+	delta := mustRenderSkill(t, "clue-delta/skill.md")
+	for _, rule := range []string{
+		"Use `clue context` and the required repository guidance for governing material",
+		"A low score alone is advisory",
+		"record the question and pause until answered even when optional readiness or context selection is off",
+		"Routine work can proceed with its ordinary context and checks",
+	} {
+		if !strings.Contains(delta, rule) {
+			t.Errorf("tracked workflow is missing %q", rule)
+		}
+	}
+	plan := mustRenderSkill(t, "clue-plan/skill.md")
+	if !strings.Contains(plan, "Explicit plan requests, required delivery links, plan health checks and human decisions still follow this workflow") {
+		t.Fatal("optional planning switch must preserve required planning work")
+	}
+}
+
 func TestUnit_AgenticReviewLoopConvergesOnCurrentCommit(t *testing.T) {
 	rendered := map[string]string{}
 	for _, name := range skillNames {

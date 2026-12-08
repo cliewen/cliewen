@@ -1251,6 +1251,13 @@ events:
     - {id: CH-216, kind: numeric, state: retired, prefix: CH, component: "216"}
     - {id: CH-216-tasks, kind: opaque, state: retired}
     - {id: CH-216-open-questions, kind: opaque, state: retired}
+    - {id: AC-259, kind: numeric, state: reserved, prefix: AC, component: "259"}
+    - {id: AC-260, kind: numeric, state: reserved, prefix: AC, component: "260"}
+    - {id: PDR-075, kind: numeric, state: reserved, prefix: PDR, component: "75"}
+    - {id: AC-259, kind: numeric, state: live, prefix: AC, component: "259"}
+    - {id: AC-260, kind: numeric, state: live, prefix: AC, component: "260"}
+    - {id: PDR-075, kind: numeric, state: live, prefix: PDR, component: "75"}
+    - {id: M-119, kind: numeric, state: retired, prefix: M, component: "119"}
 high-water:
     - {id: CH-183, kind: numeric, state: reserved, prefix: CH, component: "183"}
     - {id: AN-038, kind: numeric, state: reserved, prefix: AN, component: "38"}

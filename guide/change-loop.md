@@ -72,6 +72,22 @@ Give the packet to a separate reviewer and ask for JSON in the supplied result f
 
 ## 3. Implement
 
+For changes with a difficult scope or delivery decision, run `clue planning` to see the project's settings. Use `clue context` for the governing records. Add relevant supplemental files with repeated `--source <path>` options, in order of importance. Use `--lesson <path>` for one relevant capability design or existing contributor or operations guide when lesson retrieval is enabled.
+
+Set these options in `.clue/config.yaml`. Defaults apply to fresh and existing repositories.
+
+| Key | Default | Effect |
+|---|---|---|
+| `readiness.enabled` | `true` | Assess consequential work before implementation. |
+| `readiness.threshold` | `3` | Use a threshold from 2 to 4. Supply outcome and feasibility scores from 1 to 4 with `--outcome` and `--feasibility`. The lower score is advisory. |
+| `contextSelection.mode` | `guided` | Set to `off` to skip supplemental reads. |
+| `contextSelection.roots`, `exclude` | `[]`, `[]` | Empty roots mean `docs`. Use literal repository-relative paths for roots and exclusions. |
+| `contextSelection.maxFiles` | `8` | Read at most 1 to 100 distinct requested supplemental files. The command reports skipped files. |
+| `features.planning` | `true` | Turn off optional plan upkeep with `false`. |
+| `learnings.enabled` | `false` | Allow one separate guidance read from an existing design, `CONTRIBUTING.md`, `docs/operations.md` or `guide/operations.md`. |
+
+If a missing answer would change what you build, record the question and wait for the maintainer's answer. This also applies when readiness and supplemental context are off. When a comparison with current behavior changes the criteria or the order of work, record the options in the proposal. A prototype is a per-task choice. State what it can establish and what result would change the approach.
+
 Before starting or resuming work for a milestone, the agent checks that the plan still serves its goal, the milestone is still wanted and achievable, and the remaining dependencies and order still make sense. It checks again when new evidence challenges the campaign. A passing check needs no record. If the plan no longer holds, the agent writes the mismatch and options in `open-questions.md`, pauses affected work, and asks a human to choose the replan. It declares that revision in the plan before resuming. Most replans are delivery adjustments, not decisions. A typed decision record is needed only when the selected course will constrain future work.
 
 Change the permanent corpus and implementation together. Behavior-changing work names the Gherkin criteria it serves. A new or revised machine-proven criterion declares `Test-type: Unit`, `Integration`, `E2E`, or `Performance` and requires classified positive and negative executable references in `.clue/evidence.yaml`, unless it explicitly records `(single-direction)`. Each executable carries one canonical AC identity, type and direction in native metadata, executable-bound custom metadata, or a stable naming fallback. Repository-owned exporters attribute and aggregate those references across every framework. The judge checks their identities and input fingerprints without running exporters or tests. A genuine `Test-type: Human` uses the human evidence recorded in the change proposal; `@draft` exempts one not-yet-proven criterion; an unannotated legacy criterion retains one reference. Regenerate the repository's export after changing tests or their discovery inputs.

@@ -30,4 +30,21 @@ Feature: Focused corpus context
     And an acceptance-criterion or milestone ID starts from the artifact that declares it
     And a stated depth widens the slice, with "all" following every outgoing edge to exhaustion and holding nothing back
     But an unfollowed edge leaving an artifact the slice did not include is not reported, and an unknown or ambiguously declared ID exits non-zero, names the ID, and emits no artifact content
+
+  @AC-259
+  Scenario: Inspect and use optional planning and readiness settings
+    Test-type: Unit
+    Given a repository with omitted or explicit planning settings
+    When the operator reads effective settings, assesses readiness, or saves a setup profile
+    Then valid settings supply documented defaults, honor opt-outs and survive profile writes
+    And a low readiness score is advisory
+    But malformed or unsupported settings fail without changing the saved configuration
+
+  @AC-260
+  Scenario: Select supplemental project context and guidance
+    Test-type: Unit
+    Given explicit supplemental Markdown paths and a selected lesson
+    When the operator requests reads under the effective planning settings
+    Then the command emits eligible distinct sources within the configured budget and the opt-in lesson from its existing home
+    But off, excluded, unsafe and over-budget sources are withheld with a reason
 ```

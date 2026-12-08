@@ -50,6 +50,8 @@ producers:
         sha256: 8e4a8d6ceffdf357ad3e8e77fc1905ad8113e3a0a45e43de7fa1a1f3633042b1
       - path: cmd/clue/notifier_test.go
         sha256: 2afad91491d66bcb7a0855793cb1194b3a2bc7015fd1356a9e7622a4b3f0d0e2
+      - path: cmd/clue/planning_test.go
+        sha256: febe2a7cb0040d80db68ab01f89b02a87790f4f8d9ccc71bd739f065d9fb3409
       - path: cmd/clue/plugin_test.go
         sha256: 67696b15e2511bb9e1435f59db8255bb5e32e74cace6d3fee679bacf819bf76f
       - path: cmd/clue/profile_test.go
@@ -181,11 +183,11 @@ producers:
       - path: docs/capabilities/CAP-006-collaborative-handoffs/design.md
         sha256: 4da7e9892d07c874c3987059d382349f0cf635e843b70d77885c9b3bd107356e
       - path: docs/capabilities/CAP-007-focused-context/README.md
-        sha256: 7580a43131197197076bfcbf6101ec04bdb88deae6ac11664fb0ce1048bed638
+        sha256: 5e0120cf5da165724d9e78dfbfad85ee0e3631abcd5c4df4edea31e940cad983
       - path: docs/capabilities/CAP-007-focused-context/criteria.md
-        sha256: 54c78ff6e2436b145123155ef271a3738dbd2c4b9d856ea4d2af7fcdb9ddffc6
+        sha256: 1f188780aafb01f9c30d31caf967d0750ec056ca0d45914bc2a651e30a7afb45
       - path: docs/capabilities/CAP-007-focused-context/design.md
-        sha256: d31d2cc91a8f3ecadbe8133f27795b7f6f6104942051007c410e086375d25d78
+        sha256: c36d9aa59aa06bc2cd12e27787074b7fa49134792cad8fbc231f63310e274894
       - path: docs/capabilities/CAP-008-local-verification/README.md
         sha256: 195192824e025b56d7a388c32714264b3eb3d75c189f82052db1d6bacecf35ce
       - path: docs/capabilities/CAP-008-local-verification/criteria.md
@@ -568,10 +570,12 @@ producers:
         sha256: 01e4ca33794349e2df4d4062b8a9036929222086f3363d6f77fc17aae09a49fe
       - path: docs/decisions/PDR-074-review-implemented-intent-in-the-final-pass.md
         sha256: 74cc5c269329b00eee72edcff4f9b4e8f6258f2b93f6ea725b763bd74cfad75e
+      - path: docs/decisions/PDR-075-configure-optional-planning-guidance.md
+        sha256: 51082c90109933540a0dfccffd640144442e8cf7e2e2dfa2a0d68f84cf9d4f66
       - path: docs/decisions/README.md
-        sha256: 1aa49c4b7dade365531738cc587d172d356b7787f250b923ecce53fd338d357e
+        sha256: e77fd5ac386a021e33f585316da4645cdb541635696068051236dc153699e621
       - path: docs/design/README.md
-        sha256: 43172ff0c95b987353e6a020e459ab4b879d4505bfa4e7e33fdf371407d21a45
+        sha256: dde482535cc16ec3d67af761761204d4212506c855f45fcae8eb7650d7968b2e
       - path: docs/goals/G-001-verifiable-thread.md
         sha256: 551c5c200116d8c4482d2dc2f7eec2031c782fe54cf64c2cb2ae011aede8373b
       - path: docs/goals/G-002-versioned-clue-and-skills.md
@@ -687,7 +691,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 81839e4e82504ccfa8a71a7dd49557d8d40a68cd8892cf05ccb7ad69213c56d3
+        sha256: 9e44d3f0b2c6c8589ff9dd7dc52a9d8b16052fd19111aded16f4590804d391db
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
@@ -838,8 +842,10 @@ producers:
         sha256: 635043fff934725ae4d47794ba474d7b8c37550e9cc11ff18cff2a527044317e
       - path: internal/scaffold/wallchecklist_test.go
         sha256: 6c1c2f1bfe990ff5bc7bf25647495a413f97af3d2b0e3c875bac35b19cec8a8a
+      - path: internal/setupconfig/config_test.go
+        sha256: 1c4c724976d18fe4768722d34d32cf64c5535d6568171b5a9c742f0786fbac34
       - path: internal/skills/generate_test.go
-        sha256: ff20f1f265c49fb810df193b81377dec87365d51e5f7772531520568811203dc
+        sha256: 38414847af0f384b9edc4ad024f5ad945cf92d7162d55e472b8e32cd30246849
       - path: internal/skills/readable_references_test.go
         sha256: a28b025e7652e172e344f5593996c320a49268642e09a60ada6c830a6ba82179
       - path: tools/export-evidence/main.go
@@ -1312,6 +1318,26 @@ producers:
       - id: AC-087
         path: cmd/clue/notifier_test.go
         subject: test TestAC087_UnitPositive_TheNoticeSurvivesACapturedStream
+        type: Unit
+        direction: positive
+      - id: AC-259
+        path: cmd/clue/planning_test.go
+        subject: test TestAC259_UnitNegative_InvalidPlanningSettingsArePreserved
+        type: Unit
+        direction: negative
+      - id: AC-259
+        path: cmd/clue/planning_test.go
+        subject: test TestAC259_UnitPositive_PlanningDefaultsAndSavedOptOuts
+        type: Unit
+        direction: positive
+      - id: AC-260
+        path: cmd/clue/planning_test.go
+        subject: test TestAC260_UnitNegative_PlanningSkipsSourcesOutsideSelectionAndBudget
+        type: Unit
+        direction: negative
+      - id: AC-260
+        path: cmd/clue/planning_test.go
+        subject: test TestAC260_UnitPositive_PlanningReadsSelectedSourcesAndOptInLesson
         type: Unit
         direction: positive
       - id: AC-039
