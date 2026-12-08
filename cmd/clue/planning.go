@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path"
 	"slices"
@@ -120,7 +121,7 @@ func (r *planningReport) readDocuments(repository string, sources []string, less
 		switch {
 		case config.Mode == "off":
 			r.skip(name, "context selection is off")
-		case scopedPath(name, config.Exclude):
+		case excludedPath(name, config.Exclude):
 			r.skip(name, "excluded")
 		case !scopedPath(name, roots):
 			r.skip(name, "outside supplemental roots")
@@ -140,7 +141,7 @@ func (r *planningReport) readDocuments(repository string, sources []string, less
 		switch {
 		case !r.Settings.Learnings.Enabled:
 			r.skip(lesson, "lesson retrieval is off")
-		case scopedPath(lesson, config.Exclude):
+		case excludedPath(lesson, config.Exclude):
 			r.skip(lesson, "excluded")
 		case !lessonPath(lesson):
 			r.skip(lesson, "use an existing capability design or contributor/operations guide")
@@ -157,6 +158,16 @@ func (r *planningReport) readDocuments(repository string, sources []string, less
 
 func scopedPath(name string, roots []string) bool {
 	return slices.ContainsFunc(roots, func(root string) bool { return name == root || strings.HasPrefix(name, root+"/") })
+}
+
+// An exclusion should also withhold an alternate spelling on filesystems
+// that resolve case variants to the same entry.
+func excludedPath(name string, roots []string) bool {
+	parts := strings.Split(name, "/")
+	return slices.ContainsFunc(roots, func(root string) bool {
+		prefix := strings.Split(root, "/")
+		return len(parts) >= len(prefix) && slices.EqualFunc(parts[:len(prefix)], prefix, strings.EqualFold)
+	})
 }
 
 func lessonPath(name string) bool {
@@ -177,10 +188,20 @@ func (r *planningReport) readDocument(root *os.Root, name string) (*planningDocu
 		r.skip(name, "expected a literal repository-relative Markdown path")
 		return nil, false
 	}
-	prefix := ""
+	prefix := "."
 	for _, segment := range strings.Split(name, "/") {
+		entries, err := fs.ReadDir(root.FS(), prefix)
+		if err != nil {
+			r.skip(name, "unavailable or unsafe file")
+			return nil, false
+		}
+		at := slices.IndexFunc(entries, func(entry fs.DirEntry) bool { return entry.Name() == segment })
 		prefix = path.Join(prefix, segment)
-		info, err := root.Lstat(prefix)
+		if at < 0 {
+			r.skip(name, "unavailable or unsafe file")
+			return nil, false
+		}
+		info, err := entries[at].Info()
 		if err != nil || (prefix != name && !info.IsDir()) || (prefix == name && !info.Mode().IsRegular()) {
 			r.skip(name, "unavailable or unsafe file")
 			return nil, false

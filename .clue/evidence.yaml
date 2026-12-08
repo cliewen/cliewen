@@ -51,7 +51,7 @@ producers:
       - path: cmd/clue/notifier_test.go
         sha256: 2afad91491d66bcb7a0855793cb1194b3a2bc7015fd1356a9e7622a4b3f0d0e2
       - path: cmd/clue/planning_test.go
-        sha256: febe2a7cb0040d80db68ab01f89b02a87790f4f8d9ccc71bd739f065d9fb3409
+        sha256: 56003f258dffe62d6b7f202e37a2cab499a515275245134d87915275a88dc261
       - path: cmd/clue/plugin_test.go
         sha256: 67696b15e2511bb9e1435f59db8255bb5e32e74cace6d3fee679bacf819bf76f
       - path: cmd/clue/profile_test.go
@@ -187,7 +187,7 @@ producers:
       - path: docs/capabilities/CAP-007-focused-context/criteria.md
         sha256: 1f188780aafb01f9c30d31caf967d0750ec056ca0d45914bc2a651e30a7afb45
       - path: docs/capabilities/CAP-007-focused-context/design.md
-        sha256: c36d9aa59aa06bc2cd12e27787074b7fa49134792cad8fbc231f63310e274894
+        sha256: 2de21a90e291bafe4ac92f778e265e3ef7bfd0d34e6373bf4777799349b9d360
       - path: docs/capabilities/CAP-008-local-verification/README.md
         sha256: 195192824e025b56d7a388c32714264b3eb3d75c189f82052db1d6bacecf35ce
       - path: docs/capabilities/CAP-008-local-verification/criteria.md

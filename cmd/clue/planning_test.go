@@ -129,6 +129,11 @@ func TestAC260_UnitNegative_PlanningSkipsSourcesOutsideSelectionAndBudget(t *tes
 			t.Fatalf("reason %d: %+v", i, report.Skipped)
 		}
 	}
+	aliases := planningOutput(t, root, "--source", "docs/PRIVATE/skipped.md", "--source", "docs/LATER.md", "--source", "docs/later.md")
+	if len(aliases.Sources) != 1 || aliases.Sources[0].Path != "docs/later.md" || len(aliases.Skipped) != 2 ||
+		aliases.Skipped[0].Reason != "excluded" || !strings.Contains(aliases.Skipped[1].Reason, "unavailable") {
+		t.Fatalf("case aliases affected the selection or budget: %+v", aliases)
+	}
 	writePlanningFixture(t, root, "docs/too-big.md", strings.Repeat("x", (128<<10)+1))
 	opened := planningOutput(t, root, "--source", "docs/too-big.md", "--source", "docs/later.md")
 	if len(opened.Sources) != 0 || len(opened.Skipped) != 2 || !strings.Contains(opened.Skipped[1].Reason, "budget") {
