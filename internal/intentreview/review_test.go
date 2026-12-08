@@ -74,7 +74,14 @@ func TestSanity_CandidateReviewFromSubdirectoryIncludesChangesOutsideIt(t *testi
 	if err != nil {
 		t.Fatal(err)
 	}
-	if checked, err := Check(bytes.NewReader(data), packet.ResultTemplate); err != nil || len(checked.Findings) != 1 {
+	orderFile := filepath.Join(root, "review-order")
+	write("review-order", "root.txt\n")
+	run("config", "diff.orderFile", orderFile)
+	reordered, err := Prepare(Options{Root: subdir, Base: "main", Candidate: "HEAD", ReviewCandidate: true, Context: []string{"docs/design.md"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if checked, err := Check(bytes.NewReader(data), reordered.ResultTemplate); err != nil || len(checked.Findings) != 1 {
 		t.Fatalf("check: %+v, %v", checked, err)
 	}
 }

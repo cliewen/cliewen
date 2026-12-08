@@ -184,6 +184,7 @@ func Prepare(opts Options) (Packet, error) {
 				files = append(files, name)
 			}
 		}
+		slices.Sort(files)
 		input.Mode, input.Files, input.Brief = "candidate", &files, candidateBrief
 	} else {
 		doc, err := proposal(opts.Root, base, head)
