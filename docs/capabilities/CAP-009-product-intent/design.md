@@ -8,6 +8,14 @@ title: Product intent design
 
 # Product intent design
 
+## Proposal intent review
+
+`clue intent-review prepare` reads one proposal added between the selected Git base and proposal commit. It includes committed `AGENTS.md` and `docs/vision.md` when present at the base. Repeat `--context` to include relevant plans, decisions or designs from the same base. The packet supplies the review brief, file contents and a result template with a version, both commit IDs and a SHA-256 digest of the input. The reviewer works from this packet in an independent context.
+
+`clue intent-review check` reconstructs the packet from the same arguments and reads one JSON result from standard input. It checks the input binding, structure, status and required finding fields. A structurally valid incomplete report still prints its findings and limitations and exits unsuccessfully. A complete report can contain unresolved findings. The checks establish binding and form. The maintainer assesses the findings and keeps decisions and proposal revisions in change history. The [separate host review decision](../../decisions/IDR-011-bind-intent-review-to-committed-input.md) explains the division of responsibilities.
+
+Pass `--candidate <commit>` to prepare or check a review of the implemented change. The packet names the comparison base, candidate, changed paths and selected governing context. It requires a reviewer with read access to that committed range. The reviewer recovers tracked intent from Git history after the proposal is digested. For direct changes, the maintainer supplies the intended outcome. Because the packet includes the review mode, proposal and candidate results cannot be used interchangeably, even for the same commits. [The final-pass decision](../../decisions/PDR-074-review-implemented-intent-in-the-final-pass.md) places this assessment alongside code and evidence review.
+
 ## What the judge checks, and what it refuses to
 
 `corpus.checkIntent` runs beside the other graph rules and is deliberately shallow. It reads the scanner's existing artifact list — `type`, `Path`, `Links`, `Body` — and adds no parsing of its own beyond looking for four literal section headings in a use-case body.

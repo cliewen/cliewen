@@ -64,6 +64,12 @@ When the human wants to review the shape before code exists, they can opt into a
 
 `tasks.md` is an ordered checklist with dependencies first, and a task you mark `[-]` as infeasible says why on the same line. If a blocking question appears, write it to `open-questions.md` and stop. Record the answer as a typed decision only when it makes a future-shaping choice.
 
+### Review the proposal's intent
+
+If the proposal has an unsettled choice about the outcome, scope or long-term maintenance, use `clue intent-review prepare` after committing it. Pass `--base` if the integration branch is named something other than `main`. Repeat `--context` with the paths of relevant plans, decisions or designs. The packet includes the proposal and the selected files as they were committed.
+
+Give the packet to a separate reviewer and ask for JSON in the supplied result format. Pipe the result into `clue intent-review check` with the same base, proposal and context arguments. Address findings in the proposal or record an open question before proceeding. A result stays tied to the revisions reviewed, and the implemented change still needs its final review.
+
 ## 3. Implement
 
 Before starting or resuming work for a milestone, the agent checks that the plan still serves its goal, the milestone is still wanted and achievable, and the remaining dependencies and order still make sense. It checks again when new evidence challenges the campaign. A passing check needs no record. If the plan no longer holds, the agent writes the mismatch and options in `open-questions.md`, pauses affected work, and asks a human to choose the replan. It declares that revision in the plan before resuming. Most replans are delivery adjustments, not decisions. A typed decision record is needed only when the selected course will constrain future work.
@@ -81,6 +87,10 @@ Plan bookkeeping includes closing the plan. When a change completes a campaign's
 Deletion is the digest: the proposal has been absorbed into the current system truth, and Git retains the delta. `main` never contains `/changes`.
 
 ## 5. Verify and review
+
+In the final pass, the reviewer compares what the commit delivers with the agreed outcome and scope. They check for missing behavior, extra work and maintenance costs alongside code and evidence. An earlier proposal review helps the reviewer see what changed during implementation. If the intended outcome is unclear, record the question and ask the maintainer before continuing.
+
+You can request intent review for any committed change with `clue intent-review prepare --candidate HEAD --base <ref>`. Give the reviewer read access to the repository and the intended outcome. Check their JSON with `clue intent-review check` and the same arguments.
 
 Commit the complete candidate, run the repository tests and `clue validate --forbid-changes` against that commit, then run `clue-verify` on the same commit. The skill challenges the full candidate before the pull request is marked ready. A host with context-isolated delegation starts a fresh read-only reviewer with the declared intent but without the implementation conversation; other hosts disclose an in-context fallback. Blocking findings are repaired, rechecked, and reviewed again. Keep advisories in the handoff rather than rewriting a clean commit. The loop stops after a pass with no blocking findings, or at the repository's maximum while waiting for a human decision. If accepted `main` advances, reconciliation means merging newer accepted `main` into the branch with a normal push instead of rewriting hosted history before checks repeat.
 

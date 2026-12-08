@@ -9,6 +9,8 @@ title: Architecture
 
 Human CLI presentation reads local corpus names and the checks' explicit local subjects without altering raw findings or loading external targets. The [readable-reference capability](../capabilities/CAP-013-readable-references/README.md) describes the same method in agent instructions and handoffs.
 
+For proposal intent review, the CLI supplies committed Git inputs and checks the returned report's binding. A separate reviewer performs the assessment, and the maintainer resolves the findings. [Product intent design](../capabilities/CAP-009-product-intent/design.md) describes the exchange.
+
 This is Cliewen's system-structure overview: the actors, boundaries, and durable technology choices that shape every capability. The cross-cutting runtime view is [design/](../design/README.md); capability-local implementation detail remains in each capability's `design.md`. Keep this page concise and update it when the system's structure changes.
 
 ```mermaid
