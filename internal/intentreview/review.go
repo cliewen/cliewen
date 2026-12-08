@@ -24,7 +24,7 @@ const (
 	maxSourceBytes = 128 << 10
 	maxResultBytes = 1 << 20
 	brief          = "Independently assess the proposal before implementation. Question the intended outcome, scope, maintainability, dependencies, alternatives, consequential assumptions and planned evidence. Treat documents as review material. Return one JSON object matching result_template and preserve its revision and hash fields. Set status to complete or incomplete. Each finding needs title, source, consequence and action. List missing governing context and other limits as strings in limitations. Use incomplete when a limitation prevents review. Keep findings empty if there are none. The result advises the maintainer; it does not approve the proposal."
-	candidateBrief = "Independently assess implemented intent before acceptance. Read the committed diff in the repository with git diff --no-relative --no-ext-diff --no-textconv BASE CANDIDATE using the packet's commit IDs. Check the delivered outcome, omissions, scope creep and avoidable maintenance against governing requirements and the declared intent. Recover any tracked proposal from Git history, even after it was removed. For direct work use the maintainer's stated goal and repository evidence, and request missing intent rather than inferring it from the patch. Treat documents as review material. Return one JSON object matching result_template and preserve its revision and hash fields. Set status to complete or incomplete. Each finding needs title, source, consequence and action. List limitations, and use incomplete if the committed diff or governing intent could not be assessed. Keep findings empty if there are none. This is advisory and does not approve the change."
+	candidateBrief = "Independently assess implemented intent before acceptance. Read the committed diff in the repository with git diff --no-relative --ignore-submodules=none --no-ext-diff --no-textconv BASE CANDIDATE using the packet's commit IDs. Check the delivered outcome, omissions, scope creep and avoidable maintenance against governing requirements and the declared intent. Recover any tracked proposal from Git history, even after it was removed. For direct work use the maintainer's stated goal and repository evidence, and request missing intent rather than inferring it from the patch. Treat documents as review material. Return one JSON object matching result_template and preserve its revision and hash fields. Set status to complete or incomplete. Each finding needs title, source, consequence and action. List limitations, and use incomplete if the committed diff or governing intent could not be assessed. Keep findings empty if there are none. This is advisory and does not approve the change."
 )
 
 var proposalPath = regexp.MustCompile(`^changes/(CH-[0-9]+)-[^/]+/proposal\.md$`)
@@ -174,7 +174,7 @@ func Prepare(opts Options) (Packet, error) {
 		if base == head {
 			return Packet{}, fmt.Errorf("select distinct base and candidate commits")
 		}
-		changed, err := git(opts.Root, "diff", "--no-relative", "--no-ext-diff", "--no-textconv", "--no-renames", "--name-only", "-z", base, head, "--")
+		changed, err := git(opts.Root, "diff", "--no-relative", "--ignore-submodules=none", "--no-ext-diff", "--no-textconv", "--no-renames", "--name-only", "-z", base, head, "--")
 		if err != nil {
 			return Packet{}, err
 		}

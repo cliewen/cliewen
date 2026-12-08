@@ -32,6 +32,7 @@ func TestSanity_CandidateReviewFromSubdirectoryIncludesChangesOutsideIt(t *testi
 	run("config", "user.name", "Intent Reviewer")
 	run("config", "user.email", "review@example.invalid")
 	run("config", "diff.relative", "true")
+	run("config", "diff.ignoreSubmodules", "all")
 	subdir := filepath.Join(root, "docs")
 	if err := os.Mkdir(subdir, 0755); err != nil {
 		t.Fatal(err)
@@ -44,17 +45,22 @@ func TestSanity_CandidateReviewFromSubdirectoryIncludesChangesOutsideIt(t *testi
 	write("root.txt", "Root change")
 	write("docs/other.md", "# Nested change")
 	run("add", ".")
+	base, err := revision(root, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	run("update-index", "--add", "--cacheinfo", "160000,"+base+",module")
 	run("commit", "-m", "Candidate change")
 
 	packet, err := Prepare(Options{Root: subdir, Base: "main", Candidate: "HEAD", ReviewCandidate: true, Context: []string{"docs/design.md"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if packet.Files == nil || !slices.Equal(*packet.Files, []string{"docs/other.md", "root.txt"}) {
+	if packet.Files == nil || !slices.Equal(*packet.Files, []string{"docs/other.md", "module", "root.txt"}) {
 		t.Fatalf("changed files: %+v", packet.Files)
 	}
-	if !strings.Contains(packet.Brief, "git diff --no-relative ") {
-		t.Fatal("review command must include changes outside the current directory")
+	if !strings.Contains(packet.Brief, "git diff --no-relative --ignore-submodules=none ") {
+		t.Fatal("review command must include changes outside the current directory and Git submodule entries")
 	}
 	if len(packet.Context) != 2 || packet.Context[0].Path != "AGENTS.md" || packet.Context[1].Path != "docs/design.md" {
 		t.Fatalf("context: %+v", packet.Context)
