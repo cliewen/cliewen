@@ -9,7 +9,7 @@ import (
 	"github.com/cliewen/cliewen/internal/intentreview"
 )
 
-const intentReviewUsage = "usage: clue intent-review prepare|check [--base <ref>] [--proposal <ref>] [--context <path>]... [repository]"
+const intentReviewUsage = "usage: clue intent-review prepare|check [--base <ref>] [--proposal <ref> | --candidate <ref>] [--context <path>]... [repository]"
 
 func runIntentReview(args []string, in io.Reader, out, errOut io.Writer) int {
 	if len(args) == 0 || (args[0] != "prepare" && args[0] != "check") {
@@ -26,7 +26,8 @@ func runIntentReview(args []string, in io.Reader, out, errOut io.Writer) int {
 	}
 	var opts intentreview.Options
 	fs.StringVar(&opts.Base, "base", "main", "accepted base branch or commit")
-	fs.StringVar(&opts.Candidate, "proposal", "HEAD", "committed proposal branch or commit")
+	proposal := fs.String("proposal", "", "committed proposal branch or commit (default HEAD)")
+	candidate := fs.String("candidate", "", "review an implemented change at this branch or commit")
 	fs.Func("context", "additional Markdown file from the accepted base (repeatable)", func(value string) error {
 		opts.Context = append(opts.Context, value)
 		return nil
@@ -40,6 +41,22 @@ func runIntentReview(args []string, in io.Reader, out, errOut io.Writer) int {
 	if fs.NArg() > 1 {
 		fmt.Fprintln(errOut, intentReviewUsage)
 		return 2
+	}
+	var selectedProposal, selectedCandidate bool
+	fs.Visit(func(f *flag.Flag) {
+		selectedProposal = selectedProposal || f.Name == "proposal"
+		selectedCandidate = selectedCandidate || f.Name == "candidate"
+	})
+	if (selectedProposal && selectedCandidate) || (selectedProposal && *proposal == "") || (selectedCandidate && *candidate == "") {
+		fmt.Fprintln(errOut, "clue intent-review: select one nonempty proposal or candidate ref")
+		return 2
+	}
+	opts.Candidate = "HEAD"
+	if selectedProposal {
+		opts.Candidate = *proposal
+	}
+	if selectedCandidate {
+		opts.Candidate, opts.ReviewCandidate = *candidate, true
 	}
 	opts.Root = "."
 	if fs.NArg() == 1 {

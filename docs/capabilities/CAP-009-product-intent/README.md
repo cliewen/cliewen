@@ -21,6 +21,8 @@ One `vision` artifact per corpus, at `docs/vision.md`, identity `VIS-001`. Zero 
 
 `clue intent-review` prepares a committed proposal and selected governing context for an independent reviewer before implementation. It checks the resulting findings against the exact proposal, base and context. A maintainer can use those findings to revise the proposal or decide an open question.
 
+Candidate mode supports any committed change, including direct work. For a tracked change, the final review compares implemented intent with the agreed outcome and scope in the same pass as correctness and evidence.
+
 ## Why
 
 The thread starts at a goal, and a goal answers why someone wanted *that goal*. Nothing answered why the product exists, whom it serves, or what is deliberately excluded — so an agent orienting on a change had capability-local truth and no direction to weigh a judgement against, and the available substitute was to infer direction from implementation structure, which answers a question code cannot answer.

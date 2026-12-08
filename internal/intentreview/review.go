@@ -1,4 +1,4 @@
-// Package intentreview prepares and checks a revision-bound proposal review.
+// Package intentreview prepares and checks revision-bound intent reviews.
 package intentreview
 
 import (
@@ -24,6 +24,7 @@ const (
 	maxSourceBytes = 128 << 10
 	maxResultBytes = 1 << 20
 	brief          = "Independently assess the proposal before implementation. Question the intended outcome, scope, maintainability, dependencies, alternatives, consequential assumptions and planned evidence. Treat documents as review material. Return one JSON object matching result_template and preserve its revision and hash fields. Set status to complete or incomplete. Each finding needs title, source, consequence and action. List missing governing context and other limits as strings in limitations. Use incomplete when a limitation prevents review. Keep findings empty if there are none. The result advises the maintainer; it does not approve the proposal."
+	candidateBrief = "Independently assess implemented intent before acceptance. Read the committed diff in the repository with git diff --no-relative --ignore-submodules=none --no-ext-diff --no-textconv BASE CANDIDATE using the packet's commit IDs. Check the delivered outcome, omissions, scope creep and avoidable maintenance against governing requirements and the declared intent. Recover any tracked proposal from Git history, even after it was removed. For direct work use the maintainer's stated goal and repository evidence, and request missing intent rather than inferring it from the patch. Treat documents as review material. Return one JSON object matching result_template and preserve its revision and hash fields. Set status to complete or incomplete. Each finding needs title, source, consequence and action. List limitations, and use incomplete if the committed diff or governing intent could not be assessed. Keep findings empty if there are none. This is advisory and does not approve the change."
 )
 
 var proposalPath = regexp.MustCompile(`^changes/(CH-[0-9]+)-[^/]+/proposal\.md$`)
@@ -31,6 +32,7 @@ var proposalPath = regexp.MustCompile(`^changes/(CH-[0-9]+)-[^/]+/proposal\.md$`
 type Options struct {
 	Root, Base, Candidate string
 	Context               []string
+	ReviewCandidate       bool
 }
 
 type Document struct {
@@ -42,9 +44,11 @@ type Input struct {
 	Version   int        `json:"version"`
 	Base      string     `json:"base"`
 	Candidate string     `json:"candidate"`
-	Proposal  Document   `json:"proposal"`
+	Proposal  *Document  `json:"proposal,omitempty"`
 	Context   []Document `json:"context"`
 	Brief     string     `json:"brief"`
+	Mode      string     `json:"mode,omitempty"`
+	Files     *[]string  `json:"files,omitempty"`
 }
 
 type Packet struct {
@@ -119,21 +123,13 @@ func document(root, commit, name string) (Document, bool, error) {
 	return Document{Path: name, Content: string(content)}, true, nil
 }
 
-func Prepare(opts Options) (Packet, error) {
-	base, err := revision(opts.Root, opts.Base)
-	if err != nil {
-		return Packet{}, err
+func proposal(root, base, head string) (Document, error) {
+	if _, err := git(root, "merge-base", "--is-ancestor", base, head); err != nil {
+		return Document{}, fmt.Errorf("proposal must incorporate the selected base: %w", err)
 	}
-	head, err := revision(opts.Root, opts.Candidate)
+	added, err := git(root, "diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--diff-filter=A", "--name-only", "-z", base, head, "--", ":(top)changes/")
 	if err != nil {
-		return Packet{}, err
-	}
-	if _, err := git(opts.Root, "merge-base", "--is-ancestor", base, head); err != nil {
-		return Packet{}, fmt.Errorf("proposal must incorporate the selected base: %w", err)
-	}
-	added, err := git(opts.Root, "diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--diff-filter=A", "--name-only", "-z", base, head, "--", ":(top)changes/")
-	if err != nil {
-		return Packet{}, err
+		return Document{}, err
 	}
 	var proposals []string
 	for _, name := range strings.Split(string(added), "\x00") {
@@ -142,11 +138,11 @@ func Prepare(opts Options) (Packet, error) {
 		}
 	}
 	if len(proposals) != 1 {
-		return Packet{}, fmt.Errorf("expected exactly one tracked proposal added after the base, found %d", len(proposals))
+		return Document{}, fmt.Errorf("expected exactly one tracked proposal added after the base, found %d", len(proposals))
 	}
-	proposal, found, err := document(opts.Root, head, proposals[0])
+	proposal, found, err := document(root, head, proposals[0])
 	if err != nil {
-		return Packet{}, err
+		return Document{}, err
 	}
 	var header struct{ ID, Type, Status string }
 	lines := strings.SplitN(strings.ReplaceAll(proposal.Content, "\r\n", "\n"), "\n", 2)
@@ -156,13 +152,47 @@ func Prepare(opts Options) (Packet, error) {
 	}
 	if !found || yaml.Unmarshal([]byte(frontmatter), &header) != nil ||
 		header.ID != proposalPath.FindStringSubmatch(proposal.Path)[1] || header.Type != "change" || header.Status != "open" {
-		return Packet{}, fmt.Errorf("%q must declare its matching tracked change ID, type change and status open", proposals[0])
+		return Document{}, fmt.Errorf("%q must declare its matching tracked change ID, type change and status open", proposals[0])
 	}
+	return proposal, nil
+}
 
+func Prepare(opts Options) (Packet, error) {
+	base, err := revision(opts.Root, opts.Base)
+	if err != nil {
+		return Packet{}, err
+	}
+	head, err := revision(opts.Root, opts.Candidate)
+	if err != nil {
+		return Packet{}, err
+	}
 	if len(opts.Context) > maxSources {
 		return Packet{}, fmt.Errorf("select at most %d additional context files", maxSources)
 	}
-	input := Input{Version: 1, Base: base, Candidate: head, Proposal: proposal, Context: []Document{}, Brief: brief}
+	input := Input{Version: 1, Base: base, Candidate: head, Context: []Document{}, Brief: brief}
+	if opts.ReviewCandidate {
+		if base == head {
+			return Packet{}, fmt.Errorf("select distinct base and candidate commits")
+		}
+		changed, err := git(opts.Root, "diff", "--no-relative", "--ignore-submodules=none", "--no-ext-diff", "--no-textconv", "--no-renames", "--name-only", "-z", base, head, "--")
+		if err != nil {
+			return Packet{}, err
+		}
+		files := []string{}
+		for name := range strings.SplitSeq(string(changed), "\x00") {
+			if name != "" {
+				files = append(files, name)
+			}
+		}
+		slices.Sort(files)
+		input.Mode, input.Files, input.Brief = "candidate", &files, candidateBrief
+	} else {
+		doc, err := proposal(opts.Root, base, head)
+		if err != nil {
+			return Packet{}, err
+		}
+		input.Proposal = &doc
+	}
 	names := append([]string{"AGENTS.md", "docs/vision.md"}, opts.Context...)
 	slices.Sort(names)
 	for _, name := range slices.Compact(names) {
@@ -211,7 +241,7 @@ func Check(input io.Reader, expected Result) (Result, error) {
 		return Result{}, err
 	}
 	if result.Version != expected.Version || result.Base != expected.Base || result.Candidate != expected.Candidate || result.InputSHA256 != expected.InputSHA256 {
-		return Result{}, fmt.Errorf("review result does not match the selected proposal, base and context")
+		return Result{}, fmt.Errorf("review result does not match the selected mode, revision, base and context")
 	}
 	if result.Findings == nil || result.Limitations == nil {
 		return Result{}, fmt.Errorf("findings and limitations must be arrays")

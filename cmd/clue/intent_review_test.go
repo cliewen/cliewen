@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -146,4 +147,74 @@ func TestAC257_IntegrationNegative_CheckRejectsIncompleteMalformedAndStaleResult
 	check(bytes.Replace(complete, []byte(`"limitations":[]`), []byte{'"', 'x', '"', ':', '"', 0xff, '"'}, 1), "not UTF-8")
 	git("commit", "--allow-empty", "-m", "Advance proposal")
 	check(complete, "does not match")
+}
+
+func TestAC258_IntegrationPositive_ReviewDirectAndDigestedChanges(t *testing.T) {
+	root, git, write := reviewRepository(t)
+	git("switch", "-c", "direct", "main")
+	write("docs/direct.md", "Direct edit")
+	git("add", ".")
+	git("commit", "-m", "Describe the existing behavior")
+	git("switch", "proposal")
+	git("rm", reviewProposal)
+	write("docs/delivered.md", "Implemented behavior")
+	git("add", ".")
+	git("commit", "-m", "Implement and digest the proposal")
+	for candidate, file := range map[string]string{"direct": "docs/direct.md", "proposal": "docs/delivered.md"} {
+		t.Run(candidate, func(t *testing.T) {
+			arguments := []string{"--candidate", candidate, root}
+			var out, diag bytes.Buffer
+			if code := runIntentReview(append([]string{"prepare"}, arguments...), nil, &out, &diag); code != 0 {
+				t.Fatalf("prepare: %d %s", code, &diag)
+			}
+			var packet intentreview.Packet
+			if err := json.Unmarshal(out.Bytes(), &packet); err != nil {
+				t.Fatal(err)
+			}
+			if packet.Mode != "candidate" || packet.Proposal != nil || packet.Files == nil ||
+				!slices.Equal(*packet.Files, []string{file}) || !strings.Contains(packet.Brief, "scope creep") {
+				t.Fatalf("unexpected packet: %+v", packet)
+			}
+			report := packet.ResultTemplate
+			report.Status = "complete"
+			data, err := json.Marshal(report)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if code := runIntentReview(append([]string{"check"}, arguments...), bytes.NewReader(data), &out, &diag); code != 0 {
+				t.Fatalf("check: %d %s", code, &diag)
+			}
+		})
+	}
+}
+
+func TestAC258_IntegrationNegative_CandidateReportCannotCrossModeOrRevision(t *testing.T) {
+	root, git, _ := reviewRepository(t)
+	var out, diag bytes.Buffer
+	args := []string{"--candidate", "HEAD", "--context", "docs/design.md", root}
+	if code := runIntentReview(append([]string{"prepare"}, args...), nil, &out, &diag); code != 0 {
+		t.Fatalf("prepare: %d %s", code, &diag)
+	}
+	var packet intentreview.Packet
+	if err := json.Unmarshal(out.Bytes(), &packet); err != nil {
+		t.Fatal(err)
+	}
+	result := packet.ResultTemplate
+	result.Status = "complete"
+	data, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	reject := func(arguments []string) {
+		t.Helper()
+		out.Reset()
+		diag.Reset()
+		if code := runIntentReview(arguments, bytes.NewReader(data), &out, &diag); code != 1 ||
+			!strings.Contains(diag.String(), "does not match") || out.Len() != 0 {
+			t.Fatalf("check: %d %q %q", code, &out, &diag)
+		}
+	}
+	reject([]string{"check", "--proposal", "HEAD", "--context", "docs/design.md", root})
+	git("commit", "--allow-empty", "-m", "Advance candidate")
+	reject(append([]string{"check"}, args...))
 }
