@@ -2,11 +2,15 @@ package setupconfig
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"path/filepath"
+	"slices"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -14,8 +18,32 @@ import (
 const Path = ".clue/config.yaml"
 
 type Config struct {
-	Profile string `yaml:"profile,omitempty"`
-	Present bool   `yaml:"-"`
+	Profile          string           `json:"profile,omitempty"`
+	Present          bool             `json:"-"`
+	Readiness        Readiness        `json:"readiness"`
+	ContextSelection ContextSelection `json:"contextSelection"`
+	Features         Features         `json:"features"`
+	Learnings        Learnings        `json:"learnings"`
+}
+
+type Readiness struct {
+	Enabled   bool `json:"enabled"`
+	Threshold int  `json:"threshold"`
+}
+
+type ContextSelection struct {
+	Mode     string   `json:"mode"`
+	Roots    []string `json:"roots"`
+	Exclude  []string `json:"exclude"`
+	MaxFiles int      `json:"maxFiles"`
+}
+
+type Features struct {
+	Planning bool `json:"planning"`
+}
+
+type Learnings struct {
+	Enabled bool `json:"enabled"`
 }
 
 func ValidProfile(profile string) bool {
@@ -23,65 +51,175 @@ func ValidProfile(profile string) bool {
 }
 
 func Load(root string) (Config, error) {
-	var config Config
+	config, _, err := load(root)
+	return config, err
+}
+
+func load(root string) (Config, *yaml.Node, error) {
+	config := Config{
+		Readiness:        Readiness{Enabled: true, Threshold: 3},
+		ContextSelection: ContextSelection{Mode: "guided", Roots: []string{}, Exclude: []string{}, MaxFiles: 8},
+		Features:         Features{Planning: true},
+	}
+	settings := &yaml.Node{Kind: yaml.MappingNode, Tag: "!!map"}
 	name := filepath.Join(root, Path)
 	for _, path := range []string{filepath.Dir(name), name} {
 		info, err := os.Lstat(path)
 		if errors.Is(err, os.ErrNotExist) {
-			return config, nil
+			return config, settings, nil
 		}
 		if err != nil {
-			return config, err
+			return config, nil, err
 		}
 		if info.Mode()&os.ModeSymlink != 0 {
-			return config, fmt.Errorf("%s: settings must be local and cannot use symbolic links", Path)
+			return config, nil, fmt.Errorf("%s: settings must be local and cannot use symbolic links", Path)
 		}
 		if path == name && !info.Mode().IsRegular() {
-			return config, fmt.Errorf("%s: expected a regular file", Path)
+			return config, nil, fmt.Errorf("%s: expected a regular file", Path)
 		}
 	}
 	data, err := os.ReadFile(name)
 	if err != nil {
-		return config, err
+		return config, nil, err
 	}
 	d := yaml.NewDecoder(bytes.NewReader(data))
 	var document yaml.Node
 	if err := d.Decode(&document); err != nil {
-		return config, fmt.Errorf("%s: %w", Path, err)
+		return config, nil, fmt.Errorf("%s: %w", Path, err)
 	}
 	var extra any
 	if err := d.Decode(&extra); err != io.EOF {
-		return config, fmt.Errorf("%s: expected one YAML document", Path)
+		return config, nil, fmt.Errorf("%s: expected one YAML document", Path)
 	}
-	settings := document.Content[0]
+	settings = document.Content[0]
 	if settings.Kind != yaml.MappingNode || settings.ShortTag() != "!!map" {
-		return config, fmt.Errorf("%s: expected a YAML mapping", Path)
+		return config, nil, fmt.Errorf("%s: expected a YAML mapping", Path)
+	}
+	if err := decodeSettings(settings, &config); err != nil {
+		return config, nil, fmt.Errorf("%s: %w", Path, err)
 	}
 	config.Present = true
-	if len(settings.Content) > 0 {
-		key := settings.Content[0]
-		if len(settings.Content) != 2 || key.Kind != yaml.ScalarNode || key.ShortTag() != "!!str" || key.Value != "profile" {
-			return config, fmt.Errorf("%s: expected at most one profile setting", Path)
-		}
-		profile := settings.Content[1]
-		if profile.Kind != yaml.ScalarNode || profile.Tag != "!!str" || !ValidProfile(profile.Value) {
-			return config, fmt.Errorf("%s: profile must be solo or team", Path)
-		}
-		config.Profile = profile.Value
+	return config, settings, nil
+}
+
+// Reject YAML coercions before applying the typed defaults.
+func decodeSettings(settings *yaml.Node, config *Config) error {
+	if err := validateNode(settings, ""); err != nil {
+		return err
 	}
-	return config, nil
+	var values map[string]any
+	if err := settings.Decode(&values); err != nil {
+		return err
+	}
+	data, err := json.Marshal(values)
+	if err != nil {
+		return err
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(config); err != nil {
+		return err
+	}
+	if _, has := values["profile"]; has && !ValidProfile(config.Profile) {
+		return fmt.Errorf("profile must be solo or team")
+	}
+	if config.Readiness.Threshold < 2 || config.Readiness.Threshold > 4 {
+		return fmt.Errorf("readiness.threshold must be between 2 and 4")
+	}
+	selection := config.ContextSelection
+	if selection.Mode != "guided" && selection.Mode != "off" {
+		return fmt.Errorf("contextSelection.mode must be guided or off")
+	}
+	if selection.MaxFiles < 1 || selection.MaxFiles > 100 {
+		return fmt.Errorf("contextSelection.maxFiles must be between 1 and 100")
+	}
+	for _, list := range [][]string{selection.Roots, selection.Exclude} {
+		for _, name := range list {
+			if !ValidPath(name) {
+				return fmt.Errorf("contextSelection requires literal repository-relative paths, got %q", name)
+			}
+		}
+	}
+	return nil
+}
+
+func validateNode(node *yaml.Node, group string) error {
+	switch node.Kind {
+	case yaml.MappingNode:
+		if node.ShortTag() != "!!map" {
+			return fmt.Errorf("expected a standard YAML mapping")
+		}
+		fields := map[string][]string{
+			"":                 {"profile", "readiness", "contextSelection", "features", "learnings"},
+			"readiness":        {"enabled", "threshold"},
+			"contextSelection": {"mode", "roots", "exclude", "maxFiles"},
+			"features":         {"planning"},
+			"learnings":        {"enabled"},
+		}
+		for i := 0; i < len(node.Content); i += 2 {
+			key := node.Content[i]
+			if key.Kind != yaml.ScalarNode || key.ShortTag() != "!!str" {
+				return fmt.Errorf("setting names must be strings")
+			}
+			if !slices.Contains(fields[group], key.Value) {
+				if group == "" {
+					return fmt.Errorf("unknown setting %q", key.Value)
+				}
+				return fmt.Errorf("unknown setting %q in %s", key.Value, group)
+			}
+			if err := validateNode(node.Content[i+1], key.Value); err != nil {
+				return err
+			}
+		}
+	case yaml.SequenceNode:
+		if node.ShortTag() != "!!seq" {
+			return fmt.Errorf("expected a standard YAML sequence")
+		}
+		for _, item := range node.Content {
+			if err := validateNode(item, group); err != nil {
+				return err
+			}
+		}
+	case yaml.ScalarNode:
+		switch node.ShortTag() {
+		case "!!str", "!!bool", "!!int":
+			return nil
+		default:
+			return fmt.Errorf("expected a string, boolean or integer")
+		}
+	default:
+		return fmt.Errorf("expected a mapping, sequence or scalar")
+	}
+	return nil
+}
+
+func ValidPath(name string) bool {
+	return name != "" && name != "." && path.Clean(name) == name && filepath.IsLocal(filepath.FromSlash(name)) &&
+		!strings.ContainsAny(name, "\\:*?[]<>|\"\x00\r\n\t") && name != ".." && !strings.HasPrefix(name, "../")
 }
 
 func SaveProfile(root, profile string) (bool, error) {
 	if !ValidProfile(profile) {
 		return false, fmt.Errorf("profile must be solo or team")
 	}
-	config, err := Load(root)
+	config, settings, err := load(root)
 	if err != nil || config.Profile == profile {
 		return false, err
 	}
-	config.Profile = profile
-	data, err := yaml.Marshal(config)
+	value := &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: profile}
+	index := len(settings.Content)
+	for i := 0; i < len(settings.Content); i += 2 {
+		if settings.Content[i].Value == "profile" {
+			index = i
+			break
+		}
+	}
+	if index == len(settings.Content) {
+		settings.Content = append(settings.Content, &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: "profile"}, value)
+	} else {
+		settings.Content[index+1].Value = profile
+	}
+	data, err := yaml.Marshal(settings)
 	if err != nil {
 		return false, err
 	}
