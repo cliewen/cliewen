@@ -30,6 +30,8 @@ producers:
         sha256: 080711fe58e24bff3a9e67f8577de71d66629bcc5c003d4fa60d862e1f5a459e
       - path: cmd/clue/contributing_test.go
         sha256: 52dd1e3b8d9fc717f17fce43f0bd1411f472535467baac5f66afe0f693aa6b68
+      - path: cmd/clue/docs_test.go
+        sha256: 6ec9d4076df68046632395178b1d2ed60f4f16f4dd855df2f10cbecb70abd22d
       - path: cmd/clue/evidence_contract_test.go
         sha256: e63426cba7de9f368bf21dfe164fd6a94161ed50612bdd2f67ef5bae3054c5a6
       - path: cmd/clue/init_acceptance_test.go
@@ -139,7 +141,7 @@ producers:
       - path: docs/analysis/README.md
         sha256: 1b330a773e5f54fd7926ead34f8a7b553dfd3041dc67c5e6042c3c9f6170e611
       - path: docs/architecture/README.md
-        sha256: d79a58959153440b104c11b9bcbfce0709143a60fb3908756c4dae1f6def1c48
+        sha256: f0299aa8e9b934b1e79f795cf9ee6653d200d487fd209eba2c1f73d97ece5143
       - path: docs/architecture/architecture.md
         sha256: f4b25f2eb1b91e8cbbb24bc9ed39f85b117e391469b81f14b076faea36b67ef2
       - path: docs/architecture/core.md
@@ -153,11 +155,11 @@ producers:
       - path: docs/capabilities/CAP-001-onboarding/design.md
         sha256: bfcf676beada3b4fe3eaa848d0502f83badc7c1d76c10c0ebba5aae7bbdb838d
       - path: docs/capabilities/CAP-002-validate/README.md
-        sha256: b488f8dda25f22a849f882468cd8cfb64d4baca7dd7f0bca8f566684390a22b6
+        sha256: a9e36183fe4073f59812f732f87864d65bf8db866248751a9c4c511663b18332
       - path: docs/capabilities/CAP-002-validate/criteria.md
-        sha256: 86888a39be7c7017e1c6c44ef5b5ef837299c1cd97de418146936fbd74240d04
+        sha256: 8fdb1e9d55eef5a45b752ea74fcabd885b09ba38a28457d67d05b031c179f042
       - path: docs/capabilities/CAP-002-validate/design.md
-        sha256: 113570e7d9d13be5deefa132c35fc63ee745cda1dc6d56dcb08b8fcc227c7c2c
+        sha256: 31c73c796894116330d03d3393ff530811ea0234d7436c020d7ea8103d55f117
       - path: docs/capabilities/CAP-003-extract/README.md
         sha256: 12588a6ab8725ed63389bc19bf5deaa096ed42c9867f2fe30ca81789f75549ea
       - path: docs/capabilities/CAP-003-extract/criteria.md
@@ -572,10 +574,12 @@ producers:
         sha256: 74cc5c269329b00eee72edcff4f9b4e8f6258f2b93f6ea725b763bd74cfad75e
       - path: docs/decisions/PDR-075-configure-optional-planning-guidance.md
         sha256: 51082c90109933540a0dfccffd640144442e8cf7e2e2dfa2a0d68f84cf9d4f66
+      - path: docs/decisions/PDR-076-keep-optional-documentation-checks-separate.md
+        sha256: b28610f2cb3114692c4af6e08c0b858c721368a8d73798104a13c8dcd4eb3577
       - path: docs/decisions/README.md
-        sha256: e77fd5ac386a021e33f585316da4645cdb541635696068051236dc153699e621
+        sha256: 0b1b6cdaad6d94f601bd08eed5406e57e3e992e9c527e539c6139c8b04ac6c5b
       - path: docs/design/README.md
-        sha256: dde482535cc16ec3d67af761761204d4212506c855f45fcae8eb7650d7968b2e
+        sha256: c7f820046194fd5e1ee77eed025cae25d891c70eb5f40acd1113a66505b2f631
       - path: docs/goals/G-001-verifiable-thread.md
         sha256: 551c5c200116d8c4482d2dc2f7eec2031c782fe54cf64c2cb2ae011aede8373b
       - path: docs/goals/G-002-versioned-clue-and-skills.md
@@ -691,7 +695,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 9e44d3f0b2c6c8589ff9dd7dc52a9d8b16052fd19111aded16f4590804d391db
+        sha256: 203f9c39a910d0f051abc5e6c22d2a1203388296963e526a786c5c538c0d42a4
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
@@ -764,6 +768,8 @@ producers:
         sha256: d9e4f4a169a95b607411db90edb2da6f8af5b4c549d3eb7ba19a987d753d2381
       - path: internal/corpus/skillversions_unix_test.go
         sha256: c5deadce08b1eafba6790b98ee78b47691c3235aeabede58160d0683b8807347
+      - path: internal/docscheck/check_test.go
+        sha256: d2d78f3ce19ea710304914e1dd9fcb1ec8fbc3e8892c6d3862fbea16fe6a6b96
       - path: internal/evidence/evidence_test.go
         sha256: 0e2ebaee0f330d20d77d0a93714f12119815e568e7d49803c45fe325305bd0be
       - path: internal/evidenceexport/examples_test.go
@@ -843,9 +849,9 @@ producers:
       - path: internal/scaffold/wallchecklist_test.go
         sha256: 6c1c2f1bfe990ff5bc7bf25647495a413f97af3d2b0e3c875bac35b19cec8a8a
       - path: internal/setupconfig/config_test.go
-        sha256: 1c4c724976d18fe4768722d34d32cf64c5535d6568171b5a9c742f0786fbac34
+        sha256: 4853141a8960f0786a21e84d9f7f163d0e9b684768dda8406cce1be060deeb8a
       - path: internal/skills/generate_test.go
-        sha256: 38414847af0f384b9edc4ad024f5ad945cf92d7162d55e472b8e32cd30246849
+        sha256: 79b80e5aacf15eac01d306a184aa6c5cbede39b96e0b3cf38a03adc4038c917b
       - path: internal/skills/readable_references_test.go
         sha256: a28b025e7652e172e344f5593996c320a49268642e09a60ada6c830a6ba82179
       - path: tools/export-evidence/main.go
@@ -2653,6 +2659,26 @@ producers:
       - id: AC-037
         path: internal/corpus/skillversions_unix_test.go
         subject: test TestAC037_ANamedPipeIsNotAManifest
+      - id: AC-261
+        path: internal/docscheck/check_test.go
+        subject: test TestAC261_UnitNegative_IncompleteAndEmptyScopeDoNotPassEnforcement
+        type: Unit
+        direction: negative
+      - id: AC-261
+        path: internal/docscheck/check_test.go
+        subject: test TestAC261_UnitPositive_DocumentChecksAssessSelectedRelativeLinksAndRules
+        type: Unit
+        direction: positive
+      - id: AC-262
+        path: internal/docscheck/check_test.go
+        subject: test TestAC262_UnitNegative_UnavailableOrTimedOutMermaidIsIncomplete
+        type: Unit
+        direction: negative
+      - id: AC-262
+        path: internal/docscheck/check_test.go
+        subject: test TestAC262_UnitPositive_MermaidReportsSyntaxAndSkipsParserWithoutFences
+        type: Unit
+        direction: positive
       - id: AC-203
         path: internal/evidence/evidence_test.go
         subject: test TestAC203_UnitNegative_InvalidReferencesDoNotPassShape
@@ -4033,6 +4059,16 @@ producers:
       - id: AC-199
         path: internal/scaffold/wallchecklist_test.go
         subject: test TestAC199_UnitPositive_InitShipsTheMergeBoundaryChecklist
+        type: Unit
+        direction: positive
+      - id: AC-263
+        path: internal/setupconfig/config_test.go
+        subject: test TestAC263_UnitNegative_InvalidWritingSettingsDoNotRewriteConfiguration
+        type: Unit
+        direction: negative
+      - id: AC-263
+        path: internal/setupconfig/config_test.go
+        subject: test TestAC263_UnitPositive_WritingDefaultsAndOverridesSurviveProfileSave
         type: Unit
         direction: positive
       - id: AC-040

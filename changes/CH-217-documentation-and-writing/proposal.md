@@ -33,6 +33,12 @@ The built-in review completed on proposal commit `0aec36f74fa8aac7688195e48852d2
 
 A prepared Windows probe used Node 24 and this source repository's installed Mermaid 11.16.0. It parsed a complete flowchart and rejected a flowchart with a missing edge target. This confirms those two cases with local guide dependencies. It supplies no installation or portability evidence for an adopter who has only the Go binary.
 
+## Verification
+
+The maintainer selected optional parser support. Cliewen checks an explicitly supplied Mermaid 11.16.0 package with adjacent jsdom 26.1.0 and requires Node.js 22.12 or newer for that optional runtime. On Windows with Node 24 and a separate pinned npm installation, the CLI accepted a flowchart with a formatted label and a mindmap, and reported a third malformed diagram. It left Mermaid assessment incomplete for a missing package, a mismatched version and a simulated hanging package. It invoked no parser for selected Markdown without a Mermaid fence. These exercises establish behavior on the prepared Windows environment.
+
+Default advisory, explicit enforcement and all-off cases used disposable fixtures. A separate checkout disabled optional documentation checks and writing controls, chose an alternate note destination, then removed the required title from an existing goal. The optional checker performed no assessment and the required corpus validator still reported the missing title. The generated skill test guards required documentation, decisions, Humanizer rules and release-note destinations. Its assertions establish shipped instructions, not observed agent compliance.
+
 ## Challenge
 
 The main risk is a green report that convinces the maintainer a broken guide was checked, or a switch that hides a required record from acceptance. One alternative is to keep the deterministic Go validator as it is and have projects run their existing documentation tools explicitly. Test the smallest useful path on the same fixtures under advisory and enforced settings. Include a broken link, invalid metadata, a malformed Mermaid block, an excluded file and an unavailable parser. Also exclude or disable an optional check for a deliberately broken required record, and show that the corpus still fails validation. Revise the design if a missing parser or unassessed scope can appear as a successful assessment, or if the proposed parser arrangement cannot preserve routine installation and use. Even a syntactically valid diagram and a working link can leave the reader unable to complete a task.

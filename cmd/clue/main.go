@@ -70,6 +70,8 @@ Usage:
   clue init [--acceptance=local|pr] [path]
   clue profile [--apply] solo|team [path]
   clue planning [--outcome <1-4> --feasibility <1-4>] [--source <path>]... [--lesson <path>] [path]
+  clue docs settings [path]
+  clue docs check [--mermaid-package <directory>] [path]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
   clue intent-review prepare|check [--base <ref>] [--proposal <ref> | --candidate <ref>] [--context <path>]... [repository]
@@ -87,6 +89,9 @@ Usage:
   clue version
 
 Commands:
+  docs       Show optional writing settings or assess selected Markdown.
+             Optional check results are separate from corpus validation.
+
   planning   Show effective optional planning settings and read explicitly
              requested supplemental sources and lessons. Readiness scores
              are advisory. Required human decisions follow the change workflow.
@@ -315,6 +320,8 @@ func run(command string, args []string) int {
 		return runProfile(args, os.Stdout, os.Stderr)
 	case "planning":
 		return runPlanning(args, os.Stdout, os.Stderr)
+	case "docs":
+		return runDocs(args, os.Stdout, os.Stderr)
 	case "scaffold":
 		return runScaffold(args, os.Stdout, os.Stderr)
 	case "context":

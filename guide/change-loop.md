@@ -96,6 +96,10 @@ Never weaken a test or lint rule to make the build pass. A failing check is evid
 
 ## 4. Digest
 
+Use `clue docs settings` to see which optional writing steps apply. In `.clue/config.yaml`, set `features.documentation`, `features.decisions` or `features.mermaid` to `false` to skip optional work in those areas. Use `writing.humanizer` to choose `auto`, `on` or `off`. If an optional Humanizer is unavailable, use the normal writing guidance. Project requirements for writing and required corpus records still apply.
+
+`releaseNotes.mode` defaults to `auto` and can be set to `off` for optional notes. With optional documentation enabled, review those notes when closing the change. Set `releaseNotes.path` to an existing repository-local file or directory to direct optional notes there. Use the project's required destination for mandatory notes.
+
 Once every implementation task is complete or explicitly infeasible, update durable documentation, decisions, indexes, plan bookkeeping, and release notes for shipped behavior or workflow changes. Then delete the `/changes` workspace.
 
 Plan bookkeeping includes closing the plan. When a change completes a campaign's last milestone, the same digest sets that plan `completed` — a campaign is over once its last milestone is evidenced, and leaving it open makes the plan index claim work is in flight that is not. A successor plan is designated in that digest when one is decided; not having decided one is no reason to keep the finished plan open.
