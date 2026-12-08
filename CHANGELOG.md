@@ -9,6 +9,10 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ## [Unreleased]
 
+### Changed
+
+- Review any committed change by passing `--candidate` to `clue intent-review prepare` and `clue intent-review check`. The tracked final review now compares the delivered outcome and scope with the agreed intent in the same pass as correctness and evidence.
+
 ### Added
 
 - Use `clue intent-review` before implementing a proposal with unresolved questions about direction or scope. The command prepares committed context for an independent reviewer and checks the returned report against the same revisions and context.

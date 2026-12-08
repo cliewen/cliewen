@@ -71,7 +71,7 @@ Usage:
   clue profile [--apply] solo|team [path]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
-  clue intent-review prepare|check [--base <ref>] [--proposal <ref>] [--context <path>]... [repository]
+  clue intent-review prepare|check [--base <ref>] [--proposal <ref> | --candidate <ref>] [--context <path>]... [repository]
   clue next [--all] [path]
   clue accept <candidate-sha> --base <base-sha> [--approval <file>] [--check]
   clue id coordinate [--remote=<name>] [--force] [--timeout=<duration>] [path]
@@ -87,7 +87,7 @@ Usage:
 
 Commands:
   intent-review
-             Prepare a committed proposal and selected base context for an
+             Prepare a committed proposal or implemented candidate for an
              independent reviewer, or check a returned JSON result from stdin.
              Proposal review is advisory and separate from final candidate review.
 
