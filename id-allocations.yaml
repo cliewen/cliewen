@@ -2475,6 +2475,11 @@ claims:
       state: reserved
       prefix: CH
       component: "214"
+    - id: CH-215
+      kind: numeric
+      state: reserved
+      prefix: CH
+      component: "215"
     - id: G-001
       kind: numeric
       state: reserved
@@ -3831,11 +3836,11 @@ high-water:
       state: reserved
       prefix: CAP
       component: "13"
-    - id: CH-213
+    - id: CH-214
       kind: numeric
       state: reserved
       prefix: CH
-      component: "213"
+      component: "214"
     - id: G-029
       kind: numeric
       state: reserved
