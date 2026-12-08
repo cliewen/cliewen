@@ -8,13 +8,9 @@ links: [CH-214]
 
 # Open questions for planning and project context
 
-## When should planning implementation start?
+## Milestone order resolved
 
-The [active plan](../../docs/plans/P-026-configuration-and-workflow-parity.md) puts the review pilot before planning implementation. The maintainer authorized a planning proposal and an intent review while that pilot remains open. Before implementation, the maintainer can finish the earlier pilot first, as the reviewer recommends, or authorize a revised sequence that names when the remaining hosted and review-integration checks will run.
-
-The maintainer selected a native Cliewen intent review for the review milestone. It should independently challenge a proposal's intent, scope, maintainability and consequential assumptions before implementation when these are uncertain. The existing final candidate review continues to cover the implemented change. The external `pr-review` skill served as the pilot and will not be adopted as the implementation. A separate tracked change under the existing review milestone should define and deliver the native feature.
-
-The maintainer chose to defer this proposal so the native intent review change can start first. The proposal, identity reservation and review history remain on `ch-214-planning-and-project-context`. After the native feature is accepted, reconcile this proposal with the accepted base and use the built-in review before asking to start implementation.
+The [active plan](../../docs/plans/P-026-configuration-and-workflow-parity.md) places the built-in review milestone first. Cliewen now provides independent proposal review and assesses delivered intent in the final candidate review. Both changes are accepted on the integration base. The maintainer asked to resume this proposal against that base. The proposal-first pause remains in effect.
 
 ## Where should optional lesson retrieval look?
 
