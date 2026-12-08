@@ -2515,6 +2515,11 @@ claims:
       state: reserved
       prefix: CH
       component: "216"
+    - id: CH-217
+      kind: numeric
+      state: reserved
+      prefix: CH
+      component: "217"
     - id: G-001
       kind: numeric
       state: reserved
@@ -3921,11 +3926,11 @@ high-water:
       state: reserved
       prefix: P
       component: "26"
-    - id: PDR-074
+    - id: PDR-075
       kind: numeric
       state: reserved
       prefix: PDR
-      component: "74"
+      component: "75"
     - id: UC-002
       kind: numeric
       state: reserved
