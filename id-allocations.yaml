@@ -1295,6 +1295,21 @@ claims:
       state: reserved
       prefix: AC
       component: "260"
+    - id: AC-261
+      kind: numeric
+      state: reserved
+      prefix: AC
+      component: "261"
+    - id: AC-262
+      kind: numeric
+      state: reserved
+      prefix: AC
+      component: "262"
+    - id: AC-263
+      kind: numeric
+      state: reserved
+      prefix: AC
+      component: "263"
     - id: ADR-001
       kind: numeric
       state: reserved
@@ -3891,11 +3906,11 @@ high-water:
       state: reserved
       prefix: CAP
       component: "13"
-    - id: CH-216
+    - id: CH-217
       kind: numeric
       state: reserved
       prefix: CH
-      component: "216"
+      component: "217"
     - id: G-029
       kind: numeric
       state: reserved
