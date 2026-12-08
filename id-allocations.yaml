@@ -3860,6 +3860,11 @@ claims:
       state: reserved
       prefix: PDR
       component: "75"
+    - id: PDR-076
+      kind: numeric
+      state: reserved
+      prefix: PDR
+      component: "76"
     - id: UC-001
       kind: numeric
       state: reserved
@@ -3876,11 +3881,11 @@ claims:
       prefix: VIS
       component: "1"
 high-water:
-    - id: AC-260
+    - id: AC-263
       kind: numeric
       state: reserved
       prefix: AC
-      component: "260"
+      component: "263"
     - id: ADR-071
       kind: numeric
       state: reserved
