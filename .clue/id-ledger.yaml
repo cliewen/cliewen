@@ -1216,6 +1216,29 @@ events:
     - {id: CH-213, kind: numeric, state: retired, prefix: CH, component: "213"}
     - {id: CH-213-tasks, kind: opaque, state: retired}
     - {id: CH-213-open-questions, kind: opaque, state: retired}
+    - {id: AN-040, kind: numeric, state: reserved, prefix: AN, component: "40"}
+    - {id: AN-041, kind: numeric, state: reserved, prefix: AN, component: "41"}
+    - {id: CH-214, kind: numeric, state: reserved, prefix: CH, component: "214"}
+    - {id: CH-215, kind: numeric, state: reserved, prefix: CH, component: "215"}
+    - {id: CH-215, kind: numeric, state: live, prefix: CH, component: "215"}
+    - {id: CH-215-tasks, kind: opaque, state: live}
+    - {id: CH-215-open-questions, kind: opaque, state: live}
+    - {id: AC-256, kind: numeric, state: reserved, prefix: AC, component: "256"}
+    - {id: AC-257, kind: numeric, state: reserved, prefix: AC, component: "257"}
+    - {id: IDR-011, kind: numeric, state: reserved, prefix: IDR, component: "11"}
+    - {id: AC-256, kind: numeric, state: live, prefix: AC, component: "256"}
+    - {id: AC-257, kind: numeric, state: live, prefix: AC, component: "257"}
+    - {id: AN-040, kind: numeric, state: live, prefix: AN, component: "40"}
+    - {id: AN-041, kind: numeric, state: live, prefix: AN, component: "41"}
+    - {id: IDR-011, kind: numeric, state: live, prefix: IDR, component: "11"}
+    - {id: M-118, kind: numeric, state: retired, prefix: M, component: "118"}
+    - {id: CH-215, kind: numeric, state: retired, prefix: CH, component: "215"}
+    - {id: CH-215-tasks, kind: opaque, state: retired}
+    - {id: CH-215-open-questions, kind: opaque, state: retired}
+    - {id: AN-042, kind: numeric, state: reserved, prefix: AN, component: "42"}
+    - {id: AN-042, kind: numeric, state: live, prefix: AN, component: "42"}
 high-water:
     - {id: CH-183, kind: numeric, state: reserved, prefix: CH, component: "183"}
     - {id: AN-038, kind: numeric, state: reserved, prefix: AN, component: "38"}
+    - {id: AN-041, kind: numeric, state: reserved, prefix: AN, component: "41"}
+    - {id: CH-214, kind: numeric, state: reserved, prefix: CH, component: "214"}

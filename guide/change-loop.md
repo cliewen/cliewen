@@ -64,6 +64,12 @@ When the human wants to review the shape before code exists, they can opt into a
 
 `tasks.md` is an ordered checklist with dependencies first, and a task you mark `[-]` as infeasible says why on the same line. If a blocking question appears, write it to `open-questions.md` and stop. Record the answer as a typed decision only when it makes a future-shaping choice.
 
+### Review the proposal's intent
+
+If the proposal has an unsettled choice about the outcome, scope or long-term maintenance, use `clue intent-review prepare` after committing it. Pass `--base` if the integration branch is named something other than `main`. Repeat `--context` with the paths of relevant plans, decisions or designs. The packet includes the proposal and the selected files as they were committed.
+
+Give the packet to a separate reviewer and ask for JSON in the supplied result format. Pipe the result into `clue intent-review check` with the same base, proposal and context arguments. Address findings in the proposal or record an open question before proceeding. A result stays tied to the revisions reviewed, and the implemented change still needs its final review.
+
 ## 3. Implement
 
 Before starting or resuming work for a milestone, the agent checks that the plan still serves its goal, the milestone is still wanted and achievable, and the remaining dependencies and order still make sense. It checks again when new evidence challenges the campaign. A passing check needs no record. If the plan no longer holds, the agent writes the mismatch and options in `open-questions.md`, pauses affected work, and asks a human to choose the replan. It declares that revision in the plan before resuming. Most replans are delivery adjustments, not decisions. A typed decision record is needed only when the selected course will constrain future work.

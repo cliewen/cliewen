@@ -71,6 +71,7 @@ Usage:
   clue profile [--apply] solo|team [path]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
+  clue intent-review prepare|check [--base <ref>] [--proposal <ref>] [--context <path>]... [repository]
   clue next [--all] [path]
   clue accept <candidate-sha> --base <base-sha> [--approval <file>] [--check]
   clue id coordinate [--remote=<name>] [--force] [--timeout=<duration>] [path]
@@ -85,6 +86,11 @@ Usage:
   clue version
 
 Commands:
+  intent-review
+             Prepare a committed proposal and selected base context for an
+             independent reviewer, or check a returned JSON result from stdin.
+             Proposal review is advisory and separate from final candidate review.
+
   accept     Preflight a repository's exact candidate under local policy with
              --check, or let a human confirm a local acceptance merge. Requires
              matching effective local policy on the base and candidate, a clean
@@ -306,6 +312,8 @@ func run(command string, args []string) int {
 		return runScaffold(args, os.Stdout, os.Stderr)
 	case "context":
 		return runContext(args, os.Stdout, os.Stderr)
+	case "intent-review":
+		return runIntentReview(args, os.Stdin, os.Stdout, os.Stderr)
 	case "next":
 		return runNext(args, os.Stdout, os.Stderr)
 	case "migrate":

@@ -9,6 +9,10 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ## [Unreleased]
 
+### Added
+
+- Use `clue intent-review` before implementing a proposal with unresolved questions about direction or scope. The command prepares committed context for an independent reviewer and checks the returned report against the same revisions and context.
+
 ## [0.34.0] - 2026-12-07
 
 ### Added

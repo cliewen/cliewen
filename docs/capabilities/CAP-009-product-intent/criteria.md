@@ -88,4 +88,20 @@ Feature: Product intent — one vision per corpus and optional use cases
     Then it prints each goal with its status, the capabilities whose "goal:" field names it, and the plans whose links name it, every capability and plan shown with its own status
     And a goal named by neither prints "none" for that list rather than nothing
     But no percentage, ratio, or count of goals, capabilities, or plans is printed anywhere in that listing
+
+  @AC-256
+  Scenario: Prepare an intent review from a committed proposal and its governing context
+    Test-type: Integration
+    Given a tracked proposal committed on top of the selected base
+    When the maintainer prepares an intent review with selected repository context
+    Then Cliewen supplies the committed proposal, selected base documents, a review brief and their exact revision binding
+    But a missing or ambiguous proposal, unavailable context, or unrelated base fails preparation
+
+  @AC-257
+  Scenario: Check an external intent review against the current proposal and base
+    Test-type: Integration
+    Given an independently produced result for a prepared intent review
+    When Cliewen checks the result against the selected current proposal, base and context
+    Then it reports structured findings without conferring acceptance or final review
+    But an incomplete, malformed or stale result does not pass
 ```
