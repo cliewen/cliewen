@@ -1,0 +1,70 @@
+package intentreview
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+func TestSanity_CandidateReviewFromSubdirectoryIncludesChangesOutsideIt(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("Git is required")
+	}
+	root := t.TempDir()
+	run := func(args ...string) {
+		t.Helper()
+		if _, err := git(root, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write := func(name, content string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(root, name), []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	run("init", "-b", "main")
+	run("config", "user.name", "Intent Reviewer")
+	run("config", "user.email", "review@example.invalid")
+	run("config", "diff.relative", "true")
+	subdir := filepath.Join(root, "docs")
+	if err := os.Mkdir(subdir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	write("docs/design.md", "# Accepted design")
+	write("AGENTS.md", "# Root guidance")
+	run("add", ".")
+	run("commit", "-m", "Accepted base")
+	run("switch", "-c", "candidate")
+	write("root.txt", "Root change")
+	write("docs/other.md", "# Nested change")
+	run("add", ".")
+	run("commit", "-m", "Candidate change")
+
+	packet, err := Prepare(Options{Root: subdir, Base: "main", Candidate: "HEAD", ReviewCandidate: true, Context: []string{"docs/design.md"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if packet.Files == nil || !slices.Equal(*packet.Files, []string{"docs/other.md", "root.txt"}) {
+		t.Fatalf("changed files: %+v", packet.Files)
+	}
+	if len(packet.Context) != 2 || packet.Context[0].Path != "AGENTS.md" || packet.Context[1].Path != "docs/design.md" {
+		t.Fatalf("context: %+v", packet.Context)
+	}
+
+	report := packet.ResultTemplate
+	report.Status = "complete"
+	report.Findings = []Finding{{Title: "Scope", Source: "root.txt", Consequence: "Unrelated change", Action: "Remove the file"}}
+	report.Limitations = []string{"Design only"}
+	data, err := json.Marshal(report)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if checked, err := Check(bytes.NewReader(data), packet.ResultTemplate); err != nil || len(checked.Findings) != 1 {
+		t.Fatalf("check: %+v, %v", checked, err)
+	}
+}
