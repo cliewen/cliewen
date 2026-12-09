@@ -10,7 +10,8 @@ links: [CH-218]
 
 - [x] Record the proposed scope and challenge whether partial test runs can be recognized reliably.
 - [x] Exercise the two-runner fixture and record how the manifest helps diagnose stale and missing results.
-- [ ] Compare the parity settings and use the fixture findings to choose the public report settings and how projects declare expected scope.
-- [ ] Add acceptance criteria for composition, revision, assessed scope and missing results before implementing the behavior. Link the implementation tasks to those criteria.
-- [ ] Implement report composition and the selected testing guidance. Verify failure, stale and incomplete inputs, required proof types, and compatibility with existing manifests and identity history.
+- [x] Define committed runner scope and the execution report format used by the assessment command.
+- [x] Add the acceptance criterion for composition, revision, assessed scope and missing results (AC-264).
+- [x] Implement execution report assessment and test complete, failed, stale and incomplete runs with individual Unit and Integration results (AC-264).
+- [ ] Compare the remaining parity settings and document the selected testing guidance, including placement, quality, lifecycle, proof types, and identity settings.
 - [ ] Compare fresh and existing projects and record the results against the milestone's exit criterion.

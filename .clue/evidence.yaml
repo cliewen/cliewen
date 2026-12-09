@@ -34,6 +34,8 @@ producers:
         sha256: 6ec9d4076df68046632395178b1d2ed60f4f16f4dd855df2f10cbecb70abd22d
       - path: cmd/clue/evidence_contract_test.go
         sha256: e63426cba7de9f368bf21dfe164fd6a94161ed50612bdd2f67ef5bae3054c5a6
+      - path: cmd/clue/execution_report_test.go
+        sha256: 8842338c37a786b4ca6c8558f18f1ab18a01dc0818b22dcb6d7ed2ed1a32a71d
       - path: cmd/clue/init_acceptance_test.go
         sha256: 5c31fd74c85784203302e79d0066048fbfd9ccb92d1091caff9bb6822e38d329
       - path: cmd/clue/init_test.go
@@ -159,9 +161,9 @@ producers:
       - path: docs/capabilities/CAP-002-validate/README.md
         sha256: a9e36183fe4073f59812f732f87864d65bf8db866248751a9c4c511663b18332
       - path: docs/capabilities/CAP-002-validate/criteria.md
-        sha256: 8fdb1e9d55eef5a45b752ea74fcabd885b09ba38a28457d67d05b031c179f042
+        sha256: 45a77a30401425781e5ae3c82acef18cb27f2b304f20020065ac08bdd93ab434
       - path: docs/capabilities/CAP-002-validate/design.md
-        sha256: feb065564f87a7c7cb2e888ad1f3733c83ee711f39b50fc9579472849d7fcc53
+        sha256: 3f82bbe6b06266835a54d7fac430cfcef9a684f475e543a05a6b93b481278015
       - path: docs/capabilities/CAP-003-extract/README.md
         sha256: 12588a6ab8725ed63389bc19bf5deaa096ed42c9867f2fe30ca81789f75549ea
       - path: docs/capabilities/CAP-003-extract/criteria.md
@@ -428,6 +430,8 @@ producers:
         sha256: 64799ee557d61b596927f469c4ccaab5927153705d1fea779e7f42374dc411c9
       - path: docs/decisions/IDR-011-bind-intent-review-to-committed-input.md
         sha256: e55a7e1a8e7b7c860e1c41c3a7b8acf7b2852c25cc6dd305b2e3ee35abbd079e
+      - path: docs/decisions/IDR-012-bind-execution-assessment-to-committed-scope.md
+        sha256: a008c1e78d689acc546937778d57689885e42c3cbecfa18890e6143e22010ac6
       - path: docs/decisions/PDR-001-pr-approval-promotes-adrs.md
         sha256: 87d95d62e0faf7b3020814feacf2a949118d106dd8c3f394e125c48696e00010
       - path: docs/decisions/PDR-002-light-change-tier.md
@@ -579,9 +583,9 @@ producers:
       - path: docs/decisions/PDR-076-keep-optional-documentation-checks-separate.md
         sha256: b28610f2cb3114692c4af6e08c0b858c721368a8d73798104a13c8dcd4eb3577
       - path: docs/decisions/README.md
-        sha256: 0b1b6cdaad6d94f601bd08eed5406e57e3e992e9c527e539c6139c8b04ac6c5b
+        sha256: 3391ba88d575489737dc89fcb3aeacc6c8a09ea7fff3ffa4863e4661e531e682
       - path: docs/design/README.md
-        sha256: c7f820046194fd5e1ee77eed025cae25d891c70eb5f40acd1113a66505b2f631
+        sha256: 10e032c76f83c8740fa46d6c70d4c698605dad8f8c4cb89da27210a2cedae9c0
       - path: docs/goals/G-001-verifiable-thread.md
         sha256: 551c5c200116d8c4482d2dc2f7eec2031c782fe54cf64c2cb2ae011aede8373b
       - path: docs/goals/G-002-versioned-clue-and-skills.md
@@ -909,6 +913,16 @@ producers:
         path: cmd/clue/contributing_test.go
         subject: test TestAC136_UnitPositive_ContributingDocumentsPortableCoverageCommands
         type: Unit
+        direction: positive
+      - id: AC-264
+        path: cmd/clue/execution_report_test.go
+        subject: test TestAC264_IntegrationNegative_RefusesStaleMissingAndUnsuccessfulResults
+        type: Integration
+        direction: negative
+      - id: AC-264
+        path: cmd/clue/execution_report_test.go
+        subject: test TestAC264_IntegrationPositive_AssessesCommittedScopeAndEveryExecutable
+        type: Integration
         direction: positive
       - id: AC-223
         path: cmd/clue/init_acceptance_test.go

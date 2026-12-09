@@ -8,6 +8,38 @@ title: Design for CAP-002 clue validate
 
 # Design — CAP-002 `clue validate`
 
+## Optional execution assessment
+
+Commit `.clue/execution-scope.yaml` alongside the existing reference manifest. Assign each runner the executable identities it must report. Use the same producer ID, repository-relative path, and subject spelling as the reference manifest. A test may be expected in more than one runner, for example when it must run on two platforms.
+
+```yaml
+version: 1
+runners:
+  - id: windows-unit
+    tests:
+      - producer: project-tests
+        path: internal/example/example_test.go
+        subject: test TestExample
+```
+
+Have the runner export a YAML or JSON report using the full commit hash of the source it actually tested. Set `complete` to `true` when the selected run finished and results are available. Record `pass`, `fail`, or `skip` for each declared executable. An adapter for parameterized tests should aggregate instances into one outcome for the executable, preserving failures and skipped proof. Cliewen consumes the adapter's claims and does not attest how the runner obtained them.
+
+```yaml
+version: 1
+runner: windows-unit
+revision: "0123456789abcdef0123456789abcdef01234567"
+complete: true
+results:
+  - producer: project-tests
+    path: internal/example/example_test.go
+    subject: test TestExample
+    outcome: pass
+```
+
+Run `clue evidence assess --revision HEAD --report windows-unit.yaml`. Repeat `--report` for additional runners. Report paths are relative to the shell's working directory. An optional final argument selects the Git checkout. The command resolves the requested commit once, then reads both expected scope and manifest from it. The JSON output names each expected runner and executable, including its criterion, proof classification when available, and outcome. Missing or stale runners leave their tests unassessed. A current runner with a missing result identifies the exact executable. Repeated or unexpected results also prevent a passing assessment.
+
+Exit 0 means all declared runners supplied complete passing results for every expected executable. Exit 1 means the assessment found failed, skipped, missing, stale, malformed, or otherwise incomplete input. Exit 2 means the command could not load its inputs or the selected commit has invalid scope or manifest shape. The result covers the declared scope, which can be a subset of the manifest. Run `clue validate` separately for corpus validation and manifest freshness. [Committed scope decision](../../decisions/IDR-012-bind-execution-assessment-to-committed-scope.md)
+
 ## Optional documentation checks
 
 `clue docs check` uses project-relative Markdown files or directory roots from `.clue/config.yaml`. The default root is `docs`. Literal exclusions skip a path and its descendants before the checker reads them. Roots use stored filename spelling, and exclusions also cover case variants. The scanner rejects symbolic links and skips Git metadata and dependency directories. It examines up to 1,000 Markdown documents and 10,000 entries, with a 1 MiB per-document limit and a 32 MiB total read budget. A scope failure makes every enabled category incomplete.

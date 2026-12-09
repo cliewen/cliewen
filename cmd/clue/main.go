@@ -72,6 +72,7 @@ Usage:
   clue planning [--outcome <1-4> --feasibility <1-4>] [--source <path>]... [--lesson <path>] [path]
   clue docs settings [path]
   clue docs check [--mermaid-package <directory>] [path]
+  clue evidence assess --revision <commit> [--report <file>]... [path]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
   clue intent-review prepare|check [--base <ref>] [--proposal <ref> | --candidate <ref>] [--context <path>]... [repository]
@@ -90,6 +91,7 @@ Usage:
 
 Commands:
   docs       Show optional writing settings or assess selected Markdown.
+  evidence   Assess runner reports against a revision's expected executable scope.
              Optional check results are separate from corpus validation.
 
   planning   Show effective optional planning settings and read explicitly
@@ -322,6 +324,8 @@ func run(command string, args []string) int {
 		return runPlanning(args, os.Stdout, os.Stderr)
 	case "docs":
 		return runDocs(args, os.Stdout, os.Stderr)
+	case "evidence":
+		return runEvidence(args, os.Stdout, os.Stderr)
 	case "scaffold":
 		return runScaffold(args, os.Stdout, os.Stderr)
 	case "context":
