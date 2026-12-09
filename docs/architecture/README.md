@@ -13,6 +13,8 @@ For proposal intent review, the CLI supplies committed Git inputs and checks the
 
 This is Cliewen's system-structure overview: the actors, boundaries, and durable technology choices that shape every capability. The cross-cutting runtime view is [design/](../design/README.md); capability-local implementation detail remains in each capability's `design.md`. Keep this page concise and update it when the system's structure changes.
 
+The optional Markdown checker runs in the CLI. Mermaid syntax assessment uses an explicitly supplied Node parser installation. The standard installation and deterministic corpus judge remain independent of it. [Documentation check design](../capabilities/CAP-002-validate/design.md#optional-documentation-checks) describes the boundary.
+
 ```mermaid
 flowchart LR
     Agent[Agent] --> Skills[Generated skills]

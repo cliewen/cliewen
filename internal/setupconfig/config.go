@@ -18,12 +18,15 @@ import (
 const Path = ".clue/config.yaml"
 
 type Config struct {
-	Profile          string           `json:"profile,omitempty"`
-	Present          bool             `json:"-"`
-	Readiness        Readiness        `json:"readiness"`
-	ContextSelection ContextSelection `json:"contextSelection"`
-	Features         Features         `json:"features"`
-	Learnings        Learnings        `json:"learnings"`
+	Profile             string              `json:"profile,omitempty"`
+	Present             bool                `json:"-"`
+	Readiness           Readiness           `json:"readiness"`
+	ContextSelection    ContextSelection    `json:"contextSelection"`
+	Features            Features            `json:"features"`
+	Learnings           Learnings           `json:"learnings"`
+	DocumentationChecks DocumentationChecks `json:"documentationChecks"`
+	Writing             Writing             `json:"writing"`
+	ReleaseNotes        ReleaseNotes        `json:"releaseNotes"`
 }
 
 type Readiness struct {
@@ -39,11 +42,38 @@ type ContextSelection struct {
 }
 
 type Features struct {
-	Planning bool `json:"planning"`
+	Planning      bool `json:"planning"`
+	Documentation bool `json:"documentation"`
+	Decisions     bool `json:"decisions"`
+	Mermaid       bool `json:"mermaid"`
 }
 
 type Learnings struct {
 	Enabled bool `json:"enabled"`
+}
+
+type DocumentationChecks struct {
+	Roots         []string       `json:"roots"`
+	Exclude       []string       `json:"exclude"`
+	Links         string         `json:"links"`
+	Metadata      string         `json:"metadata"`
+	Mermaid       string         `json:"mermaid"`
+	MetadataRules []MetadataRule `json:"metadataRules"`
+}
+
+type MetadataRule struct {
+	Path     string              `json:"path"`
+	Required []string            `json:"required"`
+	Values   map[string][]string `json:"values"`
+}
+
+type Writing struct {
+	Humanizer string `json:"humanizer"`
+}
+
+type ReleaseNotes struct {
+	Mode string  `json:"mode"`
+	Path *string `json:"path"`
 }
 
 func ValidProfile(profile string) bool {
@@ -57,9 +87,12 @@ func Load(root string) (Config, error) {
 
 func load(root string) (Config, *yaml.Node, error) {
 	config := Config{
-		Readiness:        Readiness{Enabled: true, Threshold: 3},
-		ContextSelection: ContextSelection{Mode: "guided", Roots: []string{}, Exclude: []string{}, MaxFiles: 8},
-		Features:         Features{Planning: true},
+		Readiness:           Readiness{Enabled: true, Threshold: 3},
+		ContextSelection:    ContextSelection{Mode: "guided", Roots: []string{}, Exclude: []string{}, MaxFiles: 8},
+		Features:            Features{Planning: true, Documentation: true, Decisions: true, Mermaid: true},
+		DocumentationChecks: DocumentationChecks{Roots: []string{}, Exclude: []string{}, Links: "advisory", Metadata: "advisory", Mermaid: "off", MetadataRules: []MetadataRule{}},
+		Writing:             Writing{Humanizer: "auto"},
+		ReleaseNotes:        ReleaseNotes{Mode: "auto"},
 	}
 	settings := &yaml.Node{Kind: yaml.MappingNode, Tag: "!!map"}
 	name := filepath.Join(root, Path)
@@ -140,6 +173,49 @@ func decodeSettings(settings *yaml.Node, config *Config) error {
 			}
 		}
 	}
+	return validateWriting(*config)
+}
+
+func validateWriting(config Config) error {
+	docs := config.DocumentationChecks
+	for _, mode := range []string{docs.Links, docs.Metadata, docs.Mermaid} {
+		if mode != "advisory" && mode != "enforce" && mode != "off" {
+			return fmt.Errorf("documentation check modes must be advisory, enforce or off")
+		}
+	}
+	for _, paths := range [][]string{docs.Roots, docs.Exclude} {
+		for _, name := range paths {
+			if !ValidPath(name) {
+				return fmt.Errorf("documentationChecks requires literal repository-relative paths, got %q", name)
+			}
+		}
+	}
+	for _, rule := range docs.MetadataRules {
+		if !ValidPath(rule.Path) {
+			return fmt.Errorf("metadata rule requires a literal repository-relative path, got %q", rule.Path)
+		}
+		for _, key := range rule.Required {
+			if strings.TrimSpace(key) == "" {
+				return fmt.Errorf("metadata rule field names must be nonempty")
+			}
+		}
+		for key, values := range rule.Values {
+			if strings.TrimSpace(key) == "" || len(values) == 0 {
+				return fmt.Errorf("metadata rule values require a field and at least one allowed value")
+			}
+		}
+	}
+	switch config.Writing.Humanizer {
+	case "auto", "on", "off":
+	default:
+		return fmt.Errorf("writing.humanizer must be auto, on or off")
+	}
+	if config.ReleaseNotes.Mode != "auto" && config.ReleaseNotes.Mode != "off" {
+		return fmt.Errorf("releaseNotes.mode must be auto or off")
+	}
+	if config.ReleaseNotes.Path != nil && !ValidPath(*config.ReleaseNotes.Path) {
+		return fmt.Errorf("releaseNotes.path must be a literal repository-relative path")
+	}
 	return nil
 }
 
@@ -150,22 +226,29 @@ func validateNode(node *yaml.Node, group string) error {
 			return fmt.Errorf("expected a standard YAML mapping")
 		}
 		fields := map[string][]string{
-			"":                 {"profile", "readiness", "contextSelection", "features", "learnings"},
-			"readiness":        {"enabled", "threshold"},
-			"contextSelection": {"mode", "roots", "exclude", "maxFiles"},
-			"features":         {"planning"},
-			"learnings":        {"enabled"},
+			"":                    {"profile", "readiness", "contextSelection", "features", "learnings", "documentationChecks", "writing", "releaseNotes"},
+			"readiness":           {"enabled", "threshold"},
+			"contextSelection":    {"mode", "roots", "exclude", "maxFiles"},
+			"features":            {"planning", "documentation", "decisions", "mermaid"},
+			"learnings":           {"enabled"},
+			"documentationChecks": {"roots", "exclude", "links", "metadata", "mermaid", "metadataRules"},
+			"metadataRules":       {"path", "required", "values"},
+			"writing":             {"humanizer"},
+			"releaseNotes":        {"mode", "path"},
 		}
 		for i := 0; i < len(node.Content); i += 2 {
 			key := node.Content[i]
 			if key.Kind != yaml.ScalarNode || key.ShortTag() != "!!str" {
 				return fmt.Errorf("setting names must be strings")
 			}
-			if !slices.Contains(fields[group], key.Value) {
+			if group != "values" && !slices.Contains(fields[group], key.Value) {
 				if group == "" {
 					return fmt.Errorf("unknown setting %q", key.Value)
 				}
 				return fmt.Errorf("unknown setting %q in %s", key.Value, group)
+			}
+			if group == "releaseNotes" && key.Value == "path" && node.Content[i+1].ShortTag() == "!!null" {
+				continue
 			}
 			if err := validateNode(node.Content[i+1], key.Value); err != nil {
 				return err

@@ -146,6 +146,21 @@ The same method applies to documents, release notes, CLI messages and acceptance
 
 CLI reports show names with secondary IDs, such as “Onboarding (CAP-001): covered”. That remains a report of declared evidence coverage, not proof that a user understood the documentation or that tests passed.
 
+## Check published Markdown
+
+Run `clue docs check` to check selected Markdown files. By default it checks local links and metadata under `docs` and reports findings without failing. Set `documentationChecks.roots` and `exclude` in `.clue/config.yaml` to select other paths. Set `links`, `metadata` or `mermaid` to `advisory`, `enforce` or `off`. An enforced check fails for findings, incomplete assessment or empty scope. Look at the status for each category before relying on the report. `clue validate` still checks the required corpus independently.
+
+Link checking covers Markdown links and images with relative targets. To check a heading, include the target Markdown file in the selected scope. External URLs and site-root routes are skipped. Local links in raw HTML, HTML source sets and unresolved explicit Markdown references make the result incomplete. Heading IDs use Goldmark's Markdown rules. You can apply `metadataRules` by file or subtree, and require fields or restrict allowed string values.
+
+Mermaid is off by default. If you enable it, install the pinned packages in a directory you trust with Node.js 22.12 or newer and pass the Mermaid package path explicitly.
+
+```text
+npm install --prefix ./docs-parser --save-exact --ignore-scripts mermaid@11.16.0 jsdom@26.1.0
+clue docs check --mermaid-package ./docs-parser/node_modules/mermaid
+```
+
+Cliewen checks the installed versions when there are diagrams to parse. Missing packages, incompatible versions and timeouts produce an incomplete result. A successful parse checks diagram syntax.
+
 ## Next
 
 [See how a corpus states what the product is for.](./intent)

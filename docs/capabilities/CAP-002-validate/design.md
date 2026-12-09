@@ -8,6 +8,16 @@ title: Design for CAP-002 clue validate
 
 # Design — CAP-002 `clue validate`
 
+## Optional documentation checks
+
+`clue docs check` uses project-relative Markdown files or directory roots from `.clue/config.yaml`. The default root is `docs`. Literal exclusions skip a path and its descendants before the checker reads them. Roots use stored filename spelling, and exclusions also cover case variants. The scanner rejects symbolic links and skips Git metadata and dependency directories. It examines up to 1,000 Markdown documents and 10,000 entries, with a 1 MiB per-document limit and a 32 MiB total read budget. A scope failure makes every enabled category incomplete.
+
+The checker uses Goldmark's Markdown links, images and heading IDs. It resolves relative paths inside the repository, skipping external URLs and site-root routes. Unresolved explicit references, local raw HTML links and source sets leave the link check incomplete. A relative target outside the selected roots may be checked for existence, but heading checks require a selected Markdown target. Excluded targets and unsupported custom HTML anchors can also leave a link check incomplete. Optional frontmatter must contain exactly one YAML mapping. Every matching rule applies, including rules on a subtree's index.
+
+Mermaid is off by default. When enabled and selected files contain Mermaid fences, the operator supplies a trusted Mermaid 11.16.0 package with adjacent jsdom 26.1.0 and Node.js 22.12 or newer. The checkout CLI owns the parser adapter and never installs dependencies at run time. It bounds a diagram at 256 KiB, a parser invocation at five seconds and all parsing at thirty seconds. Parser errors that leave syntax undetermined are incomplete. A parse result assesses syntax alone.
+
+The JSON report names findings, incomplete checks, disabled checks and empty scope. Advisory results exit 0. An enforced category with findings, incomplete results or empty scope exits 1. Invalid settings and command errors exit 2. When all categories are off, the checker skips discovery. The [documentation settings decision](../../decisions/PDR-076-keep-optional-documentation-checks-separate.md) records the scope and writing boundary.
+
 ## Shape
 
 `cmd/clue` (entry, stdlib `flag` only — no CLI framework until a second command earns one) and `internal/corpus` (scan + rules). The read-only `clue next` orientation command shares the corpus scanner and milestone-table parser but does not participate in validation. Two phases:

@@ -967,6 +967,20 @@ func TestAC132_UnitPositive_ConcurrentOrClosedPRStateFailsSafely(t *testing.T) {
 	}
 }
 
+func TestUnit_OptionalDocumentationKeepsRequiredRecords(t *testing.T) {
+	delta := mustRenderSkill(t, "clue-delta/skill.md")
+	for _, rule := range []string{
+		"Follow required corpus records, decision rules, evidence and repository conventions even when an optional feature is off",
+		"Where the repository requires Humanizer, follow its rule",
+		"Required release notes still go to the mandated destination",
+		"Its diagnostics and settings do not replace `clue validate`",
+	} {
+		if !strings.Contains(delta, rule) {
+			t.Errorf("tracked workflow is missing %q", rule)
+		}
+	}
+}
+
 func TestUnit_OptionalPlanningKeepsTheHumanPause(t *testing.T) {
 	delta := mustRenderSkill(t, "clue-delta/skill.md")
 	for _, rule := range []string{

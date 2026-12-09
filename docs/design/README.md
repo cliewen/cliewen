@@ -17,6 +17,8 @@ This is Cliewen's cross-cutting behaviour overview. It explains how the agent wo
 
 Before consequential implementation, `clue planning` can expose the project's optional planning controls, score readiness from supplied inputs and retrieve selected supplemental documents. The agent still consults governing corpus context and waits for a human answer when the proposed behavior requires one. [Focused context design](../capabilities/CAP-007-focused-context/design.md) defines the optional reads.
 
+`clue docs settings` exposes optional writing controls to the tracked workflow. The optional documentation checker has a separate scope and result from the mandatory corpus judge. [Documentation check design](../capabilities/CAP-002-validate/design.md#optional-documentation-checks) describes the report and Mermaid adapter.
+
 ```mermaid
 sequenceDiagram
     participant U as User

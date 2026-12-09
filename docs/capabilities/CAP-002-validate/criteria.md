@@ -544,4 +544,29 @@ Feature: clue validate — deterministic corpus judgment
     Then no finding is reported for those files
     And a delivered file that is absent produces no finding
     But a delivered file present without a type or title produces a finding naming it, while the pull-request template and the adopter's other Markdown outside "docs/" and "changes/" are never checked for a header
+
+  @AC-261
+  Scenario: Assess optional documentation within the selected scope
+    Test-type: Unit
+    Given repository-relative Markdown roots, exclusions and metadata rules
+    When the operator runs "clue docs check"
+    Then enabled checks report findings and limits for local Markdown links and metadata
+    And advisory findings preserve a successful exit
+    But an enforced finding, incomplete result or empty scope fails independently of corpus validation
+
+  @AC-262
+  Scenario: Check Mermaid with an explicitly provisioned pinned parser
+    Test-type: Unit
+    Given an optional Mermaid check and selected Markdown
+    When the operator supplies the supported parser
+    Then diagram syntax diagnostics identify the document and a scope with no Mermaid fences does not invoke it
+    But unavailable, incompatible or timed-out parsing reports incomplete
+
+  @AC-263
+  Scenario: Read and preserve optional writing controls
+    Test-type: Unit
+    Given omitted or explicit optional documentation, decision, diagram, Humanizer and release note settings
+    When the operator inspects settings or saves a setup profile
+    Then the effective defaults and opt-outs are visible and profile changes preserve the writing settings
+    But invalid modes and unsafe destinations fail without changing the configuration
 ```

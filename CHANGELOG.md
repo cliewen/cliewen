@@ -11,6 +11,7 @@ All notable, user-visible changes to `clue` and the Cliewen skills. The format f
 
 ### Added
 
+- Run `clue docs check` for optional Markdown link and metadata checks, and enable Mermaid syntax checks with an explicitly installed parser. Use `clue docs settings` to inspect writing, documentation and release note options.
 - Inspect planning settings with `clue planning`. Consequential changes can use advisory readiness scores, bounded supplemental context and an opt-in read of existing project guidance. Set the options in `.clue/config.yaml`.
 
 ### Changed
