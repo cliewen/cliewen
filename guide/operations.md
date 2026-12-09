@@ -27,6 +27,25 @@ Cliewen reads `.clue/evidence.yaml` and never invokes an exporter or test runner
 
 A new or revised machine-proven criterion declares `Test-type: Unit`, `Integration`, `E2E`, or `Performance`, and the validator requires supported evidence classified with that type in positive and negative directions; `(single-direction)` is the explicit narrow exception. An unannotated legacy criterion retains its one-supported-reference rule. `Test-type: Human` uses the human evidence in the change proposal instead of code evidence, and `@draft` exempts only the individual criterion that is not yet proven.
 
+## Choose project settings
+
+Run `clue profile solo` or `clue profile team` to see the current acceptance and identity allocation settings alongside the profile recommendations. `clue profile --apply team` saves the profile in `.clue/config.yaml`. Choose [acceptance](./acceptance) and shared identity allocation separately.
+
+Use `clue planning` and `clue docs settings` to see the effective settings in `.clue/config.yaml`, including defaults for omitted keys.
+
+| Setting | Default and use |
+|---|---|
+| `readiness` | Enabled with threshold `3`. With `clue planning --outcome 3 --feasibility 2`, the lower score is compared with the threshold. Use a low score to identify what the plan still needs. |
+| `contextSelection` | `guided`, with up to eight files. Pass `--source` for supplemental files in relevance order. Use `roots` and `exclude` to limit the selection. `clue context` still loads the corpus records that govern the work. |
+| `learnings.enabled` | Off. Enable it and pass `--lesson` to read relevant existing design or operations guidance. |
+| `features` | Planning, documentation, decisions and Mermaid guidance are on. These switches control optional work. Required corpus records and acceptance steps still apply. |
+| `documentationChecks` | `clue docs check` checks `docs/` by default. Choose roots, exclusions and metadata rules as needed. Links and metadata start in `advisory` mode, and Mermaid starts `off`. Each check supports `advisory`, `enforce` and `off`. Mermaid needs an explicitly supplied parser package. |
+| `writing.humanizer`, `releaseNotes` | Humanizer and optional release-note review default to `auto`. Humanizer also accepts `on` and `off`. Use `releaseNotes.mode: off` to skip optional release-note review or set `releaseNotes.path` to an existing repository-relative destination. |
+
+For Mermaid syntax checks, enable `documentationChecks.mermaid` and run `clue docs check --mermaid-package <directory>` with your installed Mermaid package directory and its adjacent `jsdom` dependency. The report shows a check as incomplete if the parser is unavailable.
+
+The final review of a tracked change follows the repository's review rules. A repository can set its review limit in `AGENTS.md`. The maintainer still decides whether to accept the exact reviewed candidate. [The change loop](./change-loop)
+
 ## Coordinate identity allocation for a team
 
 The checked-in identity ledger starts in local mode. That is enough for one contributor, but `clue id next` warns because separate clones and worktrees can read the same state. Before a team allocates in parallel, a maintainer runs `clue id coordinate --remote=origin`, commits both files it writes — the ledger and `.clue/id-coordination.yaml` — and merges them before contributors branch. Committing only the ledger leaves every other clone reading no settings at all, which means local allocation, which is the collision coordinating was meant to prevent. The command creates the permanent `clue/id-allocator` branch on that remote and seeds it with every numeric identity already claimed by the ledger.

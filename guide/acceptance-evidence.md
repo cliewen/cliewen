@@ -56,6 +56,40 @@ A new or revised machine-proven criterion declares `Unit`, `Integration`, `E2E` 
 
 Run tests and export locally before validation. CI may also regenerate the manifest and fail if it differs from the committed file, alongside the normal test gates. Cliewen's validation command never invokes that regeneration itself. See [operations](./operations#recover-without-bypassing-the-evidence) for missing exports, stale inputs and producer failures.
 
+## Compare results from several test runs
+
+Use `clue evidence assess` when you need to verify that particular tests ran and passed on the same Git commit. Commit `.clue/execution-scope.yaml` alongside the reference manifest. Assign each runner the tests you expect it to report, using the exact producer, path and subject from `.clue/evidence.yaml`.
+
+```yaml
+version: 1
+runners:
+  - id: unit
+    tests:
+      - producer: project-tests
+        path: tests/example_test.py
+        subject: ExampleTest.test_example
+```
+
+Have the runner or its adapter write a YAML or JSON report. Use the full hash of the Git commit it tested. Set `complete` when the selected run has finished and its results are available. Each outcome is `pass`, `fail` or `skip`.
+
+```yaml
+version: 1
+runner: unit
+revision: "0123456789abcdef0123456789abcdef01234567"
+complete: true
+results:
+  - producer: project-tests
+    path: tests/example_test.py
+    subject: ExampleTest.test_example
+    outcome: pass
+```
+
+```sh
+clue evidence assess --revision HEAD --report unit.yaml
+```
+
+Repeat `--report` for additional runners. The report names each expected runner and executable, including the source file to consult when a result is missing. Exit 0 means every declared test passed for that revision. Exit 1 signals a failed or incomplete assessment, and exit 2 signals an input or command error. The assessment covers the tests you declared. Continue to run `clue validate` to check attribution and freshness for the full reference manifest.
+
 ## Next
 
 [Learn what each skill does and when your agent uses it.](./skills)

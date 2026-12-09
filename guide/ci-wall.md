@@ -125,6 +125,20 @@ Expect `merge: true`, `squash: false`, and `rebase: false`. Set them under **Set
 
 Do not remove an existing stronger requirement merely to match this minimum. If the default branch still permits squash or rebase-and-merge, the repository is not ready for a tracked Cliewen change.
 
+## Inspect expected status checks
+
+Run the read-only inspector with the exact check name shown by GitHub.
+
+```sh
+clue ci inspect --repo OWNER/REPOSITORY --branch main --check "validate / validate"
+```
+
+Omit `--branch` to inspect the repository's default branch. Repeat `--check` for more names, or use `--check-app "validate / validate=1234"` to require a specific GitHub App ID in the comparison. The command uses `GH_TOKEN` or `GITHUB_TOKEN` if supplied. Your access determines which protection and bypass details GitHub exposes.
+
+The JSON report uses `observed` when it finds a matching requirement and `missing` when it can fully inspect the relevant status-check sources and finds no match. `unknown` means a source could not establish absence. An observed requirement can still have unknown bypass visibility. The command exits successfully when it produces the advisory report, including when a check is missing or unknown.
+
+Check the workflow steps for the exact PR head before relying on a green job. An unarmed job can finish successfully after skipping validation. A check can also appear in active policy while bypass details remain hidden. Use the next exercise to verify that a failing check actually blocks a merge for the account that will perform it.
+
 ## 5. Prove failure blocks merge
 
 Do this once in a disposable branch. The probe creates a valid change workspace, so normal validation stays green while the merge-time command fails only because the workspace is undigested. Run it after the merge-method checks above pass; the final pull request must be accepted with a merge commit.

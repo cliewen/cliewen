@@ -150,8 +150,10 @@ producers:
         sha256: 07fc14ef36a776338d61176c0cbf427455fc57fe0afdb36fa4762263f346c792
       - path: docs/analysis/AN-046-local-and-pr-acceptance-exercises.md
         sha256: 0b9178214c20b9ea971e386cc74a8d98763d6495401b2c6e013f96e222af76a3
+      - path: docs/analysis/AN-047-configuration-parity-reconciliation.md
+        sha256: 4eeecaff5809fe1ede712862870e3e02b169d525132ce96e8c46c3df8ce587d6
       - path: docs/analysis/README.md
-        sha256: 83ce8dd7c8dfe72464c318349801be6db4f740371336941798f58461385dc44d
+        sha256: d793aa96cb3f11c02a2b81990e1a3c69b2e644e560f5700dd26da81a2c15a2dc
       - path: docs/architecture/README.md
         sha256: 026db805bfa458a940b1187fb950cb3876e4e72114c14aac142ffe712e1e5942
       - path: docs/architecture/architecture.md
