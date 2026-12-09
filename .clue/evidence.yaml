@@ -149,7 +149,7 @@ producers:
       - path: docs/analysis/README.md
         sha256: 6fda88797524248fadeb21f8cbef15631f317d92366542ce746bced0b2a461e9
       - path: docs/architecture/README.md
-        sha256: f0299aa8e9b934b1e79f795cf9ee6653d200d487fd209eba2c1f73d97ece5143
+        sha256: 026db805bfa458a940b1187fb950cb3876e4e72114c14aac142ffe712e1e5942
       - path: docs/architecture/architecture.md
         sha256: f4b25f2eb1b91e8cbbb24bc9ed39f85b117e391469b81f14b076faea36b67ef2
       - path: docs/architecture/core.md
@@ -163,7 +163,7 @@ producers:
       - path: docs/capabilities/CAP-001-onboarding/design.md
         sha256: bfcf676beada3b4fe3eaa848d0502f83badc7c1d76c10c0ebba5aae7bbdb838d
       - path: docs/capabilities/CAP-002-validate/README.md
-        sha256: a9e36183fe4073f59812f732f87864d65bf8db866248751a9c4c511663b18332
+        sha256: b48f75a424d2578a71df5a6f0af2799061a6661f6b3a1645f9124c391c4dc2fe
       - path: docs/capabilities/CAP-002-validate/criteria.md
         sha256: 45a77a30401425781e5ae3c82acef18cb27f2b304f20020065ac08bdd93ab434
       - path: docs/capabilities/CAP-002-validate/design.md
@@ -705,7 +705,7 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: 203f9c39a910d0f051abc5e6c22d2a1203388296963e526a786c5c538c0d42a4
+        sha256: dfaa1d225cf65de6b87ab649a418db3030eac38a2e7ab874a4f5283cfcc3ab9a
       - path: docs/plans/README.md
         sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
       - path: docs/use-cases/README.md
