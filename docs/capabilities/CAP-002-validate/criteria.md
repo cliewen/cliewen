@@ -578,4 +578,21 @@ Feature: clue validate — deterministic corpus judgment
     Then each expected executable is reported with its runner, source, criterion, proof type, direction, and outcome
     And assessment succeeds when all declared runners report complete passing results for that revision
     But stale, missing, incomplete, duplicate, unexpected, failed, or skipped results cannot produce a passing assessment
+
+  @AC-265
+  Scenario: Classify expected GitHub status checks from available policy responses
+    Test-type: Unit
+    Given expected check names and optional app bindings for a confirmed GitHub branch
+    When the inspection assesses the branch's effective rules and classic protection responses
+    Then a matching requirement is observed with its source and any app binding
+    And an unmatched requirement is missing when both sources establish complete status-check coverage
+    But an unmatched requirement is unknown when a source is inaccessible, incomplete, malformed or contradictory
+
+  @AC-266
+  Scenario: Report ruleset bypass visibility alongside observed status checks
+    Test-type: Unit
+    Given the effective branch rules show an expected status check
+    When the inspection assesses the active ruleset's details
+    Then it distinguishes an explicit empty bypass list from one containing bypass actors
+    But unavailable, omitted or invalid bypass details leave bypass visibility unknown while the observed check remains visible
 ```

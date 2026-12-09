@@ -165,7 +165,7 @@ producers:
       - path: docs/capabilities/CAP-002-validate/README.md
         sha256: b48f75a424d2578a71df5a6f0af2799061a6661f6b3a1645f9124c391c4dc2fe
       - path: docs/capabilities/CAP-002-validate/criteria.md
-        sha256: 45a77a30401425781e5ae3c82acef18cb27f2b304f20020065ac08bdd93ab434
+        sha256: ed691534d2988cfe6a93dd7a43b7717a9f30d312ab9d5a87d4d60104c18995db
       - path: docs/capabilities/CAP-002-validate/design.md
         sha256: 3f82bbe6b06266835a54d7fac430cfcef9a684f475e543a05a6b93b481278015
       - path: docs/capabilities/CAP-003-extract/README.md
@@ -736,6 +736,8 @@ producers:
         sha256: 3fafdc203bccd77ad916bc5a58c66a5270b589480a9cde555c8167fe05289a85
       - path: internal/ciguards/routeoverride_test.go
         sha256: b13b8735e3d057536eb4224410f366bd5438706128956ad7c551c655ad0cf67c
+      - path: internal/ciinspection/policy_test.go
+        sha256: 4f6f2da746c5f09e1914f92dfaf0e8a11127758d3937d63e8ca9f775f382dacb
       - path: internal/corpus/actests_test.go
         sha256: f85962f5b475fdf157ac8851b97844a3d576abeddf103920df87c7331aa07937
       - path: internal/corpus/boundary_test.go
@@ -1719,6 +1721,26 @@ producers:
       - id: AC-211
         path: internal/ciguards/routeoverride_test.go
         subject: test TestAC211_UnitPositive_ShippedWorkflowReadsOverrideInEitherSpelling
+        type: Unit
+        direction: positive
+      - id: AC-265
+        path: internal/ciinspection/policy_test.go
+        subject: test TestAC265_UnitNegative_IncompletePolicyNeverProvesAbsence
+        type: Unit
+        direction: negative
+      - id: AC-265
+        path: internal/ciinspection/policy_test.go
+        subject: test TestAC265_UnitPositive_ObservesExactCheckFromEitherSourceAndReportsMissing
+        type: Unit
+        direction: positive
+      - id: AC-266
+        path: internal/ciinspection/policy_test.go
+        subject: test TestAC266_UnitNegative_UnavailableBypassDoesNotEraseAnObservedCheck
+        type: Unit
+        direction: negative
+      - id: AC-266
+        path: internal/ciinspection/policy_test.go
+        subject: test TestAC266_UnitPositive_DistinguishesEmptyBypassFromPossibleBypass
         type: Unit
         direction: positive
       - id: AC-009

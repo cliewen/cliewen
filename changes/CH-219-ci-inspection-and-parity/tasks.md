@@ -10,7 +10,8 @@ links: [CH-219]
 
 - [x] Record the proposed scope and challenge whether partial host data can be recognized reliably.
 - [x] Compare GitHub's read-only responses with the OpenSpec edition's inspection behavior. Bound the first implementation to GitHub.com status-check requirements and record the visibility limits.
-- [ ] Write acceptance criteria for observed, missing and unknown results before implementing the command. Bind implementation and tests to those criteria.
-- [ ] Implement and verify the inspector against complete and partial host responses, including app bindings and bypass visibility.
+- [x] Define how the policy assessment distinguishes observed, missing and unknown requirements (AC-265) and reports ruleset bypass visibility (AC-266).
+- [x] Exercise the policy assessment with controlled GitHub responses, including app bindings, incomplete pages, denied reads and missing bypass details (AC-265, AC-266).
+- [ ] Connect the policy assessment to bounded read-only GitHub requests and the CLI. Verify target confirmation, pagination and reporting through that entry point (AC-265, AC-266).
 - [ ] Exercise local and PR acceptance workflows and record which hosted enforcement was observed.
 - [ ] Reconcile the configuration inventory and update the public guide with the tested workflows and limitations.
