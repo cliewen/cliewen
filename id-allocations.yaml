@@ -2760,6 +2760,11 @@ claims:
       state: reserved
       prefix: IDR
       component: "11"
+    - id: IDR-012
+      kind: numeric
+      state: reserved
+      prefix: IDR
+      component: "12"
     - id: LOG-001
       kind: numeric
       state: reserved
@@ -3896,11 +3901,11 @@ claims:
       prefix: VIS
       component: "1"
 high-water:
-    - id: AC-263
+    - id: AC-264
       kind: numeric
       state: reserved
       prefix: AC
-      component: "263"
+      component: "264"
     - id: ADR-071
       kind: numeric
       state: reserved
