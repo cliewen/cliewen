@@ -742,6 +742,8 @@ producers:
         sha256: 3fafdc203bccd77ad916bc5a58c66a5270b589480a9cde555c8167fe05289a85
       - path: internal/ciguards/routeoverride_test.go
         sha256: b13b8735e3d057536eb4224410f366bd5438706128956ad7c551c655ad0cf67c
+      - path: internal/ciinspection/github_test.go
+        sha256: dc60311a3f995237fb8d9635f9f53185a47bb0baef7411efb2ec10119e18c722
       - path: internal/ciinspection/policy_test.go
         sha256: 4f6f2da746c5f09e1914f92dfaf0e8a11127758d3937d63e8ca9f775f382dacb
       - path: internal/corpus/actests_test.go
@@ -1747,6 +1749,16 @@ producers:
       - id: AC-211
         path: internal/ciguards/routeoverride_test.go
         subject: test TestAC211_UnitPositive_ShippedWorkflowReadsOverrideInEitherSpelling
+        type: Unit
+        direction: positive
+      - id: AC-265
+        path: internal/ciinspection/github_test.go
+        subject: test TestAC265_UnitNegative_GitHubReportsUnreadableResponsesWithoutLeakingTransportErrors
+        type: Unit
+        direction: negative
+      - id: AC-265
+        path: internal/ciinspection/github_test.go
+        subject: test TestAC265_UnitPositive_GitHubMatchesPolicyFromAnonymousAndAuthenticatedReads
         type: Unit
         direction: positive
       - id: AC-265
