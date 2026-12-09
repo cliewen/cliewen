@@ -73,6 +73,7 @@ Usage:
   clue docs settings [path]
   clue docs check [--mermaid-package <directory>] [path]
   clue evidence assess --revision <commit> [--report <file>]... [path]
+  clue ci inspect --repo <owner/repository> [--branch <name>] --check <name> [...]
   clue scaffold [path]
   clue context [--depth=<n>|all] [--stats] <id> [path]
   clue intent-review prepare|check [--base <ref>] [--proposal <ref> | --candidate <ref>] [--context <path>]... [repository]
@@ -93,6 +94,8 @@ Commands:
   docs       Show optional writing settings or assess selected Markdown.
   evidence   Assess runner reports against a revision's expected executable scope.
              Optional check results are separate from corpus validation.
+
+  ci         Inspect expected GitHub status-check requirements with read-only requests.
 
   planning   Show effective optional planning settings and read explicitly
              requested supplemental sources and lessons. Readiness scores
@@ -326,6 +329,8 @@ func run(command string, args []string) int {
 		return runDocs(args, os.Stdout, os.Stderr)
 	case "evidence":
 		return runEvidence(args, os.Stdout, os.Stderr)
+	case "ci":
+		return runCI(args, os.Stdout, os.Stderr, nil)
 	case "scaffold":
 		return runScaffold(args, os.Stdout, os.Stderr)
 	case "context":

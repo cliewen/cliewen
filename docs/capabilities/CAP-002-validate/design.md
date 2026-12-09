@@ -8,6 +8,14 @@ title: Design for CAP-002 clue validate
 
 # Design — CAP-002 `clue validate`
 
+## Optional GitHub CI policy inspection
+
+Run `clue ci inspect --repo owner/repository --check "clue / validate"`. Repeat `--check` to compare more names, or use `--check-app "name=1234"` for a check that must be bound to a specific GitHub App. The command confirms the repository and branch on GitHub.com and uses the repository's default branch when `--branch` is omitted. For authenticated reads, it uses `GH_TOKEN`, then `GITHUB_TOKEN` if supplied. Some public reads are available without credentials. Classic protection and bypass actor details depend on the caller's access.
+
+The inspection issues GET requests to the GitHub REST API, refuses redirects, and limits response bodies to 1 MiB, individual requests to ten seconds, and all requests to sixty seconds. Effective branch rules are collected in at most ten pages of up to one hundred entries, and at most thirty-two ruleset details are read. Unfinished collection leaves the relevant source unknown. A generic classic-protection 404 cannot establish absence by itself. Unprotected branch metadata and a complete empty effective-rules response can corroborate an absent classic policy.
+
+The JSON report lists the target, available policy sources, and the status of each expected check. `observed` includes a matching source, with an app binding when supplied by GitHub. `missing` requires complete status-check coverage, while `unknown` means a source could not establish absence. The top-level `complete` describes status-check coverage. The separate bypass entries describe what the active ruleset details reveal, and can be unknown even when a check is observed. Actor-specific permissions, required workflows, current check runs, and overall merge enforcement are outside the inspection's scope. Exit 0 means the advisory report was produced, including when a check is missing or unknown. Invalid arguments and output errors exit 2.
+
 ## Optional execution assessment
 
 Commit `.clue/execution-scope.yaml` alongside the existing reference manifest. Assign each runner the executable identities it must report. Use the same producer ID, repository-relative path, and subject spelling as the reference manifest. A test may be expected in more than one runner, for example when it must run on two platforms.

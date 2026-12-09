@@ -11,8 +11,9 @@ import (
 // Response carries the status and body of one GitHub REST response. A zero
 // status represents a response that could not be collected.
 type Response struct {
-	Status int
-	Body   []byte
+	Status  int
+	Body    []byte
+	Problem string
 }
 
 // PolicyResponses contains the policy data for a separately confirmed branch.
@@ -111,7 +112,7 @@ func Evaluate(expected []Check, policy PolicyResponses) Assessment {
 func readClassic(response Response) (Source, []Observation) {
 	source := Source{Name: "classic-protection", Status: "unknown"}
 	if response.Status != 200 {
-		source.Reason = responseProblem(response.Status)
+		source.Reason = response.problem()
 		return source, nil
 	}
 	var body struct {
@@ -164,7 +165,7 @@ func readRules(pages []Response, complete bool) (Source, []Observation, []rulese
 	for _, page := range pages {
 		var rules []json.RawMessage
 		if page.Status != 200 {
-			source.Status, source.Reason = "unknown", responseProblem(page.Status)
+			source.Status, source.Reason = "unknown", page.problem()
 			continue
 		}
 		if json.Unmarshal(page.Body, &rules) != nil || rules == nil {
@@ -237,7 +238,7 @@ func (set ruleset) name() string {
 func inspectBypass(set ruleset, response Response) Bypass {
 	result := Bypass{Source: set.name(), Status: "unknown"}
 	if response.Status != 200 {
-		result.Reason = responseProblem(response.Status)
+		result.Reason = response.problem()
 		return result
 	}
 	var detail struct {
@@ -269,9 +270,12 @@ func inspectBypass(set ruleset, response Response) Bypass {
 	return result
 }
 
-func responseProblem(status int) string {
-	if status == 0 {
+func (response Response) problem() string {
+	if response.Problem != "" {
+		return response.Problem
+	}
+	if response.Status == 0 {
 		return "response unavailable"
 	}
-	return fmt.Sprintf("HTTP %d", status)
+	return fmt.Sprintf("HTTP %d", response.Status)
 }

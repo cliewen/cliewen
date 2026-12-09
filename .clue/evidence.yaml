@@ -26,6 +26,8 @@ producers:
         sha256: 06c2b860ff88cc545f4dfba5a1339674e014d3a33a9ba0f8468c2dac12b6acb9
       - path: cmd/clue/changelog_test.go
         sha256: a0c4be31756a4380b1024c919a4e7ec6264f1f8400aedd2fc7b00d8af0693fb6
+      - path: cmd/clue/ci_test.go
+        sha256: b460a0f0b2f9dfce586ad4cf0fa8bbd8003f45910f4983676d92504680170a73
       - path: cmd/clue/context_test.go
         sha256: 080711fe58e24bff3a9e67f8577de71d66629bcc5c003d4fa60d862e1f5a459e
       - path: cmd/clue/contributing_test.go
@@ -167,7 +169,7 @@ producers:
       - path: docs/capabilities/CAP-002-validate/criteria.md
         sha256: ed691534d2988cfe6a93dd7a43b7717a9f30d312ab9d5a87d4d60104c18995db
       - path: docs/capabilities/CAP-002-validate/design.md
-        sha256: 3f82bbe6b06266835a54d7fac430cfcef9a684f475e543a05a6b93b481278015
+        sha256: c8ce397fcc5c4d848479cb2e91a8d4b4c12a8a4e78dc831c4057728fd641eab3
       - path: docs/capabilities/CAP-003-extract/README.md
         sha256: 12588a6ab8725ed63389bc19bf5deaa096ed42c9867f2fe30ca81789f75549ea
       - path: docs/capabilities/CAP-003-extract/criteria.md
@@ -885,6 +887,26 @@ producers:
         subject: test TestAC243_IntegrationPositive_AcceptCLIExecutesRecordedHumanDecision
         type: Integration
         direction: positive
+      - id: AC-265
+        path: cmd/clue/ci_test.go
+        subject: test TestAC265_UnitNegative_CLIDoesNotFollowRedirectsOrTrustAnUnconfirmedTarget
+        type: Unit
+        direction: negative
+      - id: AC-265
+        path: cmd/clue/ci_test.go
+        subject: test TestAC265_UnitNegative_CLILimitsPaginationWithoutInferringAbsence
+        type: Unit
+        direction: negative
+      - id: AC-265
+        path: cmd/clue/ci_test.go
+        subject: test TestAC265_UnitPositive_CLIConfirmsBranchAndReadsAllPolicyPages
+        type: Unit
+        direction: positive
+      - id: AC-266
+        path: cmd/clue/ci_test.go
+        subject: test TestAC266_UnitNegative_CLIReportsUnavailableBypassAlongsideObservedCheck
+        type: Unit
+        direction: negative
       - id: AC-133
         path: cmd/clue/context_test.go
         subject: test TestAC133_UnitNegative_ContextCommandNamesUnknownIDWithoutArtifactOutput
