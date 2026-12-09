@@ -1860,6 +1860,11 @@ claims:
       state: reserved
       prefix: AN
       component: "43"
+    - id: AN-044
+      kind: numeric
+      state: reserved
+      prefix: AN
+      component: "44"
     - id: ARCH-001
       kind: numeric
       state: reserved
@@ -3946,11 +3951,11 @@ high-water:
       state: reserved
       prefix: IC
       component: "2"
-    - id: IDR-011
+    - id: IDR-012
       kind: numeric
       state: reserved
       prefix: IDR
-      component: "11"
+      component: "12"
     - id: LOG-001
       kind: numeric
       state: reserved
