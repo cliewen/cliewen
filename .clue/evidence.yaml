@@ -769,7 +769,7 @@ producers:
       - path: internal/corpus/skillversions_unix_test.go
         sha256: c5deadce08b1eafba6790b98ee78b47691c3235aeabede58160d0683b8807347
       - path: internal/docscheck/check_test.go
-        sha256: 059c540f81d035ce8a48a97850eb53db5225e1f4ffc313da2a31b001683e159d
+        sha256: 67f6ba951a88d55560c723a5129b18db7faa1815c66ac8ff7026a9d5a8490691
       - path: internal/evidence/evidence_test.go
         sha256: 0e2ebaee0f330d20d77d0a93714f12119815e568e7d49803c45fe325305bd0be
       - path: internal/evidenceexport/examples_test.go
