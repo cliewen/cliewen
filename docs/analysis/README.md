@@ -48,4 +48,5 @@ An incident where the corpus was green but later evidence contradicted it carrie
 - [AN-040 — Review provider pilot for hosted and local changes](AN-040-review-provider-pilot.md) · `active` — The configuration parity plan calls for testing whether an external reviewer can assess the exact change Cliewen will hand to a human.
 - [AN-041 — Compare Codex native review with the current Cliewen review](AN-041-native-review-comparison.md) · `active` — The review provider pilot found that the external pipeline could review local changes on Windows, but the live hosted runs failed to finish.
 - [AN-042 — Built-in proposal intent review on a planning change and a routine case](AN-042-built-in-proposal-review-trial.md) · `active` — The configuration parity plan calls for testing whether an independent reviewer can raise consequential questions before implementation using the built-in packet.
+- [AN-043 — Two test runners expose missing and stale execution results](AN-043-two-runner-execution-report-spike.md) · `active` — The test reporting milestone needs to distinguish a complete run from a partial report that contains only passing outcomes.
 <!-- clue:index:end -->

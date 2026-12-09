@@ -138,8 +138,10 @@ producers:
         sha256: 1faabda333e1fbfa8d13277f77edd890e77b4bdc1dc51f5d324c24ac066b6978
       - path: docs/analysis/AN-042-built-in-proposal-review-trial.md
         sha256: 41bd1b826c3361cb402e1bcd8239f88e0ec95bee0aaf3a7126b06270ed788271
+      - path: docs/analysis/AN-043-two-runner-execution-report-spike.md
+        sha256: e8abd3ddb9fb61224cfeb123ec73d958470dc8eba5c8d54cac2246166232cae5
       - path: docs/analysis/README.md
-        sha256: 1b330a773e5f54fd7926ead34f8a7b553dfd3041dc67c5e6042c3c9f6170e611
+        sha256: d5a478422b42739c9ab0f29fe039b58b99b6b249835f6cdad6cb17f277951895
       - path: docs/architecture/README.md
         sha256: f0299aa8e9b934b1e79f795cf9ee6653d200d487fd209eba2c1f73d97ece5143
       - path: docs/architecture/architecture.md
