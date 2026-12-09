@@ -17,6 +17,8 @@ The optional Markdown checker runs in the CLI. Mermaid syntax assessment uses an
 
 Repository-owned test runners produce execution reports. `clue evidence assess` reads those reports and loads the scope and executable identities from a selected Git commit. The corpus judge continues to validate the reference manifest from checkout state. [Execution assessment design](../capabilities/CAP-002-validate/design.md#optional-execution-assessment) describes what each check establishes.
 
+`clue ci inspect` reads GitHub.com branch rules and protection through a bounded REST client. GitHub controls which policy details are visible. Its hosted settings determine admission to the branch, and the repository's local corpus judge runs independently. [CI inspection design](../capabilities/CAP-002-validate/design.md#optional-github-ci-policy-inspection)
+
 ```mermaid
 flowchart LR
     Agent[Agent] --> Skills[Generated skills]

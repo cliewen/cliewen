@@ -155,7 +155,7 @@ producers:
       - path: docs/analysis/README.md
         sha256: d793aa96cb3f11c02a2b81990e1a3c69b2e644e560f5700dd26da81a2c15a2dc
       - path: docs/architecture/README.md
-        sha256: 026db805bfa458a940b1187fb950cb3876e4e72114c14aac142ffe712e1e5942
+        sha256: e6baadb2301eb2b1ab86cef247ad852c306b2dc63e95f0474eca8255312746e0
       - path: docs/architecture/architecture.md
         sha256: f4b25f2eb1b91e8cbbb24bc9ed39f85b117e391469b81f14b076faea36b67ef2
       - path: docs/architecture/core.md
@@ -595,7 +595,7 @@ producers:
       - path: docs/decisions/README.md
         sha256: 3391ba88d575489737dc89fcb3aeacc6c8a09ea7fff3ffa4863e4661e531e682
       - path: docs/design/README.md
-        sha256: 10e032c76f83c8740fa46d6c70d4c698605dad8f8c4cb89da27210a2cedae9c0
+        sha256: ef39677aaed61c0b1fc79000dbf95b7a696431f75597d2a003be251aeb2ce917
       - path: docs/goals/G-001-verifiable-thread.md
         sha256: 551c5c200116d8c4482d2dc2f7eec2031c782fe54cf64c2cb2ae011aede8373b
       - path: docs/goals/G-002-versioned-clue-and-skills.md
@@ -711,9 +711,9 @@ producers:
       - path: docs/plans/P-025-commands-are-safe-to-rerun.md
         sha256: 6522f4f28e4bd378f764709284548935e6c81cdb33daa8028e54af07293b1300
       - path: docs/plans/P-026-configuration-and-workflow-parity.md
-        sha256: dfaa1d225cf65de6b87ab649a418db3030eac38a2e7ab874a4f5283cfcc3ab9a
+        sha256: 9f1aced4fd7cb6004ee0daaebdc6361dc1907e44fdc1fd75eeab2ad68ab0a807
       - path: docs/plans/README.md
-        sha256: 918ee8ac59660ac225da4e8717b05995d9c13d4c4e35d1ed21a6444a768a5d4f
+        sha256: 14596917627c60683502f80c361084cf51c94332a6b86f1e70e3c35dd087f02f
       - path: docs/use-cases/README.md
         sha256: cd3895091a18d9b3c4bde031378fa16c8463fff19c2fecc94c7c6503a175f4c0
       - path: docs/use-cases/UC-001-adopt-cliewen-in-an-existing-repository.md

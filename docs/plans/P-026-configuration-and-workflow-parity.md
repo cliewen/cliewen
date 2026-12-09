@@ -1,7 +1,7 @@
 ---
 id: P-026
 type: plan
-status: active
+status: completed
 links: [G-001, G-013, G-016, VIS-001]
 title: Bring Cliewen configuration and workflow options closer to Cliewen for OpenSpec
 ---
@@ -18,7 +18,7 @@ A maintainer moving between the editions should recognize the same choices and s
 | M-119 | **Planning and project context.** Add matching options for readiness, scope, context selection, prototypes, and lessons. Exercise a routine change and a change whose use situation or GAP analysis affects the criteria or delivery sequence. Preserve the existing rules for human decisions and observations. | done | The [planning guidance decision](../decisions/PDR-075-configure-optional-planning-guidance.md) records the settings boundary. The routine and finance export fixtures exercised advisory readiness, source limits and lesson retrieval. The [focused context criteria](../capabilities/CAP-007-focused-context/criteria.md) link the executable checks for configuration and selection. |
 | M-120 | **Documentation and writing.** Add configurable docs roots, exclusions, links, metadata and Mermaid checks, and options for optional documentation, decisions, Humanizer and release notes. Verify advisory versus enforced results, default behavior, and preservation of required corpus records. | done | The [documentation check design](../capabilities/CAP-002-validate/design.md#optional-documentation-checks) records the scope and parser boundary. Tests cover advisory and enforced checks and preserved writing settings. A prepared Windows exercise used the pinned parser and verified that disabled optional controls leave corpus validation in effect. |
 | M-121 | **Evidence and testing.** Add revision-bound reports from multiple runners, assessed scope and missing-result diagnostics. Map test placement, types, coverage, assertion review, lifecycle, and identity settings to Cliewen's contracts. Check stale and incomplete inputs, multiple required proof types, and preservation of the existing reference manifest and ID history. | done | The [testing settings comparison](../analysis/AN-044-testing-settings-parity.md) maps workflow choices to existing proof obligations. The [Go and JUnit trials](../analysis/AN-045-execution-report-adopter-trials.md) verified revision and per-test diagnostics, with identical reference manifests, identity ledgers, and acceptance policies before and after opting in. |
-| M-122 | **CI and end-to-end parity.** Inspect expected host checks without writing host settings. Verify representative local and PR acceptance workflows, update the public guide, and reconcile every setting and workflow feature against the inventory. | todo | |
+| M-122 | **CI and end-to-end parity.** Inspect expected host checks without writing host settings. Verify representative local and PR acceptance workflows, update the public guide, and reconcile every setting and workflow feature against the inventory. | done | The [acceptance exercises](../analysis/AN-046-local-and-pr-acceptance-exercises.md) checked local preflight and merge history, historical PR CI, and the draft and ready validation paths. The [configuration reconciliation](../analysis/AN-047-configuration-parity-reconciliation.md) maps the shipped settings and guide. Read-only GitHub probes distinguished observed requirements from missing requirements and incomplete policy data. |
 
 ## Release sequence
 

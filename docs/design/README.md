@@ -21,6 +21,8 @@ Before consequential implementation, `clue planning` can expose the project's op
 
 Projects can compose execution reports from their test runners against the expected executable scope of a selected commit. The report tells maintainers which declared tests ran and which results need attention. Corpus validation still supplies the verdict on test attribution and manifest freshness. [Execution assessment format](../capabilities/CAP-002-validate/design.md#optional-execution-assessment)
 
+Before relying on a required status check, compare its exact name and app binding with the visible GitHub branch policy. The inspector reports missing requirements and incomplete visibility separately. The maintainer can then check whether the workflow ran the relevant step and whether a failure blocks merging. [Inspect expected status checks](../../guide/ci-wall.md#inspect-expected-status-checks)
+
 ```mermaid
 sequenceDiagram
     participant U as User
