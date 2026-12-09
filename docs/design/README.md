@@ -19,6 +19,8 @@ Before consequential implementation, `clue planning` can expose the project's op
 
 `clue docs settings` exposes optional writing controls to the tracked workflow. The optional documentation checker has a separate scope and result from the mandatory corpus judge. [Documentation check design](../capabilities/CAP-002-validate/design.md#optional-documentation-checks) describes the report and Mermaid adapter.
 
+Projects can compose execution reports from their test runners against the expected executable scope of a selected commit. The report tells maintainers which declared tests ran and which results need attention. Corpus validation still supplies the verdict on test attribution and manifest freshness. [Execution assessment format](../capabilities/CAP-002-validate/design.md#optional-execution-assessment)
+
 ```mermaid
 sequenceDiagram
     participant U as User

@@ -177,4 +177,5 @@ The CLI reports inferred ADRs, PDRs, and IDRs as decisions awaiting verification
 - [PDR-074 — Review implemented intent in the existing final pass](PDR-074-review-implemented-intent-in-the-final-pass.md) · `inferred` — The final tracked review compares the committed result with the intended outcome, approved scope and governing decisions.
 - [PDR-075 — Configure optional planning guidance without changing human decisions](PDR-075-configure-optional-planning-guidance.md) · `inferred` — Adopters can configure advisory readiness, supplemental context, optional plan upkeep and retrieval of existing guidance.
 - [PDR-076 — Keep optional documentation checks and writing controls separate from corpus obligations](PDR-076-keep-optional-documentation-checks-separate.md) · `inferred` — Adopters explicitly invoke the optional Markdown checker.
+- [IDR-012 — Bind execution assessment to the test scope committed with the revision](IDR-012-bind-execution-assessment-to-committed-scope.md) · `inferred` — An absent runner cannot describe the tests it should have run.
 <!-- clue:index:end -->

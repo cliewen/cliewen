@@ -569,4 +569,13 @@ Feature: clue validate — deterministic corpus judgment
     When the operator inspects settings or saves a setup profile
     Then the effective defaults and opt-outs are visible and profile changes preserve the writing settings
     But invalid modes and unsafe destinations fail without changing the configuration
+
+  @AC-264
+  Scenario: Assess each expected test result against a selected revision
+    Test-type: Integration
+    Given a Git revision declares expected executable identities per runner alongside its test-reference manifest
+    When the operator supplies execution reports to "clue evidence assess"
+    Then each expected executable is reported with its runner, source, criterion, proof type, direction, and outcome
+    And assessment succeeds when all declared runners report complete passing results for that revision
+    But stale, missing, incomplete, duplicate, unexpected, failed, or skipped results cannot produce a passing assessment
 ```
