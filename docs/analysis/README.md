@@ -51,4 +51,5 @@ An incident where the corpus was green but later evidence contradicted it carrie
 - [AN-043 — Two test runners expose missing and stale execution results](AN-043-two-runner-execution-report-spike.md) · `active` — The test reporting milestone needs to distinguish a complete run from a partial report that contains only passing outcomes.
 - [AN-044 — Testing and identity settings across the two Cliewen editions](AN-044-testing-settings-parity.md) · `active` — This comparison guides the remaining work on revision-bound test reporting.
 - [AN-045 — Execution assessment in a fresh Go project and an existing JUnit project](AN-045-execution-report-adopter-trials.md) · `active` — The execution reporting milestone requires evidence that projects can opt into assessment while preserving their reference manifest, identity history, and acceptance policy.
+- [AN-046 — Local acceptance and GitHub pull-request acceptance exercises](AN-046-local-and-pr-acceptance-exercises.md) · `active` — This exercise checks whether the chosen acceptance policy leads to the expected integration boundary and distinguishes a CI result from a host requirement.
 <!-- clue:index:end -->

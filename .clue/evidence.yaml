@@ -148,8 +148,10 @@ producers:
         sha256: 94e82714883d65bd8753e6e815bb6789decde1ede2c066f564c34bc71aacba71
       - path: docs/analysis/AN-045-execution-report-adopter-trials.md
         sha256: 07fc14ef36a776338d61176c0cbf427455fc57fe0afdb36fa4762263f346c792
+      - path: docs/analysis/AN-046-local-and-pr-acceptance-exercises.md
+        sha256: 0b9178214c20b9ea971e386cc74a8d98763d6495401b2c6e013f96e222af76a3
       - path: docs/analysis/README.md
-        sha256: 6fda88797524248fadeb21f8cbef15631f317d92366542ce746bced0b2a461e9
+        sha256: 83ce8dd7c8dfe72464c318349801be6db4f740371336941798f58461385dc44d
       - path: docs/architecture/README.md
         sha256: 026db805bfa458a940b1187fb950cb3876e4e72114c14aac142ffe712e1e5942
       - path: docs/architecture/architecture.md
