@@ -1850,6 +1850,11 @@ claims:
       state: reserved
       prefix: AN
       component: "42"
+    - id: AN-043
+      kind: numeric
+      state: reserved
+      prefix: AN
+      component: "43"
     - id: ARCH-001
       kind: numeric
       state: reserved
@@ -3916,11 +3921,11 @@ high-water:
       state: reserved
       prefix: CAP
       component: "13"
-    - id: CH-217
+    - id: CH-218
       kind: numeric
       state: reserved
       prefix: CH
-      component: "217"
+      component: "218"
     - id: G-029
       kind: numeric
       state: reserved
