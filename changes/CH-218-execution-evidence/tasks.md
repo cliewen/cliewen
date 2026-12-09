@@ -13,5 +13,5 @@ links: [CH-218]
 - [x] Define committed runner scope and the execution report format used by the assessment command.
 - [x] Add the acceptance criterion for composition, revision, assessed scope and missing results (AC-264).
 - [x] Implement execution report assessment and test complete, failed, stale and incomplete runs with individual Unit and Integration results (AC-264).
-- [ ] Compare the remaining parity settings and document the selected testing guidance, including placement, quality, lifecycle, proof types, and identity settings.
+- [x] Compare the remaining parity settings and document the testing guidance for placement, quality, lifecycle, proof types, and identities in the [testing settings comparison](../../docs/analysis/AN-044-testing-settings-parity.md).
 - [ ] Compare fresh and existing projects and record the results against the milestone's exit criterion.

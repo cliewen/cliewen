@@ -142,8 +142,10 @@ producers:
         sha256: 41bd1b826c3361cb402e1bcd8239f88e0ec95bee0aaf3a7126b06270ed788271
       - path: docs/analysis/AN-043-two-runner-execution-report-spike.md
         sha256: e8abd3ddb9fb61224cfeb123ec73d958470dc8eba5c8d54cac2246166232cae5
+      - path: docs/analysis/AN-044-testing-settings-parity.md
+        sha256: 94e82714883d65bd8753e6e815bb6789decde1ede2c066f564c34bc71aacba71
       - path: docs/analysis/README.md
-        sha256: d5a478422b42739c9ab0f29fe039b58b99b6b249835f6cdad6cb17f277951895
+        sha256: abc20ed8f74c80861d523307c20cc0c74465532443260ac8373cc62144a4377c
       - path: docs/architecture/README.md
         sha256: f0299aa8e9b934b1e79f795cf9ee6653d200d487fd209eba2c1f73d97ece5143
       - path: docs/architecture/architecture.md
