@@ -144,8 +144,10 @@ producers:
         sha256: e8abd3ddb9fb61224cfeb123ec73d958470dc8eba5c8d54cac2246166232cae5
       - path: docs/analysis/AN-044-testing-settings-parity.md
         sha256: 94e82714883d65bd8753e6e815bb6789decde1ede2c066f564c34bc71aacba71
+      - path: docs/analysis/AN-045-execution-report-adopter-trials.md
+        sha256: 07fc14ef36a776338d61176c0cbf427455fc57fe0afdb36fa4762263f346c792
       - path: docs/analysis/README.md
-        sha256: abc20ed8f74c80861d523307c20cc0c74465532443260ac8373cc62144a4377c
+        sha256: 6fda88797524248fadeb21f8cbef15631f317d92366542ce746bced0b2a461e9
       - path: docs/architecture/README.md
         sha256: f0299aa8e9b934b1e79f795cf9ee6653d200d487fd209eba2c1f73d97ece5143
       - path: docs/architecture/architecture.md

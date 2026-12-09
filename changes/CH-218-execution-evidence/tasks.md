@@ -14,4 +14,4 @@ links: [CH-218]
 - [x] Add the acceptance criterion for composition, revision, assessed scope and missing results (AC-264).
 - [x] Implement execution report assessment and test complete, failed, stale and incomplete runs with individual Unit and Integration results (AC-264).
 - [x] Compare the remaining parity settings and document the testing guidance for placement, quality, lifecycle, proof types, and identities in the [testing settings comparison](../../docs/analysis/AN-044-testing-settings-parity.md).
-- [ ] Compare fresh and existing projects and record the results against the milestone's exit criterion.
+- [x] Compare fresh and existing projects and record the [Go and JUnit trial results](../../docs/analysis/AN-045-execution-report-adopter-trials.md), including exact preservation of their manifests, identity ledgers, and acceptance policies.
