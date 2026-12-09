@@ -8,4 +8,10 @@ links: [CH-219]
 
 # Open questions for CI inspection and acceptance workflow exercises
 
-The initial read-only GitHub observation for this repository's `main` returned an explicit disabled response for classic branch protection and an empty effective rules list. This repository uses local acceptance. The trial needs a second source or a controlled fixture to distinguish positive enforcement from incomplete visibility. No maintainer decision is pending at proposal creation.
+## Read-only observations
+
+On 2026-12-09, GitHub reported `cliewen/cliewen` `main` as unprotected, returned an explicit disabled response for classic branch protection, and listed no active branch rules. This repository uses local acceptance. GitHub reported `github/docs` `main` as protected and exposed an active status-check rule with an app-bound check. Classic protection returned a generic 404, and the active ruleset details omitted the bypass actor list. The visible rule establishes that the expected check was observed, while classic protection and bypass remain unknown in that snapshot.
+
+## Boundary for the first implementation
+
+Follow the [OpenSpec edition's inspection behavior](https://github.com/cliewen-openspec/cliewen-openspec/blob/20f614efbc1663d6b21c10207a775afa05394ffb/src/ci-inspection.ts) where the effects are equivalent. Confirm the repository and branch, consult both policy sources, and interpret missing checks only after the relevant reads complete. Keep observation and bypass visibility distinct. Limit the first implementation to GitHub.com and status-check requirements. The [branch rules API](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch) describes active rules and pagination. The [classic protection API](https://docs.github.com/en/rest/branches/branch-protection#get-branch-protection) has a separate read permission, so a generic 404 on a protected branch leaves that source unknown. No maintainer decision is pending.
