@@ -141,7 +141,7 @@ func hasUnassessedHTMLLink(source []byte) bool {
 		case html.StartTagToken, html.SelfClosingTagToken:
 			for _, attribute := range tokenizer.Token().Attr {
 				switch attribute.Key {
-				case "href", "src", "poster", "cite", "action", "formaction", "background", "data":
+				case "href", "xlink:href", "src", "poster", "cite", "action", "formaction", "background", "data":
 					if attribute.Val != "" {
 						target, err := url.Parse(strings.TrimSpace(attribute.Val))
 						if err != nil || localDestination(target) {

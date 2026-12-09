@@ -98,6 +98,7 @@ func TestAC261_UnitNegative_UnassessedLinksAndTrailingFrontmatterDoNotPass(t *te
 		status   string
 	}{
 		{"<a href='missing.md'>Broken link</a>\n", "links", "incomplete"},
+		{"<svg><a xlink:href='missing.md'>Broken link</a></svg>\n", "links", "incomplete"},
 		{"The page has an <img SRC=missing.png> here.\n", "links", "incomplete"},
 		{"[Broken link][undefined]\n", "links", "incomplete"},
 		{"[**Missing**][]\n", "links", "incomplete"},
