@@ -103,7 +103,9 @@ func bypassResult(detail Response) Assessment {
 func TestAC266_UnitPositive_DistinguishesEmptyBypassFromPossibleBypass(t *testing.T) {
 	for _, tc := range []struct{ actors, status string }{
 		{`[]`, "none-observed"},
-		{`[{"actor_type":"Integration","bypass_mode":"pull_request"}]`, "possible"},
+		{`[{"actor_type":"Integration","actor_id":4567,"bypass_mode":"pull_request"}]`, "possible"},
+		{`[{"actor_type":"OrganizationAdmin","actor_id":null}]`, "possible"},
+		{`[{"actor_type":"DeployKey","actor_id":null,"bypass_mode":"always"}]`, "possible"},
 	} {
 		detail := reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":`+tc.actors+`}`)
 		got := bypassResult(detail)
@@ -119,6 +121,10 @@ func TestAC266_UnitNegative_UnavailableBypassDoesNotEraseAnObservedCheck(t *test
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active"}`),
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":null}`),
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{}]}`),
+		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Integration","bypass_mode":"pull_request"}]}`),
+		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Unknown","actor_id":1}]}`),
+		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Team","actor_id":0}]}`),
+		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"DeployKey","actor_id":null,"bypass_mode":"pull_request"}]}`),
 		reply(200, `{"id":99,"source":"example/project","enforcement":"active","bypass_actors":[]}`),
 	} {
 		got := bypassResult(detail)

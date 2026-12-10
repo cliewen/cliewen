@@ -248,6 +248,7 @@ func inspectBypass(set ruleset, response Response) Bypass {
 		Enforcement string `json:"enforcement"`
 		Target      string `json:"target"`
 		Actors      []struct {
+			ID   *int64 `json:"actor_id"`
 			Type string `json:"actor_type"`
 			Mode string `json:"bypass_mode"`
 		} `json:"bypass_actors"`
@@ -258,7 +259,16 @@ func inspectBypass(set ruleset, response Response) Bypass {
 		return result
 	}
 	for _, actor := range detail.Actors {
-		if strings.TrimSpace(actor.Type) == "" || !slices.Contains([]string{"", "always", "pull_request", "exempt"}, actor.Mode) {
+		valid := false
+		switch actor.Type {
+		case "Integration", "RepositoryRole", "Team", "User":
+			valid = actor.ID != nil && *actor.ID > 0
+		case "OrganizationAdmin":
+			valid = true // GitHub ignores the ID for organization administrators.
+		case "DeployKey":
+			valid = actor.ID == nil && actor.Mode != "pull_request"
+		}
+		if !valid || !slices.Contains([]string{"", "always", "pull_request", "exempt"}, actor.Mode) {
 			result.Reason = "malformed bypass actor"
 			return result
 		}

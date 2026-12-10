@@ -745,7 +745,7 @@ producers:
       - path: internal/ciinspection/github_test.go
         sha256: dc60311a3f995237fb8d9635f9f53185a47bb0baef7411efb2ec10119e18c722
       - path: internal/ciinspection/policy_test.go
-        sha256: 4f6f2da746c5f09e1914f92dfaf0e8a11127758d3937d63e8ca9f775f382dacb
+        sha256: 6866625dd52703f92d404dacd7d5128329fce78a87a24c5080fef09116657017
       - path: internal/corpus/actests_test.go
         sha256: f85962f5b475fdf157ac8851b97844a3d576abeddf103920df87c7331aa07937
       - path: internal/corpus/boundary_test.go
