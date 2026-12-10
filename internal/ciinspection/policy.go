@@ -248,9 +248,9 @@ func inspectBypass(set ruleset, response Response) Bypass {
 		Enforcement string `json:"enforcement"`
 		Target      string `json:"target"`
 		Actors      []struct {
-			ID   *int64 `json:"actor_id"`
-			Type string `json:"actor_type"`
-			Mode string `json:"bypass_mode"`
+			ID   *int64          `json:"actor_id"`
+			Type string          `json:"actor_type"`
+			Mode json.RawMessage `json:"bypass_mode"`
 		} `json:"bypass_actors"`
 	}
 	if json.Unmarshal(response.Body, &detail) != nil || detail.ID != set.id || detail.Source != set.source || detail.Enforcement != "active" ||
@@ -259,6 +259,16 @@ func inspectBypass(set ruleset, response Response) Bypass {
 		return result
 	}
 	for _, actor := range detail.Actors {
+		mode := "always"
+		if len(actor.Mode) > 0 {
+			// GitHub defaults an omitted mode to always. A supplied null,
+			// empty string or unrecognized mode is incomplete policy data.
+			mode = ""
+			if json.Unmarshal(actor.Mode, &mode) != nil || !slices.Contains([]string{"always", "pull_request", "exempt"}, mode) {
+				result.Reason = "malformed bypass actor mode"
+				return result
+			}
+		}
 		valid := false
 		switch actor.Type {
 		case "Integration", "RepositoryRole", "Team", "User":
@@ -266,9 +276,9 @@ func inspectBypass(set ruleset, response Response) Bypass {
 		case "OrganizationAdmin":
 			valid = true // GitHub ignores the ID for organization administrators.
 		case "DeployKey":
-			valid = actor.ID == nil && actor.Mode != "pull_request"
+			valid = actor.ID == nil && mode != "pull_request"
 		}
-		if !valid || !slices.Contains([]string{"", "always", "pull_request", "exempt"}, actor.Mode) {
+		if !valid {
 			result.Reason = "malformed bypass actor"
 			return result
 		}

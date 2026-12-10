@@ -104,6 +104,7 @@ func TestAC266_UnitPositive_DistinguishesEmptyBypassFromPossibleBypass(t *testin
 	for _, tc := range []struct{ actors, status string }{
 		{`[]`, "none-observed"},
 		{`[{"actor_type":"Integration","actor_id":4567,"bypass_mode":"pull_request"}]`, "possible"},
+		{`[{"actor_type":"Team","actor_id":42}]`, "possible"},
 		{`[{"actor_type":"OrganizationAdmin","actor_id":null}]`, "possible"},
 		{`[{"actor_type":"DeployKey","actor_id":null,"bypass_mode":"always"}]`, "possible"},
 	} {
@@ -124,6 +125,8 @@ func TestAC266_UnitNegative_UnavailableBypassDoesNotEraseAnObservedCheck(t *test
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Integration","bypass_mode":"pull_request"}]}`),
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Unknown","actor_id":1}]}`),
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Team","actor_id":0}]}`),
+		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Team","actor_id":42,"bypass_mode":""}]}`),
+		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"Team","actor_id":42,"bypass_mode":null}]}`),
 		reply(200, `{"id":42,"source":"example/project","enforcement":"active","bypass_actors":[{"actor_type":"DeployKey","actor_id":null,"bypass_mode":"pull_request"}]}`),
 		reply(200, `{"id":99,"source":"example/project","enforcement":"active","bypass_actors":[]}`),
 	} {
